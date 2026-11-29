@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klausurtraining LK · Farbstoffe, Orbitale &amp; Redox</title>
+<style>
+:root{
+  --bg:#12112b; --bg2:#1b1a3d; --card:#222250; --card2:#2b2b61; --line:#3a3a78;
+  --tx:#f1f0ff; --mut:#a9a8d6; --ok:#3ddc97; --bad:#ff6b81; --sol:#6db3ff;
+  --A:#ff7a90; --B:#ffc24d; --C:#3ddbc0; --D:#a78bfa; --acc:var(--A);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);
+  background:radial-gradient(900px 500px at 10% -10%,#3a2a7a55,transparent),radial-gradient(800px 500px at 100% 0%,#0f6a7a44,transparent),var(--bg);
+  min-height:100vh;line-height:1.5;font-size:17px;padding-bottom:70px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:20;background:#12112bee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;flex:1;font-weight:800;letter-spacing:.2px}
+header h1 small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.hbtn{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.hbtn:active{transform:scale(.97)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:290px 1fr;gap:18px}
+aside{position:sticky;top:78px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.mascot{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;text-align:center}
+.mascot svg{width:120px;height:auto;display:block;margin:0 auto;animation:float 3.4s ease-in-out infinite;overflow:visible}
+.mascot.pop svg{animation:pop .6s ease}
+.mascot.free{display:none}
+#kolbi{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#kolbi svg{pointer-events:none;-webkit-user-drag:none}
+#kolbi.drag{cursor:grabbing}#kolbi.drag svg{animation:none}
+#kfloat{pointer-events:none;position:fixed;z-index:60;display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 8px));padding-right:10px}
+#kfloat #kolbi{pointer-events:auto;flex:none;width:84px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+#kfloat #kolbi svg{width:100%}
+#kfloat .bubble{margin:0;font-size:14px;min-height:0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#kfloat .bubble:before{top:50%;left:-9px;margin:-9px 0 0 0;border:9px solid transparent;border-left:0;border-right-color:#fff}
+#kfloat .mback{pointer-events:auto;display:block;top:-8px;right:-2px}
+.mback{display:none;position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink,#fff);font-size:15px;line-height:1;cursor:pointer;padding:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.15) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
+.bubble{position:relative;background:#fff;color:#241f4d;border-radius:16px;padding:10px 13px;font-size:15px;margin-top:10px;font-weight:600;min-height:48px;display:flex;align-items:center;justify-content:center}
+.bubble:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.bar{height:10px;border-radius:6px;background:#0d0c24;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--C),var(--ok));border-radius:6px;transition:width .4s}
+.prog small{color:var(--mut)}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--tx);border:2px solid transparent;border-radius:16px;padding:10px 12px;font:inherit;cursor:pointer;min-height:52px}
+.tab .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tab b{display:block;font-size:15px;line-height:1.2}
+.tab small{color:var(--mut);font-size:12px}
+.tab.on{border-color:var(--c);background:var(--card2)}
+main{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:800;cursor:pointer;position:relative}
+.chip.ok{background:#1d5a45;border-color:var(--ok)}
+.chip.bad{border-color:var(--bad)}
+.chip.sol{border-color:var(--sol);background:#1f3a63}
+.chip.cur{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 20px 16px;border-top:6px solid var(--acc)}
+.badge{display:inline-block;background:var(--acc);color:#1a1633;font-weight:800;border-radius:999px;padding:2px 12px;font-size:13px}
+.card h2{margin:8px 0 6px;font-size:23px;line-height:1.25}
+.txt{background:#1a1a42;border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;margin:10px 0}
+.txt p{margin:.4em 0}
+.part{margin:18px 0;padding-top:4px}
+.part>.q{font-weight:700;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border-radius:14px;background:#1a1a42;border:2px solid transparent;cursor:pointer;min-height:46px}
+.opt:hover{border-color:var(--line)}
+.opt input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.tfrow,.mrow,.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:9px 12px;margin:6px 0;border-radius:14px;background:#1a1a42;border:2px solid transparent}
+.tfrow .s,.mrow .s,.frow .s{flex:1 1 260px}
+.tfrow label{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--card2);cursor:pointer;min-height:40px}
+.tfrow input{width:18px;height:18px;accent-color:var(--acc)}
+select,input[type=text]{font:inherit;font-size:16px;background:#0f0e26;color:var(--tx);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;max-width:100%}
+select:focus,input[type=text]:focus{outline:none;border-color:var(--acc)}
+input[type=text]{width:190px}
+input.wide{width:min(100%,380px)}
+input.sm{width:88px;text-align:center}
+.unit{color:var(--mut);margin-left:2px}
+.cloze{line-height:2.4}
+.cloze select{margin:0 4px}
+.ozrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:9px 12px;margin:6px 0;border-radius:14px;background:#1a1a42;border:2px solid transparent}
+.ozrow .s{flex:1 1 170px;font-weight:700}
+.at{display:inline-flex;align-items:center;gap:6px;border-radius:10px;border:2px solid transparent;padding:2px}
+.at span{color:var(--mut);font-weight:700}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.ok2{border-color:var(--ok)!important;background:#16372f!important}
+.bad2{border-color:var(--bad)!important;background:#3a1b2c!important}
+.emp{border-color:var(--B)!important}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;min-height:46px;background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn.main{background:var(--acc);color:#1a1633;border-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.35;cursor:default}
+.sp{flex:1}
+.tipbox,.solbox{margin-top:14px;border-radius:14px;padding:10px 14px}
+.tipbox{background:#3b3320;border:1px solid #7a6420}
+.solbox{background:#1c2f4d;border:1px solid #3e6aa5}
+.solbox h4,.tipbox h4{margin:0 0 4px;font-size:14px;letter-spacing:.3px}
+.solbox ul,.tipbox ul{margin:.3em 0;padding-left:1.2em}
+.solrow{margin:3px 0}
+.fb{margin-top:12px;font-weight:700;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.info{color:var(--B)}
+.burs{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.burs figure{margin:0;text-align:center;color:var(--mut);font-size:14px}.burs .bur{width:150px;max-width:none}.chart{width:100%;max-width:520px;display:block;margin:6px auto;background:#0f0e26;border-radius:12px;border:1px solid var(--line)}
+a.link{color:var(--C);font-weight:700}
+.simbtn{display:inline-flex;gap:8px;align-items:center;background:var(--C);color:#06332c;font-weight:800;text-decoration:none;border-radius:14px;padding:12px 18px;margin:6px 0}
+sub,sup{line-height:0}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.mbox textarea{width:100%;height:110px;background:#0f0e26;color:var(--tx);border:2px solid var(--line);border-radius:10px;font:13px monospace;padding:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#fff;color:#241f4d;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:60;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:560px){
+  header{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  header h1{flex:1 1 100%;font-size:17px}
+  header h1 small{display:none}
+  .hbtn{flex:1;justify-content:center;padding:6px 8px;font-size:13px}
+  .prog small{display:none}
+  .tab{min-height:46px;padding:8px 10px}.tab b{font-size:14px}
+}
+@media(max-width:820px){
+  .wrap{grid-template-columns:1fr;padding:12px}
+  aside{position:static;display:grid;grid-template-columns:1fr;gap:10px}
+  .mascot{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;text-align:left;padding:10px}
+  .mascot svg{width:84px}
+  .bubble{margin-top:0}.bubble:before{top:50%;left:-9px;margin:-9px 0 0 0;border:9px solid transparent;border-left:0;border-right-color:#fff}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tab small{display:none}
+  .card{padding:16px 14px}
+  input[type=text]{width:100%}
+  input.sm{width:84px}
+  body{font-size:16px}
+}
+#mascot,#kfloat{display:none!important}
+.wg{background:#1a1a42;border:2px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl .btn.on{background:var(--acc);color:#1a1633}
+.gch{width:100%;max-width:300px;height:auto;display:block}
+.burs figure{margin:0}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcard{position:relative;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:6px;cursor:pointer}
+.mcard .b{display:none}.mcard.open .b{display:block}.mcard.open .f{display:none}
+.mcard .f{font-size:26px;color:var(--mut)}
+.mcard.open{background:#0f0e26}.mcard.found{border-color:var(--ok);background:#16372f}
+.memhd{margin-bottom:8px;font-weight:700;color:var(--mut)}
+.spsv,.mcv2{width:100%;max-width:560px;height:auto;display:block;background:#0f0e26;border-radius:12px}
+.spread{display:flex;gap:10px;align-items:center;margin:8px 0}
+.swatch{width:46px;height:30px;border-radius:8px;border:2px solid #fff6}
+table.dat{border-collapse:collapse;font-size:14px;margin-top:6px}
+table.dat th,table.dat td{border:1px solid var(--line);padding:3px 8px;text-align:left}
+.bxpr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bxp{padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px}.bxp.c{border-color:var(--acc);font-weight:800}.bxp.d{background:#1d5a45}
+.bxrow{display:flex;align-items:center;gap:6px;margin:4px 0}
+.bxl{width:130px;font-size:14px;color:var(--mut);flex:none}
+.bx{width:44px;height:44px;border-radius:8px;border:2px solid var(--mut);background:#0f0e26;color:var(--tx);font-size:18px;font-weight:800;cursor:pointer;padding:0}
+.bx.s1,.bx.s2{border-color:var(--acc)}
+.bxfb.ok{color:var(--ok)}.bxfb.bad{color:var(--bad)}.bxfb{font-weight:700;min-height:1.4em}
+@media(max-width:560px){.memgrid{grid-template-columns:repeat(3,1fr)}.bxl{width:70px;font-size:12px}.bx{width:38px;height:38px}}
+</style>
+<link rel="icon" type="image/png" href="../../../../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../../../../icons/apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <h1>Klausurtraining LK<small>Indikatorfarbstoffe · Orbitalmodell · Redoxreaktionen</small></h1>
+  <button class="hbtn" id="btnSave">💾 <span>Speichern</span></button>
+  <button class="hbtn" id="btnMenu">☰ Spielstand</button>
+  <a class="hbtn" href="../index.html">← Zur Pinnwand</a>
+</header>
+<div class="wrap">
+  <aside>
+    <div class="mascot" id="mascot"><button class="mback" id="mback" type="button" aria-label="Kolbi zurückholen" title="Kolbi zurückholen">↩</button><div id="kolbi" title="Zieh mich irgendwohin. Doppelklick: zurück an meinen Platz."></div><div class="bubble" id="bubble">Hallo!</div></div>
+    <div class="prog"><b id="progTxt">0 / 0 gelöst</b><div class="bar"><i id="progBar" style="width:0"></i></div><small>Wechsle jederzeit zwischen den Aufgaben – dein Stand wird automatisch gespeichert.</small></div>
+    <div class="tabs" id="tabs"></div>
+  </aside>
+  <main>
+    <div class="chips" id="chips"></div>
+    <article class="card" id="card"></article>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="mbox">
+  <h3 style="margin-top:0">Spielstand</h3>
+  <p style="margin:.3em 0;color:var(--mut);font-size:14px">Dein Stand wird automatisch in diesem Browser gespeichert. Willst du auf einem anderen Gerät weitermachen, kopiere den Code und füge ihn dort ein.</p>
+  <textarea id="code" spellcheck="false"></textarea>
+  <div class="btns">
+    <button class="btn main" id="mCopy">Code kopieren</button>
+    <button class="btn" id="mLoad">Code laden</button>
+    <button class="btn" id="mReset">Alles zurücksetzen</button>
+    <span class="sp"></span><button class="btn" id="mClose">Schließen</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Hilfsfunktionen: Chemie-Schreibweise ---------- */
+const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const SUPR=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉]/g;
+function fm(s){return s.replace(/->/g,'→').replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^([0-9]*[+\-−]?)/g,function(m,x){return '<sup>'+x.replace('-','−')+'</sup>'});}
+function R(s){return s.replace(/\{([^}]+)\}/g,function(m,x){return fm(x)});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+/* Eingabe normalisieren */
+function pre(s){
+  s=String(s).replace(SUPR,function(c){return SUPD[c]});
+  s=s.replace(/[−–—‐]/g,'-').replace(/\((aq|s|l|g)\)/gi,'').replace(/\^/g,'');
+  return s;
+}
+function normSp(s){
+  s=s.replace(/\s+/g,'').replace(/[{}]/g,'');
+  s=s.replace(/\((\d*[+-])\)/g,'$1');
+  s=s.replace(/^(.+?)([+-])(\d)$/,'$1$3$2');
+  return s;
+}
+function splitTerms(side){
+  const out=[];let cur='';
+  for(let i=0;i<side.length;i++){
+    const ch=side[i];
+    if(ch==='+'){
+      let sep;
+      if(i===0||/\s/.test(side[i-1])) sep=true;
+      else{
+        const nx=side.slice(i+1).replace(/^\s+/,'')[0];
+        if(nx===undefined||nx==='+'||nx==='-') sep=false;
+        else sep=true;
+      }
+      if(sep){out.push(cur);cur='';continue;}
+    }
+    cur+=ch;
+  }
+  out.push(cur);
+  return out;
+}
+function parseSide(side){
+  const m={};
+  const terms=splitTerms(side);
+  for(let t of terms){
+    t=t.trim(); if(!t) return null;
+    let coef=1; const mm=t.match(/^(\d+)\s*(.+)$/);
+    if(mm){coef=parseInt(mm[1],10);t=mm[2];}
+    const sp=normSp(t); if(!sp) return null;
+    m[sp]=(m[sp]||0)+coef;
+  }
+  return m;
+}
+function parseEq(s){
+  s=pre(s);
+  s=s.replace(/(\S)-->/g,'$1- >').replace(/[→⟶➔⇒⇌⇄]/g,'>');
+  s=s.replace(/<?[-=]{1,3}>/g,'>').replace(/=/g,'>');
+  const p=s.split('>'); if(p.length!==2) return null;
+  const a=parseSide(p[0]),b=parseSide(p[1]); if(!a||!b) return null;
+  return {l:a,r:b};
+}
+function mapEq(a,b){const ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(function(k){return b[k]===a[k]});}
+function eqSame(u,m){return mapEq(u.l,m.l)&&mapEq(u.r,m.r);}
+function checkEq(input,answers){const u=parseEq(input);if(!u)return false;return answers.some(function(a){const m=parseEq(a);return m&&eqSame(u,m)});}
+function checkSp(input,answers){const u=normSp(pre(input));return answers.some(function(a){return normSp(pre(a))===u});}
+function parseNum(s){
+  if(s==null)return NaN;
+  s=String(s).trim().replace(/[−–]/g,'-');
+  s=s.replace(/([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(m){return '^'+m.replace(SUPR,function(c){return SUPD[c]})});
+  s=s.replace(/\s+/g,'').replace(/(mmol\/l|mol\/l|mmol|mol|ml|l)$/i,'').replace(/,/g,'.');
+  let m;
+  if((m=s.match(/^([+-]?\d*\.?\d+)[·*×xX]10\^?([+-]?\d+)$/)))return parseFloat(m[1])*Math.pow(10,parseInt(m[2],10));
+  if((m=s.match(/^10\^([+-]?\d+)$/)))return Math.pow(10,parseInt(m[1],10));
+  if((m=s.match(/^([+-]?\d*\.?\d+)[eE]([+-]?\d+)$/)))return parseFloat(m[1])*Math.pow(10,parseInt(m[2],10));
+  if(/^[+-]?\d*\.?\d+$/.test(s))return parseFloat(s);
+  return NaN;
+}
+const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8};
+function parseOZ(s){
+  s=String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,'').toUpperCase();
+  let m;
+  if((m=s.match(/^([+-]?)(\d)$/))){const v=parseInt(m[2],10);return m[1]==='-'?-v:v;}
+  if((m=s.match(/^([+-]?)(I{1,3}|IV|VI{0,3})$/)))return (m[1]==='-'?-1:1)*ROM[m[2]];
+  return NaN;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuf(n,seed){const a=[];for(let i=0;i<n;i++)a.push(i);let h=hash(seed);for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;h=(h+0x9e3779b9)>>>0;const j=h%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ---------- Themen ---------- */
+const TOP={
+ F:{n:'Indikatorfarbstoffe',s:'Chromophor · M-/I-Effekt',c:'#ff7a90'},
+ O:{n:'Orbitalmodell',s:'Dualismus · AO/MO · Konfiguration',c:'#6db3ff'},
+ R:{n:'Redoxreaktionen',s:'OZ · Teil- und Gesamtgleichungen',c:'#a78bfa'},
+ K:{n:'Klausurformat',s:'Aufgaben mit BE wie in der Klausur',c:'#ffc24d'}
+};
+const SIM='../../1-S%C3%A4ure-Base-Reaktionen/Saeure-Base-Titration/index.html';
+const SULF='../../3-Redoxreaktionen/Sulfit-Titration/index.html';
+const EQH='Schreibweise: Ladungen z. B. <i>Zn2+</i> oder <i>Zn^2+</i>, Pfeil <i>-&gt;</i>, Elektronen <i>e-</i>, Koeffizienten in kleinsten ganzen Zahlen.';
+const OPT3=['zu hoch','zu niedrig','unverändert'];
+
+/* ---------- Aufgaben ---------- */
+const T=[];
+function add(o){T.push(o);}
+
+/* ===== F: Indikatorfarbstoffe ===== */
+add({id:'F1',t:'F',title:'Licht und Farbe: Komplementärfarben',
+ text:'<p>Ein Farbstoff erscheint in der Farbe, die übrig bleibt, wenn er einen Teil des weißen Lichts absorbiert. Sichtbares Licht umfasst etwa 400 bis 700 nm.</p>',
+ parts:[{k:'match',q:'Welche Farbe nimmst du wahr, wenn die Lösung Licht der genannten Farbe absorbiert?',o:['gelb','purpur (rotviolett)','violett','blau','türkis (blaugrün)'],
+  items:[['blau (etwa 450 nm)',0],['grün (etwa 530 nm)',1],['gelb (etwa 580 nm)',2],['orange (etwa 610 nm)',3],['rot (etwa 650 nm)',4]]}],
+ tips:['Komplementärfarben liegen im Farbkreis gegenüber.','Absorbiert die Lösung den blauen Anteil, fehlt im weißen Licht Blau, also sieht man Gelb.'],
+ way:'<ul><li>Wahrgenommene Farbe = Komplementärfarbe zur absorbierten Farbe.</li><li>Blau → gelb, Grün → purpur, Gelb → violett, Orange → blau, Rot → türkis.</li></ul>'});
+
+add({id:'F2',t:'F',title:'Bathochrom oder hypsochrom?',
+ text:'<p>Ändert man die Struktur eines Farbstoffmoleküls, verschiebt sich das Absorptionsmaximum λ<sub>max</sub>.</p>',
+ parts:[{k:'cloze',t:'Verschiebt sich das Absorptionsmaximum zu @1 Wellenlängen (kleinerer Anregungsenergie), spricht man vom @2 Effekt. Ein gelber Farbstoff (absorbiert Blau) wird dabei zum Beispiel @3.',
+  sels:[{o:['größeren','kleineren'],a:0},{o:['bathochromen','hypsochromen'],a:0},{o:['rot','gelbgrün','farblos'],a:0}]},
+  {k:'tf',q:'Richtig oder falsch?',s:[
+   ['Der hypsochrome Effekt ist eine Verschiebung des Absorptionsmaximums zu kleineren Wellenlängen.',true],
+   ['Ein bathochromer Effekt erhöht die Anregungsenergie.',false],
+   ['Ein größeres konjugiertes System bewirkt meist einen bathochromen Effekt.',true],
+   ['Die „Blauverschiebung“ des Absorptionsmaximums heißt bathochrom.',false]]}],
+ tips:['Bathochrom: „bathys“ = tief, die Farbe vertieft sich Richtung Rot. Hypsochrom: „hypsos“ = hoch, Richtung Blau.','Energie und Wellenlänge sind umgekehrt proportional: E = h·c/λ.'],
+ way:'<ul><li>Bathochrom: λ<sub>max</sub> wächst, die Anregungsenergie sinkt, Verschiebung Richtung Rot.</li><li>Hypsochrom: λ<sub>max</sub> sinkt, die Anregungsenergie steigt, Verschiebung Richtung Blau.</li><li>Absorbiert ein gelber Stoff (450 nm) bei 500 nm, erscheint er rot.</li></ul>'});
+
+add({id:'F3',t:'F',title:'🔬 Experiment: Das Spektrum im Modell',
+ text:'<p>In diesem Modellexperiment misst du „Spektren“ eines Farbstoffs mit einer Kette konjugierter Doppelbindungen. Verändere die Kettenlänge und den Substituenten am Kettenende. Beobachte λ<sub>max</sub> und die Farbe der Lösung. Die Messreihe ist abgeschlossen, wenn du mehrere Kettenlängen und vier verschiedene Substituenten getestet hast.</p>',
+ parts:[{k:'game',w:'spectrum'},
+  {k:'cloze',q:'Werte deine Messreihe aus.',t:'Mit jeder zusätzlichen konjugierten C=C-Bindung liegt λ<sub>max</sub> @1. Ein Donor wie –NH₂ bewirkt einen @2 Effekt. Wird der Donor protoniert (–NH₃⁺), wird der Effekt @3, weil das freie Elektronenpaar nicht mehr zur Verfügung steht.',
+   sels:[{o:['bei größerer Wellenlänge','bei kleinerer Wellenlänge','unverändert'],a:0},{o:['bathochromen','hypsochromen'],a:0},{o:['aufgehoben','verstärkt']  ,a:0}]}],
+ tips:['Vergleiche gleiche Kettenlängen mit verschiedenen Substituenten.','Das freie Elektronenpaar eines Donors kann in das π-System delokalisiert werden.'],
+ way:'<ul><li>Größeres konjugiertes System: kleinerer HOMO-LUMO-Abstand, bathochromer Effekt.</li><li>Donor (+M) hebt das HOMO an, λ<sub>max</sub> wächst.</li><li>Protoniertes –NH₃⁺ hat kein freies Elektronenpaar mehr, die Donorwirkung entfällt.</li></ul>'});
+
+add({id:'F4',t:'F',title:'Was ist ein Chromophor?',
+ text:'',
+ parts:[{k:'sel',q:'Welche Aussagen sind richtig? (mehrere möglich)',o:[
+  'Die Azogruppe {-N=N-} in Verbindung mit aromatischen Ringen wirkt als Chromophor.',
+  'Eine isolierte C–C-Einfachbindung ist ein Chromophor.',
+  'Ein ausgedehntes System konjugierter Doppelbindungen wirkt als Chromophor.',
+  'Chromophore absorbieren ausschließlich Strahlung im UV-Bereich.',
+  'Eine Chinon-Struktur mit konjugierten C=O-Gruppen ist ein Chromophor.',
+  'Ein Chromophor entsteht durch Hydroxy- und Aminogruppen am Benzolring.'],a:[0,2,4]},
+  {k:'mc',q:'Warum absorbiert ein ausgedehntes konjugiertes System bei größeren Wellenlängen?',o:[
+   'Der Energieabstand zwischen HOMO und LUMO wird mit der Größe des Systems kleiner.',
+   'Die Elektronen werden stärker an einzelne Atome gebunden.',
+   'Es gibt weniger delokalisierte Elektronen und damit weniger Orbitale.',
+   'Die Bindungen werden kürzer und die Anregungsenergie steigt.'],a:0}],
+ tips:['Chromophor: Struktureinheit mit delokalisierten π- oder n-Elektronen, die sichtbares Licht anregen können.'],
+ way:'<ul><li>Chromophore: {-N=N-}, konjugierte C=C-Systeme, Chinon-Gruppen, in Verbindung mit Aromaten.</li><li>Hydroxy- und Aminogruppen sind Auxochrome, sie bilden allein keinen Chromophor.</li><li>Je größer das konjugierte System, desto kleiner der HOMO-LUMO-Abstand, desto größer λ<sub>max</sub>.</li></ul>'});
+
+add({id:'F5',t:'F',title:'M- und I-Effekte',
+ text:'<p>Substituenten beeinflussen die Elektronendichte eines π-Systems. Der M-Effekt (Mesomerie) wirkt über das π-System, der I-Effekt (Induktion) über σ-Bindungen.</p>',
+ parts:[{k:'match',q:'Ordne die Gruppen dem Effekt zu.',o:['+M-Effekt (Elektronendonor, Auxochrom)','–M-Effekt (Elektronenakzeptor, Antiauxochrom)','+I-Effekt (schwacher Donor)'],
+  items:[['{-NH2}',0],['{-NO2}',1],['{-CH3}',2],['{-COOH}',1],['{-OH}',0],['{-N(CH3)2}',0]]},
+  {k:'mc',q:'Welche Aussage über M- und I-Effekt ist richtig?',o:[
+   'Der M-Effekt wirkt über das π-System, der I-Effekt über die σ-Bindungen.',
+   'Der M-Effekt wirkt nur zwischen benachbarten Atomen, der I-Effekt im ganzen Molekül.',
+   'Beide Effekte beruhen auf der Delokalisierung von π-Elektronen.',
+   'Der I-Effekt entsteht durch Elektronen, die über das ganze Molekül verteilt sind.'],a:0}],
+ tips:['+M: freies Elektronenpaar am Atom neben dem π-System (N, O). –M: Gruppe mit Doppelbindung zu einem elektronegativen Atom (C=O, N=O).'],
+ way:'<ul><li>+M: {-NH2}, {-OH}, {-N(CH3)2} (freies Elektronenpaar wird ins π-System geschoben).</li><li>–M: {-NO2}, {-COOH} (ziehen π-Elektronen zu sich).</li><li>{-CH3}: schwacher +I-Effekt.</li></ul>'});
+
+add({id:'F6',t:'F',title:'Auxochrome und Antiauxochrome',
+ text:'',
+ parts:[{k:'tf',q:'Richtig oder falsch?',s:[
+   ['Auxochrome sind Elektronendonor-Gruppen (z. B. –NH₂, –OH) mit +M-Effekt.',true],
+   ['Antiauxochrome sind Elektronenakzeptor-Gruppen (z. B. –NO₂) mit –M-Effekt.',true],
+   ['Ein Auxochrom allein macht eine Substanz farbig.',false],
+   ['Ein Donor und ein Akzeptor an den Enden desselben π-Systems („Push-Pull“) verstärken meist die bathochrome Verschiebung.',true],
+   ['Ein Auxochrom verschiebt das Absorptionsmaximum in der Regel hypsochrom.',false]]},
+  {k:'cloze',t:'Wird eine –OH-Gruppe am Chromophor deprotoniert (–O⁻), wird sie ein @1 Donor, und das Absorptionsmaximum verschiebt sich @2.',
+   sels:[{o:['stärkerer','schwächerer'],a:0},{o:['bathochrom','hypsochrom'],a:0}]}],
+ tips:['Ein Donor erhöht die Elektronendichte im π-System. Das hebt das HOMO an und verkleinert den Abstand zum LUMO.'],
+ way:'<ul><li>Auxochrom = Donor (+M), Antiauxochrom = Akzeptor (–M). Beide wirken nur zusammen mit einem Chromophor.</li><li>Donor und Akzeptor gemeinsam (Push-Pull) verkleinern den HOMO-LUMO-Abstand besonders stark.</li><li>–O⁻ ist ein stärkerer Donor als –OH: bathochromer Effekt.</li></ul>'});
+
+add({id:'F7',t:'F',title:'Methylorange im Sauren und Basischen',
+ text:'<p>Methylorange ist ein Azofarbstoff mit Dimethylamino-Gruppe. Der Umschlagbereich liegt bei pH 3,1 bis 4,4.</p>',
+ parts:[{k:'cloze',t:'In stark saurer Lösung ist Methylorange @1, in basischer Lösung @2. Der Wechsel von der basischen zur sauren Form ist ein @3 Effekt. Die Protonierung am Azo-Stickstoff verstärkt die Delokalisierung, die Anregungsenergie @4.',
+  sels:[{o:['rot','gelb'],a:0},{o:['gelb','rot'],a:0},{o:['bathochromer','hypsochromer'],a:0},{o:['sinkt','steigt'],a:0}]},
+  {k:'mc',q:'Welche Struktureinheit bildet bei Methylorange den Chromophor?',o:['die Azogruppe {-N=N-} zwischen zwei aromatischen Ringen','die Sulfonat-Gruppe {-SO3^-}','die Methylgruppen der Dimethylaminogruppe','das Natrium-Gegenion'],a:0}],
+ tips:['Rot absorbiert im Grünen (größere Wellenlänge), Gelb absorbiert im Blauen.'],
+ way:'<ul><li>Sauer: rot (λ<sub>max</sub> größer), basisch: gelb.</li><li>Gelb → rot ist eine Verschiebung zu größeren Wellenlängen: bathochrom.</li><li>Chromophor: Azogruppe, Auxochrom: Dimethylamino-Gruppe.</li></ul>'});
+
+add({id:'F8',t:'F',title:'Phenolphthalein: Struktur und Farbe',
+ text:'<p>Phenolphthalein ist in saurer und neutraler Lösung farblos und schlägt zwischen pH 8,2 und 10,0 nach pink um.</p>',
+ parts:[{k:'mc',q:'Warum ist die farblose Form nicht farbig?',o:[
+   'Das zentrale C-Atom ist sp³-hybridisiert und trennt die π-Systeme der Ringe.',
+   'Die Moleküle besitzen keine Elektronen im π-System.',
+   'Die farblose Form ist ein Anion mit dem größten konjugierten System.',
+   'Das Molekül absorbiert nur Licht im Infrarotbereich.'],a:0},
+  {k:'mc',q:'Was geschieht beim Umschlag im Basischen?',o:[
+   'Der Lactonring öffnet sich, das zentrale C-Atom wird sp²-hybridisiert, und ein ausgedehntes chinoides System entsteht.',
+   'Das Molekül nimmt Protonen auf und verliert dadurch das konjugierte System.',
+   'Die Ringe werden getrennt und das Molekül zerfällt in kleinere Teile.',
+   'Es bildet sich ein Dimer, das mehr Licht absorbiert.'],a:0},
+  {k:'tf',q:'Richtig oder falsch?',s:[['Die rote Form ist ein Anion.',true],['Phenolphthalein ist ein Brønsted-Säure-Base-Indikator.',true],['Die rote Form absorbiert vor allem blaues Licht.',false]]}],
+ tips:['Konjugation setzt durchgehend sp²-hybridisierte Atome voraus.','Die rote Form absorbiert grünes Licht (um 550 nm), Komplementärfarbe: Purpur.'],
+ way:'<ul><li>Farblos: sp³-C trennt die Ringe, kein durchgehendes π-System.</li><li>Basisch: Deprotonierung der OH-Gruppen, Ringöffnung, sp²-C, chinoide Struktur: durchgängig konjugiert.</li><li>Die rote Form ist ein Dianion und absorbiert um 550 nm (grün).</li></ul>'});
+
+add({id:'F9',t:'F',title:'🧩 Memory: Fachbegriffe der Farbstoffe',
+ text:'<p>Finde die passenden Paare aus Begriff und Erklärung.</p>',
+ parts:[{k:'game',w:'memory',pairs:[['Chromophor','π-System, das sichtbares Licht absorbiert'],['Auxochrom','Donor (+M), z. B. –NH₂'],['Antiauxochrom','Akzeptor (–M), z. B. –NO₂'],['bathochrom','λmax zu größerer Wellenlänge'],['hypsochrom','λmax zu kleinerer Wellenlänge'],['Komplementärfarbe','Farbe, die übrig bleibt']]}],
+ tips:['Beginne mit den Begriffen, die du sicher kennst.'],
+ way:'<ul><li>Chromophor: Träger der Absorption. Auxochrom: Donor. Antiauxochrom: Akzeptor.</li><li>Bathochrom: zu größeren, hypsochrom: zu kleineren Wellenlängen.</li></ul>'});
+
+add({id:'F10',t:'F',title:'Der richtige Indikator I: Titrationskurven lesen',
+ text:'<p>Ein Indikator ist geeignet, wenn sein Umschlagbereich vollständig im pH-Sprung der Titration liegt. Die farbigen Streifen zeigen die Umschlagbereiche von Methylorange (3,1 bis 4,4), Methylrot (4,4 bis 6,2), Bromthymolblau (6,0 bis 7,6) und Phenolphthalein (8,2 bis 10,0). Titriert wird jeweils 25 mL einer 0,1-molaren Lösung mit einer 0,1-molaren Maßlösung.</p><div class="burs" id="tc"></div>'+
+  '<p class="hint">Kurve 1: starke Säure mit starker Base · Kurve 2: Essigsäure mit Natronlauge · Kurve 3: Ammoniak mit Salzsäure.</p>',
+ parts:[{k:'match',q:'Welcher Indikator ist jeweils am besten geeignet?',o:['Methylorange','Methylrot','Bromthymolblau','Phenolphthalein'],
+  items:[['Kurve 1 (starke Säure mit starker Base): Äquivalenzpunkt bei pH 7',2],['Kurve 2 (Essigsäure mit Natronlauge)',3],['Kurve 3 (Ammoniak mit Salzsäure)',1]]}],
+ tips:['Lies den pH-Wert am Äquivalenzpunkt ab (Sprungmitte).','Liegt der Umschlagbereich ganz im senkrechten Teil der Kurve, ist der Fehler klein.'],
+ way:'<ul><li>Kurve 1: Sprung etwa pH 4 bis 10, Äquivalenzpunkt pH 7: Bromthymolblau.</li><li>Kurve 2: schwache Säure, Äquivalenzpunkt basisch (pH ≈ 8,7): Phenolphthalein.</li><li>Kurve 3: schwache Base, Äquivalenzpunkt sauer (pH ≈ 5,3): Methylrot.</li></ul>',
+ init:function(){var b=document.getElementById('tc');if(b)b.innerHTML='<figure>'+titrSVG('ss','Kurve 1')+'</figure><figure>'+titrSVG('wa','Kurve 2')+'</figure><figure>'+titrSVG('wb','Kurve 3')+'</figure>'+indLegend();}});
+
+add({id:'F11',t:'F',title:'Der richtige Indikator II: Rechnung',
+ text:'<p>25,0 mL Essigsäure (c = 0,100 mol/L, pK<sub>s</sub> = 4,76) werden mit Natronlauge der Konzentration 0,100 mol/L titriert. Am Äquivalenzpunkt liegt Acetat in der Konzentration c = 0,0500 mol/L vor.</p>',
+ parts:[{k:'num',q:'Berechne den pH-Wert am Äquivalenzpunkt (pK<sub>B</sub> = 14 − pK<sub>s</sub>; pOH = ½·(pK<sub>B</sub> − lg c)).',f:[{l:'pH =',a:8.73,abs:0.12}]},
+  {k:'mc',q:'Welcher Indikator ist geeignet?',o:['Phenolphthalein (8,2 bis 10,0)','Methylorange (3,1 bis 4,4)','Methylrot (4,4 bis 6,2)','Bromthymolblau (6,0 bis 7,6)'],a:0}],
+ tips:['Acetat ist eine schwache Base: pK<sub>B</sub> = 14 − 4,76 = 9,24.','pOH = ½·(9,24 + 1,30) = 5,27.'],
+ way:'<ul><li>pK<sub>B</sub> = 14 − 4,76 = 9,24; lg(0,05) = −1,30.</li><li>pOH = ½·(9,24 + 1,30) = 5,27, pH = 14 − 5,27 = 8,73.</li><li>Der Äquivalenzpunkt liegt im Basischen: Phenolphthalein.</li></ul>'});
+
+add({id:'F12',t:'F',title:'Transfer: β-Carotin oder Octatetraen?',
+ text:'<p>β-Carotin (11 konjugierte C=C-Bindungen) ist orange, Octatetraen (4 konjugierte C=C-Bindungen) ist farblos.</p><p><b>Aufgabe (6 BE):</b> Erkläre den Unterschied mithilfe des Orbitalmodells. Schreibe in ganzen Sätzen auf ein Blatt.</p>',
+ parts:[{k:'self',l:'Ich habe meine Antwort aufgeschrieben und mit dem Erwartungshorizont verglichen.'}],
+ tips:['Denke an HOMO und LUMO und an den Zusammenhang von Anregungsenergie und Wellenlänge.'],
+ way:'<ul><li>In konjugierten Systemen sind die π-Elektronen delokalisiert, es entstehen Molekülorbitale (HOMO, LUMO).</li><li>Je größer das System, desto kleiner der Energieabstand HOMO–LUMO.</li><li>Octatetraen: großer Abstand, Absorption im UV (λ < 400 nm), farblos.</li><li>β-Carotin: kleiner Abstand, Absorption bei etwa 450 bis 500 nm (blau), Komplementärfarbe orange.</li></ul>'});
+
+/* ===== O: Orbitalmodell ===== */
+add({id:'O1',t:'O',title:'Welle oder Teilchen?',
+ text:'<p>Licht und Elektronen zeigen je nach Experiment Wellen- oder Teilchencharakter (Welle-Teilchen-Dualismus).</p>',
+ parts:[{k:'match',q:'Welches Modell erklärt die Beobachtung?',o:['Wellenmodell','Teilchenmodell'],
+  items:[['Interferenzmuster hinter einem Doppelspalt',0],['Einzelne punktförmige Einschläge auf dem Schirm',1],['Licht löst Elektronen aus einer Metalloberfläche aus (Fotoeffekt)',1],['Beugung von Elektronen an einem Kristallgitter',0],['Elektronenmikroskop: Auflösung durch sehr kleine Wellenlänge',0]]}],
+ tips:['Interferenz und Beugung sind typische Welleneigenschaften. Einzelne Einschläge und Auslösen einzelner Elektronen sprechen für Teilchen.'],
+ way:'<ul><li>Welle: Interferenz, Beugung, Auflösung über die Wellenlänge.</li><li>Teilchen: einzelne Einschläge, Photonen beim Fotoeffekt.</li><li>Beides gleichzeitig: Dualismus.</li></ul>'});
+
+add({id:'O2',t:'O',title:'🔬 Experiment: Doppelspalt mit Elektronen',
+ text:'<p>Du schickst einzelne Elektronen auf einen Doppelspalt und siehst, wo sie auf dem Schirm ankommen. Schieße ohne und mit Detektor an den Spalten jeweils mindestens 150 Elektronen ab. Rechts siehst du die Häufigkeitsverteilung.</p>',
+ parts:[{k:'game',w:'slit'},
+  {k:'cloze',q:'Werte aus.',t:'Ohne Detektor entsteht allmählich ein @1, obwohl die Elektronen einzeln ankommen. Mit Detektor, der den Weg verrät, entstehen @2 Streifen. Das zeigt: Die Messung der Bahn zerstört die @3.',
+   sels:[{o:['Interferenzmuster','Gleichverteilung','einzelner Streifen'],a:0},{o:['zwei','viele'],a:0},{o:['Interferenz (Wellenverhalten)','Masse der Elektronen','Ladung der Elektronen'],a:0}]}],
+ tips:['Die Wahrscheinlichkeit, ein Elektron an einer Stelle zu finden, ist durch eine Welle bestimmt.'],
+ way:'<ul><li>Einzelne Elektronen bauen ein Interferenzmuster auf: Wahrscheinlichkeitswelle (Welle-Teilchen-Dualismus).</li><li>Wird der Weg gemessen, verschwindet die Interferenz.</li><li>Das ist die Grundlage des Orbitalmodells: Elektronen werden durch Wahrscheinlichkeiten beschrieben.</li></ul>'});
+
+add({id:'O3',t:'O',title:'Die de-Broglie-Wellenlänge',
+ text:'<p>Teilchen mit Impuls p = m·v besitzen die Wellenlänge λ = h / (m·v). Konstanten: h = 6,626·10⁻³⁴ J·s, m(Elektron) = 9,109·10⁻³¹ kg.</p>',
+ parts:[{k:'num',q:'Berechne die Wellenlänge eines Elektrons mit v = 1,0·10⁶ m/s.',f:[{l:'λ =',a:727,rel:0.03,u:'pm'}]},
+  {k:'num',q:'Ein Fußball (m = 0,43 kg) fliegt mit 25 m/s. Berechne λ.',f:[{l:'λ =',a:6.16e-35,rel:0.05,u:'m'}]},
+  {k:'mc',q:'Warum sieht man beim Fußball keine Beugung?',o:['Die Wellenlänge ist unvorstellbar klein im Vergleich zu jedem Hindernis.','Fußbälle bestehen aus Atomen und haben keine Welleneigenschaften.','Bei hoher Masse ist die Planck-Konstante nicht gültig.','Die Wellenlänge ist so groß, dass man sie nicht erkennt.'],a:0}],
+ tips:['1 pm = 10⁻¹² m. Rechne zuerst in Metern.','λ = 6,626·10⁻³⁴ / (9,109·10⁻³¹ · 1,0·10⁶).'],
+ way:'<ul><li>Elektron: λ = 6,626·10⁻³⁴ / (9,109·10⁻³¹ · 10⁶) ≈ 7,27·10⁻¹⁰ m = 727 pm (Größenordnung Atomabstand).</li><li>Ball: λ = 6,626·10⁻³⁴ / (0,43 · 25) ≈ 6,2·10⁻³⁵ m: nicht messbar.</li></ul>'});
+
+add({id:'O4',t:'O',title:'Orbitalmodell und Unschärfe',
+ text:'',
+ parts:[{k:'tf',q:'Richtig oder falsch?',s:[
+   ['Ein Orbital ist der Raumbereich, in dem sich ein Elektron mit hoher Wahrscheinlichkeit (z. B. 90 %) aufhält.',true],
+   ['Im Orbitalmodell bewegen sich Elektronen auf festen Kreisbahnen wie bei Bohr.',false],
+   ['Ort und Impuls eines Elektrons lassen sich nicht gleichzeitig beliebig genau bestimmen.',true],
+   ['Ein Orbital kann höchstens ein Elektron aufnehmen.',false],
+   ['Orbitale werden mathematisch durch Wellenfunktionen beschrieben.',true]]}],
+ tips:['Ein Orbital fasst zwei Elektronen mit entgegengesetztem Spin.'],
+ way:'<ul><li>Orbital = Aufenthaltswahrscheinlichkeit, keine Bahn.</li><li>Heisenberg: Ort und Impuls nicht gleichzeitig scharf.</li><li>Max. 2 Elektronen je Orbital (Pauli-Prinzip).</li></ul>'});
+
+add({id:'O5',t:'O',title:'Orbitalformen',
+ text:orbShapes(),
+ parts:[{k:'match',q:'Ordne den Bildern die Orbitale zu.',o:['s-Orbital','p-Orbital','d-Orbital'],items:[['Bild A',0],['Bild B',1],['Bild C',2]]},
+  {k:'num',q:'Wie viele Orbitale gehören jeweils zu einer Unterschale?',f:[{l:'p-Unterschale:',a:3,abs:0.1},{l:'d-Unterschale:',a:5,abs:0.1},{l:'f-Unterschale:',a:7,abs:0.1}]},
+  {k:'num',q:'Wie viele Elektronen passen höchstens in die dritte Schale (n = 3)?',f:[{l:'Elektronen:',a:18,abs:0.1}]}],
+ tips:['Anzahl der Orbitale einer Unterschale: 2l + 1. Elektronen je Schale: 2n².'],
+ way:'<ul><li>s: kugelförmig (1 Orbital), p: hantelförmig (3), d: kleeblattförmig (5), f: 7 Orbitale.</li><li>n = 3: 2 · 3² = 18 Elektronen (3s, 3p, 3d).</li></ul>'});
+
+add({id:'O6',t:'O',title:'Quantenzahlen',
+ text:'<p>Ein Orbital wird durch die Quantenzahlen n (Hauptquantenzahl), l (Nebenquantenzahl, 0 bis n−1) und m<sub>l</sub> (Magnetquantenzahl, −l bis +l) beschrieben.</p>',
+ parts:[{k:'sel',q:'Welche Kombinationen (n, l, m<sub>l</sub>) sind erlaubt?',o:['(3, 2, −2)','(2, 2, 0)','(1, 0, 0)','(3, 1, 2)','(4, 3, 3)','(2, 0, 1)'],a:[0,2,4]}],
+ tips:['Prüfe zuerst l < n, dann |m<sub>l</sub>| ≤ l.'],
+ way:'<ul><li>(2, 2, 0): l darf höchstens n − 1 = 1 sein.</li><li>(3, 1, 2): |m<sub>l</sub>| darf höchstens l = 1 sein.</li><li>(2, 0, 1): bei l = 0 ist nur m<sub>l</sub> = 0 möglich.</li></ul>'});
+
+add({id:'O7',t:'O',title:'🎮 Orbital-Baukasten: Elektronenkonfiguration',
+ text:'<p>Verteile die Elektronen auf die Orbitale (Kästchen). Beachte das Aufbauprinzip (niedrige Energie zuerst), das Pauli-Prinzip (höchstens zwei Elektronen pro Kästchen) und die Hund’sche Regel (gleichwertige Orbitale zuerst einzeln besetzen). Die energetisch höheren Unterschalen stehen oben.</p>',
+ parts:[{k:'game',w:'orbitals',el:[{l:'N (Z = 7)',Z:7},{l:'O (Z = 8)',Z:8},{l:'Cl (Z = 17)',Z:17},{l:'Fe (Z = 26)',Z:26}]},
+  {k:'mc',q:'Welche Regel verlangt, dass die drei 2p-Orbitale des Stickstoffs zunächst jeweils einfach besetzt werden?',o:['Hund’sche Regel','Pauli-Prinzip','Aufbauprinzip','Heisenberg-Unschärfe'],a:0}],
+ tips:['Füllreihenfolge: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.','4s liegt energetisch unter 3d und wird zuerst besetzt.'],
+ way:'<ul><li>N: 1s² 2s² 2p³ (drei einfach besetzte p-Orbitale).</li><li>O: 1s² 2s² 2p⁴.</li><li>Cl: [Ne] 3s² 3p⁵.</li><li>Fe: [Ar] 4s² 3d⁶ (ein gepaartes und vier einzelne d-Elektronen).</li></ul>'});
+
+add({id:'O8',t:'O',title:'Besonderheiten: Chrom und Kupfer',
+ text:'',
+ parts:[{k:'game',w:'orbitals',el:[{l:'Cr (Z = 24)',Z:24,note:'Chrom: [Ar] 4s¹ 3d⁵ (halbbesetzte d-Unterschale).'},{l:'Cu (Z = 29)',Z:29,note:'Kupfer: [Ar] 4s¹ 3d¹⁰ (vollbesetzte d-Unterschale).'}]},
+  {k:'mc',q:'Warum haben Chrom und Kupfer die Konfigurationen [Ar] 4s¹ 3d⁵ und [Ar] 4s¹ 3d¹⁰?',o:['Halb- und vollbesetzte d-Unterschalen sind energetisch besonders günstig.','Das Aufbauprinzip gilt nur für Hauptgruppenelemente.','Die 4s-Elektronen sind in diesen Atomen stärker gebunden als die 3d-Elektronen.','Chrom und Kupfer besitzen jeweils ein Valenzelektron mehr als gedacht.'],a:0}],
+ tips:['Bei Cr und Cu springt ein Elektron von 4s nach 3d.'],
+ way:'<ul><li>Cr: 4s² 3d⁴ würde erwartet, tatsächlich 4s¹ 3d⁵ (alle sechs Elektronen einzeln besetzt).</li><li>Cu: 4s¹ 3d¹⁰ (voll besetzte d-Unterschale).</li></ul>'});
+
+add({id:'O9',t:'O',title:'Ionen: Fe²⁺, Fe³⁺ und Cu²⁺',
+ text:'<p>Bei der Bildung von Kationen der Übergangsmetalle werden zuerst die Elektronen der äußersten Schale entfernt.</p>',
+ parts:[{k:'game',w:'orbitals',el:[{l:'Fe²⁺',Z:26,ch:2},{l:'Fe³⁺',Z:26,ch:3,note:'Fe³⁺: [Ar] 3d⁵ (halbbesetzt, besonders stabil).'},{l:'Cu²⁺',Z:29,ch:2}]},
+  {k:'mc',q:'Aus welcher Unterschale verlieren Eisenatome ihre ersten Elektronen?',o:['4s','3d','3p','Aus 4s und 3d gleichzeitig'],a:0}],
+ tips:['Die Schale mit der größten Hauptquantenzahl liegt weiter außen.'],
+ way:'<ul><li>Fe²⁺: 4s² abgegeben → [Ar] 3d⁶.</li><li>Fe³⁺: zusätzlich ein 3d-Elektron → [Ar] 3d⁵.</li><li>Cu²⁺: 4s¹ und ein 3d-Elektron → [Ar] 3d⁹.</li></ul>'});
+
+add({id:'O10',t:'O',title:'Konfiguration aufschreiben',
+ text:'<p>Schreibe die Elektronenkonfiguration. Du darfst die Edelgas-Kurzschreibweise verwenden, z. B. <i>[Ne] 3s2 3p4</i>.</p>',
+ parts:[{k:'fill',q:'Elektronenkonfiguration im Grundzustand:',f:[
+  {l:'Chlor ({Cl}, Z = 17)',a:['[Ne] 3s2 3p5','1s2 2s2 2p6 3s2 3p5','Ne 3s2 3p5']},
+  {l:'Mangan ({Mn}, Z = 25)',a:['[Ar] 4s2 3d5','[Ar] 3d5 4s2','1s2 2s2 2p6 3s2 3p6 4s2 3d5','1s2 2s2 2p6 3s2 3p6 3d5 4s2','Ar 4s2 3d5','Ar 3d5 4s2']},
+  {l:'Zinkion ({Zn^2+}, Z = 30)',a:['[Ar] 3d10','1s2 2s2 2p6 3s2 3p6 3d10','Ar 3d10']},
+  {l:'Calciumion ({Ca^2+}, Z = 20)',a:['[Ar]','1s2 2s2 2p6 3s2 3p6','Ar']}],h:'Schreibweise: z. B. <i>[Ar] 4s2 3d6</i> oder <i>1s2 2s2 …</i>'}],
+ tips:['Bei Kationen werden zuerst die Elektronen der äußersten Schale entfernt.'],
+ way:'<ul><li>Cl: [Ne] 3s² 3p⁵.</li><li>Mn: [Ar] 4s² 3d⁵.</li><li>Zn²⁺: [Ar] 3d¹⁰ (4s² abgegeben).</li><li>Ca²⁺: [Ar] (Edelgaskonfiguration).</li></ul>'});
+
+add({id:'O11',t:'O',title:'🎮 Molekülorbitale: Bindung oder nicht?',
+ text:'<p>Aus zwei 1s-Atomorbitalen entstehen ein bindendes σ- und ein antibindendes σ*-Molekülorbital. Verteile die Elektronen und bestimme die Bindungsordnung BO = (n<sub>bindend</sub> − n<sub>antibindend</sub>) / 2.</p>',
+ parts:[{k:'game',w:'mo'},
+  {k:'num',q:'Bindungsordnung:',f:[{l:'{H2}:',a:1,abs:0.01},{l:'{He2}:',a:0,abs:0.01},{l:'{H2^+}:',a:0.5,abs:0.01},{l:'{He2^+}:',a:0.5,abs:0.01}]},
+  {k:'mc',q:'Welche der Teilchen {H2}, {He2}, {H2^+}, {He2^+} sind stabile Bindungen?',o:['{H2}, {H2^+} und {He2^+}','Nur {H2}','{H2} und {He2}','Alle vier'],a:0}],
+ tips:['Bindungsordnung 0: keine Bindung. Je größer, desto stärker und kürzer die Bindung.'],
+ way:'<ul><li>{H2}: 2 bindend → BO 1.</li><li>{He2}: 2 bindend, 2 antibindend → BO 0 (existiert nicht).</li><li>{H2^+}: 1 bindend → BO 0,5. {He2^+}: 2 bindend, 1 antibindend → BO 0,5.</li></ul>'});
+
+add({id:'O12',t:'O',title:'🧩 Memory: Orbitalmodell',
+ text:'<p>Finde die passenden Paare.</p>',
+ parts:[{k:'game',w:'memory',pairs:[['Pauli-Prinzip','Höchstens 2 Elektronen pro Orbital'],['Hund’sche Regel','Gleiche Orbitale zuerst einfach besetzen'],['Aufbauprinzip','Niedrige Energie zuerst besetzen'],['bindendes MO','Elektronendichte zwischen den Kernen'],['antibindendes MO','Knotenebene zwischen den Kernen'],['Bindungsordnung','(bindend − antibindend) / 2']]}],
+ tips:['Fange mit Pauli und Hund an.'],
+ way:'<ul><li>Pauli: max. 2 Elektronen mit entgegengesetztem Spin.</li><li>Hund: entartete Orbitale zuerst einzeln, parallele Spins.</li><li>Aufbau: nach steigender Energie.</li></ul>'});
+
+add({id:'O13',t:'O',title:'Molekülorbitale und Farbe',
+ text:'',
+ parts:[{k:'cloze',t:'Je ausgedehnter das konjugierte π-System, desto @1 ist der Abstand zwischen HOMO und LUMO, desto @2 ist die Anregungsenergie und desto @3 die Wellenlänge des absorbierten Lichts.',sels:[{o:['kleiner','größer'],a:0},{o:['kleiner','größer'],a:0},{o:['größer','kleiner'],a:0}]},
+  {k:'mc',q:'Was bedeutet HOMO?',o:['Das höchste besetzte Molekülorbital','Das höchste unbesetzte Molekülorbital','Ein Orbital ohne Knotenebene','Das energieärmste Orbital des Moleküls'],a:0}],
+ tips:['HOMO: highest occupied molecular orbital. LUMO: lowest unoccupied molecular orbital.'],
+ way:'<ul><li>Größeres System: kleinerer Abstand HOMO–LUMO, kleinere Anregungsenergie, größere Wellenlänge (bathochrom).</li></ul>'});
+
+/* ===== R: Redoxreaktionen ===== */
+add({id:'R1',t:'R',title:'Merkmale einer Redoxreaktion',
+ text:'',
+ parts:[{k:'sel',q:'Welche Aussagen sind richtig? (mehrere möglich)',o:[
+  'Das Reduktionsmittel gibt Elektronen ab und wird dabei oxidiert.',
+  'Das Reduktionsmittel wird bei der Reaktion selbst reduziert.',
+  'Oxidation und Reduktion laufen immer gleichzeitig ab.',
+  'Bei jeder Redoxreaktion werden Protonen übertragen.',
+  'Die Zahl der abgegebenen Elektronen ist gleich der Zahl der aufgenommenen.',
+  'Die Oxidationszahl des Oxidationsmittels steigt.'],a:[0,2,4]}],
+ tips:['Oxidationsmittel nimmt Elektronen auf (OZ sinkt), Reduktionsmittel gibt ab (OZ steigt).'],
+ way:'<ul><li>Redox = Elektronenübertragung (Donator-Akzeptor-Prinzip).</li><li>Die Elektronenbilanz geht auf: abgegeben = aufgenommen.</li><li>Protonenübertragung ist Säure-Base.</li></ul>'});
+
+add({id:'R2',t:'R',title:'Oxidationszahlen: Regeln anwenden',
+ text:'',
+ parts:[{k:'oz',q:'Bestimme die Oxidationszahlen.',rows:[
+  {l:'Natriumhydrid {NaH}',at:[['H',-1]]},
+  {l:'Thiosulfat {Na2S2O3}',at:[['S',2]]},
+  {l:'Ammonium {NH4^+}',at:[['N',-3]]},
+  {l:'Perchlorsäure {HClO4}',at:[['Cl',7]]},
+  {l:'Sauerstoffdifluorid {OF2}',at:[['O',2],['F',-1]]},
+  {l:'Hydrazin {N2H4}',at:[['N',-2]]}],h:'Format: z. B. <i>+3</i>, <i>-2</i> oder römisch <i>III</i>.'}],
+ tips:['Fluor hat immer −1. Wasserstoff in Metallhydriden −1.','Die Summe der OZ entspricht der Gesamtladung.'],
+ way:'<ul><li>{NaH}: Na +1 → H −1.</li><li>{Na2S2O3}: 2·(+1) + 2·S + 3·(−2) = 0 → S = +2 (Durchschnitt).</li><li>{NH4^+}: N + 4·(+1) = +1 → N = −3.</li><li>{HClO4}: +1 + Cl − 8 = 0 → Cl = +7.</li><li>{OF2}: F −1, also O = +2.</li><li>{N2H4}: 2·N + 4 = 0 → N = −2.</li></ul>'});
+
+add({id:'R3',t:'R',title:'Oxidationszahlen in organischen Molekülen',
+ text:'<p>Propanal, Propanon und Propan-2-ol haben jeweils drei Kohlenstoffatome.</p>',
+ parts:[{k:'oz',q:'Bestimme die Oxidationszahlen der markierten C-Atome.',rows:[
+  {l:'Propanal {CH3CH2CHO}',at:[['C1 (CH3)',-3],['C2 (CH2)',-2],['C3 (CHO)',1]]},
+  {l:'Propanon {CH3COCH3}',at:[['C1 (CH3)',-3],['C2 (C=O)',2]]},
+  {l:'Propan-2-ol {CH3CHOHCH3}',at:[['C1 (CH3)',-3],['C2 (CHOH)',0]]}]},
+  {k:'mc',q:'Was geschieht bei der Oxidation von Propan-2-ol zu Propanon?',o:['C2 steigt von 0 auf +2.','C2 sinkt von +2 auf 0.','C1 steigt von −3 auf −1.','Die Oxidationszahlen ändern sich nicht.'],a:0}],
+ tips:['Pro Bindung zu H: −1, zu O: +1 (Doppelbindung zählt doppelt), zu C: 0.'],
+ way:'<ul><li>Propanal C3: H −1, =O +2 → +1.</li><li>Propanon C2: =O +2 → +2.</li><li>Propan-2-ol C2: H −1, O +1 → 0.</li></ul>'});
+
+add({id:'R4',t:'R',title:'Redoxtypen unterscheiden',
+ text:'',
+ parts:[{k:'match',q:'Um welchen Reaktionstyp handelt es sich?',o:['Disproportionierung','Komproportionierung','Redoxreaktion (zwei verschiedene Elemente)','keine Redoxreaktion'],
+  items:[['{2 H2O2 -> 2 H2O + O2}',0],['{5 I^- + IO3^- + 6 H^+ -> 3 I2 + 3 H2O}',1],['{Zn + Cu^2+ -> Zn^2+ + Cu}',2],['{HCl + NaOH -> NaCl + H2O}',3],['{Cl2 + 2 OH^- -> Cl^- + ClO^- + H2O}',0]]}],
+ tips:['Disproportionierung: ein Element wird in derselben Reaktion oxidiert und reduziert. Komproportionierung: zwei OZ eines Elements ergeben eine mittlere.'],
+ way:'<ul><li>{H2O2}: O −1 → −2 und 0: Disproportionierung.</li><li>I: −1 und +5 → 0: Komproportionierung.</li><li>{Cl2}: 0 → −1 und +1: Disproportionierung.</li><li>HCl + NaOH: keine Änderung der OZ.</li></ul>'});
+
+add({id:'R5',t:'R',title:'Teilgleichung: Permanganat in saurer Lösung',
+ text:'<p>Permanganat-Ionen werden in saurer Lösung zu Mangan(II)-Ionen reduziert.</p>',
+ parts:[{k:'oz',q:'Oxidationszahl von Mangan:',rows:[{l:'in {MnO4^-}',at:[['Mn',7]]},{l:'in {Mn^2+}',at:[['Mn',2]]}]},
+  {k:'eq',q:'Stelle die Teilgleichung auf (Elektronen, dann Ladung mit Oxonium-Ionen, dann Atome mit Wasser).',f:[{l:'Reduktion:',a:['MnO4^- + 8 H3O^+ + 5 e^- -> Mn^2+ + 12 H2O','MnO4^- + 8 H^+ + 5 e^- -> Mn^2+ + 4 H2O']}],h:EQH}],
+ tips:['Mn: +7 → +2, also 5 Elektronen. Ladung links: −1 − 5 = −6, rechts +2: es fehlen 8 positive Ladungen.'],
+ way:'<ul><li>{MnO4^- + 5 e^- -> Mn^2+}: Ladung links −6, rechts +2 → + 8 {H3O^+} links.</li><li>Atome: 4 O + 8 O = 12 O → 12 {H2O} rechts.</li></ul>'});
+
+add({id:'R6',t:'R',title:'Gesamtgleichung: Eisen(II) und Permanganat',
+ text:'<p>Eisen(II)-Ionen werden mit Permanganat-Lösung titriert (saure Lösung). Dazu gibt es die <a class="link" href="../../3-Redoxreaktionen/Gesamtgleichung-aus-Teilgleichungen/index.html" target="_blank" rel="noopener">Redox-Werkstatt</a>.</p>',
+ parts:[{k:'eq',q:'Stelle Teil- und Gesamtgleichung auf.',f:[
+  {l:'Oxidation:',a:['Fe^2+ -> Fe^3+ + e^-']},
+  {l:'Reduktion:',a:['MnO4^- + 8 H3O^+ + 5 e^- -> Mn^2+ + 12 H2O','MnO4^- + 8 H^+ + 5 e^- -> Mn^2+ + 4 H2O']},
+  {l:'Gesamt:',a:['5 Fe^2+ + MnO4^- + 8 H3O^+ -> 5 Fe^3+ + Mn^2+ + 12 H2O','5 Fe^2+ + MnO4^- + 8 H^+ -> 5 Fe^3+ + Mn^2+ + 4 H2O']}],h:EQH}],
+ tips:['Die Oxidation muss mit 5 multipliziert werden, damit 5 Elektronen abgegeben werden.'],
+ way:'<ul><li>Ox (× 5): {5 Fe^2+ -> 5 Fe^3+ + 5 e^-}</li><li>Red: {MnO4^- + 8 H3O^+ + 5 e^- -> Mn^2+ + 12 H2O}</li><li>Gesamt: {5 Fe^2+ + MnO4^- + 8 H3O^+ -> 5 Fe^3+ + Mn^2+ + 12 H2O}</li></ul>'});
+
+add({id:'R7',t:'R',title:'Gesamtgleichung: Dichromat und Zinn(II)',
+ text:'',
+ parts:[{k:'eq',q:'Zinn(II) wird zu Zinn(IV) oxidiert, Dichromat zu Chrom(III) reduziert (saure Lösung).',f:[
+  {l:'Oxidation:',a:['Sn^2+ -> Sn^4+ + 2 e^-']},
+  {l:'Reduktion:',a:['Cr2O7^2- + 14 H3O^+ + 6 e^- -> 2 Cr^3+ + 21 H2O','Cr2O7^2- + 14 H^+ + 6 e^- -> 2 Cr^3+ + 7 H2O']},
+  {l:'Gesamt:',a:['3 Sn^2+ + Cr2O7^2- + 14 H3O^+ -> 3 Sn^4+ + 2 Cr^3+ + 21 H2O','3 Sn^2+ + Cr2O7^2- + 14 H^+ -> 3 Sn^4+ + 2 Cr^3+ + 7 H2O']}],h:EQH}],
+ tips:['kgV von 2 und 6 ist 6: die Oxidation mit 3 multiplizieren.'],
+ way:'<ul><li>Ox (× 3): {3 Sn^2+ -> 3 Sn^4+ + 6 e^-}</li><li>Red: {Cr2O7^2- + 14 H3O^+ + 6 e^- -> 2 Cr^3+ + 21 H2O}</li><li>Ladung links: 6 − 2 + 14 = 18, rechts: 12 + 6 = 18 ✓</li></ul>'});
+
+add({id:'R8',t:'R',title:'🔬 Experiment: Metalle und Salzlösungen',
+ text:'<p>Du tauchst Metallstücke in Salzlösungen und beobachtest, wo sich ein Belag bildet.</p>',
+ parts:[{k:'sel',q:'Bei welchen Ansätzen findet eine Reaktion statt? (mehrere möglich)',o:['Zinkblech in Kupfersulfat-Lösung','Kupferblech in Zinksulfat-Lösung','Magnesiumband in Eisen(II)-sulfat-Lösung','Silberblech in Kupfersulfat-Lösung','Eisennagel in Silbernitrat-Lösung','Kupferblech in Magnesiumsulfat-Lösung'],a:[0,2,4]},
+  {k:'rank',q:'Ordne die Metalle nach zunehmender Reduktionskraft (1 = schwächstes Reduktionsmittel).',items:['{Zn}','{Ag}','{Mg}','{Cu}'],a:[3,1,4,2]}],
+ tips:['Ein unedleres Metall reduziert die Ionen eines edleren Metalls.'],
+ way:'<ul><li>Reihe: Mg > Zn > Fe > Cu > Ag (abnehmende Reduktionskraft).</li><li>Reaktion: Zn/Cu²⁺, Mg/Fe²⁺, Fe/Ag⁺. Keine Reaktion: Cu/Zn²⁺, Ag/Cu²⁺, Cu/Mg²⁺.</li></ul>'});
+
+add({id:'R9',t:'R',title:'Alkalische Lösung: Sulfit und Permanganat',
+ text:'<p>Permanganat reagiert in alkalischer Lösung mit Sulfit zu Braunstein ({MnO2}) und Sulfat.</p>',
+ parts:[{k:'eq',q:'Stelle die Gleichungen auf (Ladungsausgleich mit Hydroxid-Ionen).',f:[
+  {l:'Reduktion:',a:['MnO4^- + 2 H2O + 3 e^- -> MnO2 + 4 OH^-']},
+  {l:'Oxidation:',a:['SO3^2- + 2 OH^- -> SO4^2- + H2O + 2 e^-']},
+  {l:'Gesamt:',a:['3 SO3^2- + 2 MnO4^- + H2O -> 3 SO4^2- + 2 MnO2 + 2 OH^-']}],h:EQH}],
+ tips:['Mn: +7 → +4: 3 Elektronen. S: +4 → +6: 2 Elektronen. kgV = 6.'],
+ way:'<ul><li>Red (× 2): {2 MnO4^- + 4 H2O + 6 e^- -> 2 MnO2 + 8 OH^-}</li><li>Ox (× 3): {3 SO3^2- + 6 OH^- -> 3 SO4^2- + 3 H2O + 6 e^-}</li><li>Gesamt nach Kürzen von {H2O} und {OH^-}: {3 SO3^2- + 2 MnO4^- + H2O -> 3 SO4^2- + 2 MnO2 + 2 OH^-}</li></ul>'});
+
+add({id:'R10',t:'R',title:'Der Aldehydnachweis',
+ text:'<p>Ethanal reduziert in der Tollens-Probe Silber-Ionen zu elementarem Silber (Silberspiegel). Das Aldehyd wird zum Carboxylat-Ion oxidiert. Mehr dazu im Modul <a class="link" href="../../3-Redoxreaktionen/Aldehyd-Nachweis-Fehling-Tollens/index.html" target="_blank" rel="noopener">Aldehyd-Nachweis</a>.</p>',
+ parts:[{k:'eq',q:'Stelle die Gleichungen auf.',f:[
+  {l:'Oxidation:',a:['CH3CHO + 3 OH^- -> CH3COO^- + 2 H2O + 2 e^-']},
+  {l:'Reduktion:',a:['Ag^+ + e^- -> Ag','2 Ag^+ + 2 e^- -> 2 Ag']},
+  {l:'Gesamt:',a:['CH3CHO + 2 Ag^+ + 3 OH^- -> CH3COO^- + 2 Ag + 2 H2O']}],h:EQH},
+  {k:'mc',q:'Warum reagiert Propanon nicht mit Tollens-Reagenz?',o:['Das Carbonyl-C-Atom trägt kein H-Atom und lässt sich nicht zur Carboxylgruppe oxidieren.','Propanon ist unpolar und löst sich nicht im Reagenz.','Propanon enthält kein Sauerstoffatom.','Silber-Ionen können Ketone nur in saurer Lösung reduzieren.'],a:0}],
+ tips:['Aldehyd: C +1 → Carboxylat: C +3, das sind 2 Elektronen.'],
+ way:'<ul><li>Ox: {CH3CHO + 3 OH^- -> CH3COO^- + 2 H2O + 2 e^-}</li><li>Red (× 2): {2 Ag^+ + 2 e^- -> 2 Ag}</li><li>Gesamt: {CH3CHO + 2 Ag^+ + 3 OH^- -> CH3COO^- + 2 Ag + 2 H2O}</li></ul>'});
+
+add({id:'R11',t:'R',title:'Permanganometrie: Eisen(II) bestimmen',
+ text:'<p>25,0 mL einer sauren Eisen(II)-Lösung werden mit Kaliumpermanganat-Lösung (c = 0,0200 mol/L) titriert. Verbrauch bis zur bleibenden Rosafärbung: 18,5 mL. Gleichung: {5 Fe^2+ + MnO4^- + 8 H3O^+ -> 5 Fe^3+ + Mn^2+ + 12 H2O}</p>',
+ parts:[{k:'num',q:'',f:[{l:'n({MnO4^-}) =',a:0.370,rel:0.01,u:'mmol'},{l:'n({Fe^2+}) =',a:1.85,rel:0.01,u:'mmol'},{l:'c({Fe^2+}) =',a:0.0740,rel:0.01,u:'mol/L'}]}],
+ tips:['n = c · V. Aus der Gleichung: n(Fe²⁺) = 5 · n(MnO₄⁻).'],
+ way:'<ul><li>n({MnO4^-}) = 0,0200 mol/L · 18,5 mL = 0,370 mmol.</li><li>n({Fe^2+}) = 5 · 0,370 mmol = 1,85 mmol.</li><li>c({Fe^2+}) = 1,85 mmol / 25,0 mL = 0,0740 mol/L.</li></ul>'});
+
+add({id:'R12',t:'R',title:'🧩 Memory: Redox-Begriffe',
+ text:'<p>Finde die passenden Paare.</p>',
+ parts:[{k:'game',w:'memory',pairs:[['Oxidationsmittel','nimmt Elektronen auf, wird reduziert'],['Reduktionsmittel','gibt Elektronen ab, wird oxidiert'],['Oxidationszahl','fiktive Ladung bei Zuordnung der Bindungselektronen'],['Disproportionierung','ein Element wird oxidiert und reduziert'],['Komproportionierung','zwei OZ ergeben eine mittlere'],['Redoxpaar','reduzierte und oxidierte Form, z. B. Fe²⁺/Fe³⁺']]}],
+ tips:['Lies zuerst die Erklärungen.'],
+ way:'<ul><li>Oxidationsmittel wird reduziert, Reduktionsmittel wird oxidiert.</li></ul>'});
+
+add({id:'R13',t:'R',title:'Welche Gleichungen sind richtig bilanziert?',
+ text:'',
+ parts:[{k:'sel',q:'Wähle alle richtig bilanzierten Gleichungen. (mehrere möglich)',o:[
+  '{Zn + Cu^2+ -> Zn^2+ + Cu}',
+  '{Al + Cu^2+ -> Al^3+ + Cu}',
+  '{2 Al + 3 Cu^2+ -> 2 Al^3+ + 3 Cu}',
+  '{Fe^2+ + MnO4^- + 8 H3O^+ -> Fe^3+ + Mn^2+ + 12 H2O}',
+  '{2 Fe^3+ + Sn^2+ -> 2 Fe^2+ + Sn^4+}',
+  '{Mg + 2 H3O^+ -> Mg^2+ + H2 + H2O}'],a:[0,2,4]}],
+ tips:['Prüfe immer Atombilanz und Ladungsbilanz.'],
+ way:'<ul><li>{Al + Cu^2+}: Ladung links +2, rechts +3 ✗.</li><li>{Fe^2+ + MnO4^-}: Ladung links 9, rechts 5 ✗ (Elektronen nicht angeglichen).</li><li>{Mg + 2 H3O^+}: rechts fehlt ein {H2O}: 2 {H2O} nötig ✗.</li></ul>'});
+
+/* ===== K: Klausurformat ===== */
+add({id:'K1',t:'K',title:'Klausurformat: Farbstoff und Indikator',
+ text:'<p>Bromthymolblau ist ein Säure-Base-Indikator (Umschlag von gelb nach blau zwischen pH 6,0 und 7,6).</p>',
+ parts:[{k:'mc',q:'(2 BE) In welchem Bereich ist Bromthymolblau als Indikator für die Titration einer starken Säure mit einer starken Base geeignet?',o:['Der Äquivalenzpunkt bei pH 7 liegt im Umschlagbereich.','Der Umschlagbereich liegt im Sauren bei pH 3 bis 4.','Der Umschlagbereich liegt im Basischen bei pH 9 bis 10.','Der Indikator ist nur für schwache Säuren geeignet.'],a:0},
+  {k:'self',q:'(4 BE) Begründe mithilfe der Teilchenebene, warum die Farbe von Gelb nach Blau (bathochrom) wechselt. Schreibe auf ein Blatt.',l:'Ich habe meine Antwort aufgeschrieben und mit dem Erwartungshorizont verglichen.'}],
+ tips:['Deprotonierung → stärkerer Donor → größere Delokalisierung → kleinere Anregungsenergie.'],
+ way:'<ul><li>Gelb (absorbiert Blau, ca. 430 nm) → blau (absorbiert Orange, ca. 620 nm): bathochrome Verschiebung.</li><li>Die Indikatorsäure gibt ein Proton ab; das entstehende Anion hat ein ausgedehnteres delokalisiertes Elektronensystem (stärkerer Donor).</li><li>Kleinerer HOMO-LUMO-Abstand, geringere Anregungsenergie, größere Wellenlänge.</li></ul>'});
+
+add({id:'K2',t:'K',title:'Klausurformat: Der Alkoholtest',
+ text:'<p>Im Röhrchen-Alkoholtest wird Ethanol von Dichromat zu Essigsäure oxidiert (saure Lösung). Dichromat wird zu Chrom(III) reduziert (orange → grün).</p>',
+ parts:[{k:'eq',q:'(6 BE) Stelle Teil- und Gesamtgleichung auf.',f:[
+  {l:'Oxidation:',a:['CH3CH2OH + 5 H2O -> CH3COOH + 4 H3O^+ + 4 e^-']},
+  {l:'Reduktion:',a:['Cr2O7^2- + 14 H3O^+ + 6 e^- -> 2 Cr^3+ + 21 H2O']},
+  {l:'Gesamt:',a:['3 CH3CH2OH + 2 Cr2O7^2- + 16 H3O^+ -> 3 CH3COOH + 4 Cr^3+ + 27 H2O']}],h:EQH}],
+ tips:['C (Ethanol, funktionelles C): −1 → +3: 4 Elektronen.','kgV von 4 und 6 ist 12: Oxidation × 3, Reduktion × 2.'],
+ way:'<ul><li>Ox (× 3): {3 CH3CH2OH + 15 H2O -> 3 CH3COOH + 12 H3O^+ + 12 e^-}</li><li>Red (× 2): {2 Cr2O7^2- + 28 H3O^+ + 12 e^- -> 4 Cr^3+ + 42 H2O}</li><li>Gesamt: {3 CH3CH2OH + 2 Cr2O7^2- + 16 H3O^+ -> 3 CH3COOH + 4 Cr^3+ + 27 H2O}</li></ul>'});
+
+add({id:'K3',t:'K',title:'Klausurformat: Absorption und Energie',
+ text:'<p>Eine Farbstofflösung hat ihr Absorptionsmaximum bei 520 nm. Konstanten: h = 6,626·10⁻³⁴ J·s, c = 2,998·10⁸ m/s, N<sub>A</sub> = 6,022·10²³ mol⁻¹. E = h·c/λ.</p>',
+ parts:[{k:'num',q:'(4 BE) Berechne die Energie',f:[{l:'eines Photons:',a:3.82e-19,rel:0.02,u:'J'},{l:'pro Mol Photonen:',a:230,rel:0.02,u:'kJ/mol'}]},
+  {k:'mc',q:'(1 BE) Welche Farbe hat die Lösung?',o:['purpur (rotviolett)','grün','gelb','blau'],a:0}],
+ tips:['λ = 520 nm = 5,20·10⁻⁷ m.'],
+ way:'<ul><li>E = 6,626·10⁻³⁴ · 2,998·10⁸ / 5,20·10⁻⁷ ≈ 3,82·10⁻¹⁹ J.</li><li>E<sub>m</sub> = 3,82·10⁻¹⁹ J · 6,022·10²³ mol⁻¹ ≈ 2,30·10⁵ J/mol = 230 kJ/mol.</li><li>Absorption von Grün: Farbeindruck purpur.</li></ul>'});
+
+add({id:'K4',t:'K',title:'Klausurformat: Permanganat als Selbstindikator',
+ text:'<p>Bei Titrationen mit Permanganat-Lösung in saurer Lösung gibt man keinen Indikator zu.</p>',
+ parts:[{k:'mc',q:'(2 BE) Warum ist das nicht nötig?',o:['Permanganat ist violett, Mangan(II) fast farblos: Der Endpunkt zeigt sich an der ersten bleibenden Rosafärbung.','Mangan(II) ist tiefschwarz und überdeckt jede andere Farbe.','Permanganat reagiert mit jedem Indikator unter Zerfall.','Der pH-Wert der Lösung springt am Äquivalenzpunkt auf 7.'],a:0},
+  {k:'self',q:'(3 BE) Erkläre, warum {MnO4^-} violett ist, obwohl Mangan in der Oxidationsstufe +7 keine d-Elektronen mehr besitzt (Hinweis: Ladungsübertragung). Notiere in Stichworten.',l:'Ich habe meine Antwort mit dem Erwartungshorizont verglichen.'}],
+ tips:['Nach dem letzten Tropfen Permanganat bleibt die Lösung rosa, solange das Reduktionsmittel verbraucht ist.'],
+ way:'<ul><li>Vor dem Äquivalenzpunkt wird {MnO4^-} sofort zu fast farblosem {Mn^2+} reduziert.</li><li>Nach dem Äquivalenzpunkt bleibt der erste Überschuss rosa/violett.</li><li>Die Farbe von {MnO4^-} stammt aus einer Ladungsübertragung vom Sauerstoff auf das Mangan-Zentrum (Elektronenübergang zwischen Molekülorbitalen).</li></ul>'});
+
+
+/* ---------- Kolbi (Maskottchen) ---------- */
+function kolbi(mood,col){
+  let eyes,mouth,extra='',armL,armR;
+  armL='<path d="M16 86 Q6 92 5 100" />';armR='<path d="M86 86 Q96 92 97 100" />';
+  if(mood==='cheer'){
+    eyes='<path d="M36 74 q5 -7 10 0" /><path d="M56 74 q5 -7 10 0" />';
+    mouth='<path d="M42 82 q9 14 18 0 z" fill="#ff6b81" stroke="#3b1d4a"/>';
+    armL='<path d="M17 80 Q4 70 3 56" />';armR='<path d="M85 80 Q98 70 99 56" />';
+    extra='<g fill="#ffd35a" stroke="none"><polygon points="8,40 10,45 15,45 11,48 13,53 8,50 3,53 5,48 1,45 6,45"/><polygon points="94,36 96,41 101,41 97,44 99,49 94,46 89,49 91,44 87,41 92,41"/><polygon points="51,-4 52.5,0 57,0 53.5,2.5 55,7 51,4.5 47,7 48.5,2.5 45,0 49.5,0" /></g>';
+  }else if(mood==='think'){
+    eyes='<circle cx="41" cy="73" r="4.4" fill="#2c2457" stroke="none"/><circle cx="61" cy="73" r="4.4" fill="#2c2457" stroke="none"/><circle cx="42.4" cy="71.4" r="1.5" fill="#fff" stroke="none"/><circle cx="62.4" cy="71.4" r="1.5" fill="#fff" stroke="none"/>';
+    mouth='<circle cx="51" cy="86" r="2.6" fill="#3b1d4a" stroke="none"/>';
+    armR='<path d="M86 86 Q92 78 80 76" />';
+    extra='<text x="84" y="26" font-size="26" font-weight="800" fill="#ffd35a" stroke="none">?</text>';
+  }else if(mood==='oops'){
+    eyes='<circle cx="41" cy="75" r="4" fill="#2c2457" stroke="none"/><circle cx="61" cy="75" r="4" fill="#2c2457" stroke="none"/><path d="M35 66 l10 3" /><path d="M67 66 l-10 3" />';
+    mouth='<path d="M43 88 q4 -5 8 0 q4 5 8 0" />';
+    extra='<path d="M78 58 q4 7 0 10 q-4 -3 0 -10z" fill="#7fd0ff" stroke="none"/>';
+  }else{
+    eyes='<circle cx="41" cy="74" r="4.4" fill="#2c2457" stroke="none"/><circle cx="61" cy="74" r="4.4" fill="#2c2457" stroke="none"/><circle cx="42.4" cy="72.5" r="1.5" fill="#fff" stroke="none"/><circle cx="62.4" cy="72.5" r="1.5" fill="#fff" stroke="none"/>';
+    mouth='<path d="M43 83 q8 9 16 0" />';
+  }
+  const body='M40 12 V42 L11 98 Q5 112 19 112 H83 Q97 112 91 98 L62 42 V12 Z';
+  return '<svg viewBox="-2 -8 106 128" role="img" aria-label="Kolbi, das Erlenmeyerkolben-Maskottchen">'+
+   '<defs><clipPath id="kc"><path d="'+body+'"/></clipPath><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'"/><stop offset="1" stop-color="'+col+'" stop-opacity=".65"/></linearGradient></defs>'+
+   '<ellipse cx="51" cy="116" rx="40" ry="4" fill="#000" opacity=".25"/>'+
+   '<path d="'+body+'" fill="rgba(255,255,255,.16)"/>'+
+   '<g clip-path="url(#kc)"><path d="M0 62 q13 -7 26 0 t26 0 t26 0 t26 0 V120 H0z" fill="url(#kg)"/><circle cx="30" cy="100" r="3" fill="#fff" opacity=".5"/><circle cx="72" cy="94" r="2.2" fill="#fff" opacity=".5"/><circle cx="60" cy="104" r="1.6" fill="#fff" opacity=".5"/></g>'+
+   '<path d="'+body+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linejoin="round"/>'+
+   '<rect x="35" y="6" width="32" height="8" rx="4" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/>'+
+   '<path d="M46 20 V36" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>'+
+   '<g fill="none" stroke="#2c2457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+armL+armR+eyes+mouth+'</g>'+
+   '<ellipse cx="33" cy="83" rx="5" ry="3.4" fill="#ff8fa8" opacity=".7"/><ellipse cx="69" cy="83" rx="5" ry="3.4" fill="#ff8fa8" opacity=".7"/>'+
+   extra+'</svg>';
+}
+const MSG={
+ hello:['Such dir eine Aufgabe aus – wechseln kannst du jederzeit.','Bereit fürs Klausurtraining? Fang an, wo du willst!'],
+ F:['Je größer das π-System, desto größer λmax.','Donor oder Akzeptor – wo sitzt das Elektronenpaar?'],
+ O:['Welle und Teilchen – beides stimmt.','Orbitale: Aufenthaltswahrscheinlichkeit, keine Bahn.'],
+ R:['Elektronen sind unterwegs!','Oxidationszahlen: Schritt für Schritt.'],
+ K:['Klausurformat: Lies die Operatoren genau.','Beachte die Punkte (BE) als Hinweis auf die Länge der Antwort.'],
+ ok:['Richtig! 🎉','Stark, genau so!','Sauber gelöst!','Yes! Weiter so!'],
+ bad:['Noch nicht ganz – schau genau hin.','Fast! Ein Tipp könnte helfen.','Hmm, da stimmt noch etwas nicht.'],
+ empty:['Da fehlt noch etwas – fülle alles aus.'],
+ tip:['Ein kleiner Schubs für dich:','Vielleicht hilft das:'],
+ sol:['Kein Problem – sieh dir den Weg an und probier es später nochmal.'],
+ saved:['Gespeichert ✓'],
+ topic:['Ganzes Thema geschafft! 🏆'],
+ all:['ALLES geschafft! Du bist klausurbereit! 🥳']
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* ---------- Zustand ---------- */
+const KEY='ct-lk-v1';
+let S={cur:'F1',vals:{},st:{},tips:{},sol:{}};
+let memOnly=false;
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign({cur:'F1',vals:{},st:{},tips:{},sol:{}},o);}}catch(e){memOnly=true;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){memOnly=true;}}
+function byId(id){return T.filter(function(x){return x.id===id})[0]}
+function $(id){return document.getElementById(id)}
+let moodTimer=null;
+function say(txt,mood,keep){
+  $('bubble').textContent=txt;
+  setMood(mood||'happy',keep);
+}
+function setMood(m,keep){
+  const t=byId(S.cur);const col=TOP[t.t].c;
+  $('kolbi').innerHTML=kolbi(m,col);
+  const mas=$('mascot');mas.classList.remove('pop');void mas.offsetWidth;if(m!=='happy')mas.classList.add('pop');
+  clearTimeout(moodTimer);
+  if(m!=='happy'&&!keep)moodTimer=setTimeout(function(){$('kolbi').innerHTML=kolbi('happy',col)},4000);
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1500);}
+
+/* ====================== Interaktive Bausteine (Spiele und Experimente) ====================== */
+function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}));}
+function setFlag(h,v){h.value=v?'1':'';fire(h);}
+
+/* ---- Memory ---- */
+function wgMemory(el,h,cfg){
+  const P=cfg.pairs,cards=[];P.forEach(function(p,i){cards.push({i:i,t:p[0],c:'t'});cards.push({i:i,t:p[1],c:'d'});});
+  const order=shuf(cards.length,'mem'+P[0][0]+(cfg.n||0));
+  let first=null,lock=false,found=0,tries=0;
+  el.innerHTML='<div class="memhd"><span id="mmt"></span></div><div class="memgrid"></div>';
+  const grid=el.querySelector('.memgrid'),st=el.querySelector('#mmt');
+  const done=h.value==='1';
+  function status(){st.textContent=done||found===P.length?'Alle Paare gefunden ✔':found+' von '+P.length+' Paaren · '+tries+' Züge';}
+  order.forEach(function(k){const c=cards[k];const b=document.createElement('button');b.type='button';b.className='mcard '+c.c+(done?' open found':'');b.dataset.i=c.i;b.innerHTML='<span class="f">?</span><span class="b">'+R(esc(c.t))+'</span>';grid.appendChild(b);});
+  status();
+  grid.addEventListener('click',function(e){
+    const b=e.target.closest('.mcard');if(!b||lock||b.classList.contains('open')||done)return;
+    b.classList.add('open');
+    if(!first){first=b;return;}
+    tries++;
+    if(first.dataset.i===b.dataset.i&&first!==b){first.classList.add('found');b.classList.add('found');found++;first=null;status();if(found===P.length)setFlag(h,true);}
+    else{lock=true;const a=first;first=null;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false;status();},900);}
+    status();
+  });
+}
+
+/* ---- Modell-Absorptionsspektrum ---- */
+function wgSpectrum(el,h){
+  const SUBS=[{k:'H',l:'ohne Substituent',d:0},{k:'D',l:'Donor (–NH₂)',d:40},{k:'A',l:'Akzeptor (–NO₂)',d:25},{k:'P',l:'Donor und Akzeptor',d:90},{k:'Q',l:'protonierter Donor (–NH₃⁺)',d:0}];
+  let n=3,sub='H';const log=[];
+  el.innerHTML='<p class="hint">Modellfarbstoff: Polyen-Kette mit einer Substituentengruppe am Ende. <b>Die Zahlenwerte sind Modellwerte zur Veranschaulichung</b> (keine Messdaten).</p>'+
+   '<div class="ctrl"><span>Konjugierte C=C-Bindungen:</span><button type="button" class="btn" data-n="-1">−</button><b id="spn">3</b><button type="button" class="btn" data-n="1">+</button></div>'+
+   '<div class="ctrl" id="spsub"></div><svg class="spsv" viewBox="0 0 400 200" role="img" aria-label="Absorptionsspektrum"></svg>'+
+   '<div class="spread" id="spread"></div><div class="splog" id="splog"></div>';
+  const sb=el.querySelector('#spsub');SUBS.forEach(function(s){const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.s=s.k;b.textContent=s.l;sb.appendChild(b);});
+  function lam(){return 230+30*n+SUBS.filter(function(s){return s.k===sub})[0].d;}
+  function colour(l){
+    if(l<400)return['#f1efe3','farblos (Absorption im UV)'];
+    const T=[[435,'#cfe55a','gelbgrün'],[480,'#f4b400','gelb bis orange'],[490,'#ff7a1a','orange'],[500,'#e8302a','rot'],[560,'#b0245f','purpur'],[580,'#7b3fb5','violett'],[595,'#2f5fd4','blau'],[605,'#1fa2c9','blaugrün'],[760,'#17b8a2','türkis']];
+    for(let i=0;i<T.length;i++)if(l<T[i][0])return[T[i][1],T[i][2]];return['#17b8a2','türkis'];
+  }
+  function draw(){
+    const L=lam(),c=colour(L);
+    let s='<defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stop-color="#5a2a8f"/><stop offset=".18" stop-color="#2748d6"/><stop offset=".33" stop-color="#1fb6e8"/><stop offset=".5" stop-color="#2fcf4a"/><stop offset=".66" stop-color="#f2e21b"/><stop offset=".8" stop-color="#f08a1c"/><stop offset="1" stop-color="#d11f1f"/></linearGradient></defs>';
+    s+='<rect x="30" y="150" width="340" height="14" fill="url(#spg)" rx="3"/><text x="30" y="182" fill="#a9a8d6" font-size="12">300 nm (UV)</text><text x="370" y="182" fill="#a9a8d6" font-size="12" text-anchor="end">700 nm</text><text x="200" y="182" fill="#a9a8d6" font-size="12" text-anchor="middle">Wellenlänge λ</text>';
+    s+='<rect x="30" y="150" width="85" height="14" fill="#000" opacity=".25" rx="3"/>';
+    const X=function(l){return 30+(l-300)/400*340};let p='M30 146';
+    for(let l=300;l<=700;l+=4){const a=Math.exp(-Math.pow((l-L)/38,2));p+=' L'+X(l)+' '+(146-a*110);}
+    s+='<path d="'+p+'" fill="none" stroke="#ffc24d" stroke-width="3"/><line x1="'+X(L)+'" y1="30" x2="'+X(L)+'" y2="150" stroke="#fff" stroke-dasharray="4 4"/>';
+    s+='<text x="'+Math.min(340,Math.max(60,X(L)))+'" y="22" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">λmax ≈ '+L+' nm</text>';
+    s+='<text x="12" y="90" fill="#a9a8d6" font-size="12" transform="rotate(-90 12 90)" text-anchor="middle">Absorption</text>';
+    el.querySelector('.spsv').innerHTML=s;
+    el.querySelector('#spread').innerHTML='<span class="swatch" style="background:'+c[0]+'"></span><span>Lösung im Reagenzglas: <b>'+c[1]+'</b></span>';
+    el.querySelector('#spn').textContent=n;
+    Array.prototype.forEach.call(sb.children,function(b){b.classList.toggle('on',b.dataset.s===sub);});
+  }
+  function note(){
+    const L=lam(),key=n+sub;if(log.some(function(x){return x.key===key}))return;
+    log.push({key:key,n:n,s:sub,L:L,c:colour(L)[1]});
+    el.querySelector('#splog').innerHTML='<table class="dat"><tr><th>C=C</th><th>Substituent</th><th>λmax</th><th>Farbe</th></tr>'+log.slice(-8).map(function(x){return '<tr><td>'+x.n+'</td><td>'+SUBS.filter(function(s){return s.k===x.s})[0].l+'</td><td>'+x.L+' nm</td><td>'+x.c+'</td></tr>'}).join('')+'</table>';
+    const ns=new Set(log.map(function(x){return x.n})),ss=new Set(log.map(function(x){return x.s}));
+    if(ns.size>=3&&ss.size>=4)setFlag(h,true);
+  }
+  el.addEventListener('click',function(e){
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.n){n=Math.max(3,Math.min(10,n+(+b.dataset.n)));}
+    else if(b.dataset.s){sub=b.dataset.s;}
+    else return;
+    draw();note();
+  });
+  draw();note();
+  if(h.value==='1')el.querySelector('.hint').insertAdjacentHTML('afterend','<p class="hint">Messreihe abgeschlossen ✔ – du kannst weiter experimentieren.</p>');
+}
+
+/* ---- Doppelspalt ---- */
+function wgSlit(el,h){
+  const W=560,H=250;let det=false,tot={a:0,b:0};const bins={a:new Array(40).fill(0),b:new Array(40).fill(0)},dots={a:[],b:[]};
+  el.innerHTML='<canvas class="mcv2" width="'+W*2+'" height="'+H*2+'" role="img" aria-label="Doppelspalt mit Elektronen"></canvas><div class="ctrl"><button type="button" class="btn" data-n="10">10 Elektronen</button><button type="button" class="btn" data-n="100">100 Elektronen</button><button type="button" class="btn" data-n="500">500 Elektronen</button><label class="opt" style="margin:0;min-height:0;padding:8px 12px"><input type="checkbox" id="wdet"><span>Detektor an den Spalten</span></label><button type="button" class="btn" data-r="1">Schirm leeren</button></div><div class="hint" id="wcnt"></div>';
+  const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');ctx.scale(2,2);
+  function Ifn(u){if(det)return Math.exp(-Math.pow((u-.3)/.12,2))+Math.exp(-Math.pow((u+.3)/.12,2));const s=u===0?1:Math.sin(Math.PI*1.1*u)/(Math.PI*1.1*u);return Math.pow(Math.cos(Math.PI*6*u),2)*s*s;}
+  function sample(){for(let i=0;i<200;i++){const u=Math.random()*2-1;if(Math.random()<Ifn(u)/(det?1.02:1))return u;}return 0;}
+  function draw(){
+    const m=det?'b':'a';ctx.clearRect(0,0,W,H);ctx.fillStyle='#0f0e26';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#6db3ff';ctx.fillRect(18,H/2-9,26,18);ctx.fillStyle='#a9a8d6';ctx.font='12px sans-serif';ctx.fillText('Quelle',10,H/2+30);
+    ctx.fillStyle='#d9d8ff';ctx.fillRect(170,10,8,H/2-36);ctx.fillRect(170,H/2-14,8,28);ctx.fillRect(170,H/2+30,8,H/2-40);
+    ctx.fillStyle='#a9a8d6';ctx.fillText('Doppelspalt',140,H-4);
+    if(det){ctx.fillStyle='#ff7a90';ctx.beginPath();ctx.arc(160,H/2-22,6,0,6.3);ctx.arc(160,H/2+22,6,0,6.3);ctx.fill();}
+    ctx.fillStyle='#1b1a3d';ctx.fillRect(400,10,60,H-20);
+    ctx.fillStyle='#ffc24d';dots[m].forEach(function(d){ctx.fillRect(402+d[1]*54,14+(d[0]+1)/2*(H-28),2,2);});
+    const mx=Math.max.apply(null,bins[m].concat([1]));ctx.fillStyle='#3ddbc0';
+    bins[m].forEach(function(v,i){const y=14+i/40*(H-28);ctx.fillRect(470,y,v/mx*80,(H-28)/40-1);});
+    ctx.fillStyle='#a9a8d6';ctx.fillText('Schirm',410,H-4);ctx.fillText('Häufigkeit',478,H-4);
+    el.querySelector('#wcnt').textContent=(det?'Mit Detektor: ':'Ohne Detektor: ')+tot[m]+' Elektronen angekommen.';
+  }
+  function shoot(n){const m=det?'b':'a';for(let i=0;i<n;i++){const u=sample();bins[m][Math.min(39,Math.floor((u+1)/2*40))]++;dots[m].push([u,Math.random()]);}tot[m]+=n;if(tot.a>=150&&tot.b>=150)setFlag(h,true);draw();}
+  el.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.n)shoot(+b.dataset.n);else if(b.dataset.r){const m=det?'b':'a';bins[m].fill(0);dots[m]=[];tot[m]=0;draw();}});
+  el.querySelector('#wdet').addEventListener('change',function(e){det=e.target.checked;draw();});
+  draw();
+  if(h.value==='1')el.querySelector('#wcnt').insertAdjacentHTML('afterend','<div class="hint">Beide Messreihen abgeschlossen ✔</div>');
+}
+
+/* ---- Kästchen-Spiel: Orbitale und Molekülorbitale ---- */
+function wgBoxes(el,h,cfg){
+  let idx=0,state=null,solved=false;const items=cfg.items;
+  function fresh(){state={};cfg.rows.forEach(function(r){state[r.id]=new Array(r.n).fill(0);});}
+  function total(){let t=0;cfg.rows.forEach(function(r){state[r.id].forEach(function(v){t+=v;});});return t;}
+  function paint(){
+    const it=items[idx];let g='<div class="bxhd"><b>'+R(it.label)+'</b> · '+it.N+' Elektronen unterbringen <span class="bxcnt">(gesetzt: '+total()+')</span></div><div class="bxrows">';
+    cfg.rows.forEach(function(r){g+='<div class="bxrow"><span class="bxl">'+r.label+'</span>';state[r.id].forEach(function(v,i){g+='<button type="button" class="bx s'+v+'" data-r="'+r.id+'" data-i="'+i+'" aria-label="'+r.label+' Kästchen '+(i+1)+'">'+(v===0?'':v===1?'↑':'↑↓')+'</button>';});g+='</div>';});
+    g+='</div><div class="ctrl"><button type="button" class="btn main" data-a="chk">Prüfen</button><button type="button" class="btn" data-a="clr">Leeren</button><span class="hint">Klick: leer → ↑ → ↑↓ → leer</span></div><div class="bxfb fb"></div>';
+    el.innerHTML='<div class="bxpr">'+items.map(function(x,i){return '<span class="bxp'+(i<idx||solved?' d':i===idx?' c':'')+'">'+R(x.label)+'</span>';}).join('')+'</div>'+g;
+  }
+  function msg(t,c){const f=el.querySelector('.bxfb');f.className='bxfb fb '+c;f.innerHTML=t;}
+  function check(){
+    const it=items[idx],t=total();
+    if(t!==it.N){msg('Du hast '+t+' Elektronen gesetzt, es müssen '+it.N+' sein.','bad');return;}
+    for(let k=0;k<cfg.rows.length;k++){
+      const r=cfg.rows[k],e=it.exp[r.id]||0,boxes=state[r.id],got=boxes.reduce(function(a,b){return a+b;},0);
+      if(got!==e){msg('In der Unterschale <b>'+r.label+'</b> stimmt die Elektronenzahl noch nicht. '+cfg.hintCnt,'bad');return;}
+      const pairs=boxes.filter(function(v){return v===2;}).length,ep=Math.max(0,e-r.n);
+      if(pairs!==ep){msg('In <b>'+r.label+'</b> ist die Verteilung auf die Kästchen falsch. '+cfg.hintDist,'bad');return;}
+    }
+    msg('✔ Richtig!'+(it.note?' '+it.note:''),'ok');
+    if(idx<items.length-1){el.querySelector('.ctrl').insertAdjacentHTML('beforeend','<button type="button" class="btn main" data-a="nxt">Nächste Aufgabe →</button>');}
+    else{solved=true;setFlag(h,true);msg('✔ Richtig! Alle '+items.length+' Aufgaben gelöst.','ok');}
+  }
+  el.addEventListener('click',function(e){
+    const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('bx')){const a=state[b.dataset.r],i=+b.dataset.i;a[i]=(a[i]+1)%3;paint();return;}
+    if(b.dataset.a==='chk')check();else if(b.dataset.a==='clr'){fresh();paint();}else if(b.dataset.a==='nxt'){idx++;fresh();paint();}
+  });
+  fresh();if(h.value==='1'){idx=items.length-1;solved=true;paint();msg('✔ Alle Aufgaben gelöst. Du kannst die Seite neu laden, um das Spiel zu wiederholen.','ok');}else paint();
+}
+
+/* ---- Konfigurationen ---- */
+const SUBSH=[{id:'1s',n:1,l:0,nn:1},{id:'2s',n:1,l:0,nn:2},{id:'2p',n:3,l:1,nn:2},{id:'3s',n:1,l:0,nn:3},{id:'3p',n:3,l:1,nn:3},{id:'4s',n:1,l:0,nn:4},{id:'3d',n:5,l:2,nn:3},{id:'4p',n:3,l:1,nn:4}];
+function aoConfig(Z,ch){
+  let left=Z;const c={};SUBSH.forEach(function(s){const v=Math.min(left,2*s.n);c[s.id]=v;left-=v;});
+  if(Z===24){c['4s']=1;c['3d']=5;}if(Z===29){c['4s']=1;c['3d']=10;}
+  let rem=ch||0;const rm=SUBSH.slice().sort(function(a,b){return b.nn-a.nn||b.l-a.l;});
+  for(let i=0;i<rm.length&&rem>0;i++){const take=Math.min(rem,c[rm[i].id]);c[rm[i].id]-=take;rem-=take;}
+  return c;
+}
+function wgOrbitals(el,h,cfg){
+  const rows=SUBSH.slice().sort(function(a,b){const E=['1s','2s','2p','3s','3p','4s','3d','4p'];return E.indexOf(b.id)-E.indexOf(a.id);}).map(function(s){return{id:s.id,n:s.n,label:s.id};});
+  const items=cfg.el.map(function(e){return{label:e.l,N:e.Z-(e.ch||0),exp:aoConfig(e.Z,e.ch),note:e.note||''};});
+  wgBoxes(el,h,{rows:rows,items:items,hintCnt:'Beachte das Aufbauprinzip und die maximale Besetzung (2 Elektronen je Orbital).',hintDist:'Denke an die Hund’sche Regel: Orbitale gleicher Energie werden zuerst einzeln besetzt.'});
+}
+function wgMO(el,h){
+  const rows=[{id:'sa',n:1,label:'σ* 1s (antibindend)'},{id:'sb',n:1,label:'σ 1s (bindend)'}];
+  const mk=function(l,N){return{label:l,N:N,exp:{sb:Math.min(N,2),sa:Math.max(0,N-2)}};};
+  const items=[mk('{H2}',2),mk('{He2}',4),mk('{H2^+}',1),mk('{He2^+}',3)];
+  items.forEach(function(it){const bo=(it.exp.sb-it.exp.sa)/2;it.note='Bindungsordnung = ('+it.exp.sb+' − '+it.exp.sa+') / 2 = '+String(bo).replace('.',',')+'.';});
+  wgBoxes(el,h,{rows:rows,items:items,hintCnt:'Besetze zuerst das energieärmere Orbital.',hintDist:'Jedes Molekülorbital nimmt höchstens zwei Elektronen auf.'});
+}
+
+/* ---- Titrationskurven (statische Grafik) ---- */
+function titrPH(kind,x){
+  const V=25+x,nA=2.5,nB=0.1*x;
+  if(kind==='ss'){const d=nA-nB;if(Math.abs(d)<1e-9)return 7;return d>0?-Math.log10(d/V):14+Math.log10(-d/V);}
+  const KW=1e-14,Ka=1.8e-5;let lo=0,hi=14;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2,H=Math.pow(10,-mid);let f;
+    if(kind==='wa'){const Na=nB/V,Ca=nA/V;f=Na+H-KW/H-Ca*Ka/(Ka+H);}else{const Cl=nB/V,Cb=nA/V,Kas=KW/Ka;f=Cl+KW/H-H-Cb*H/(Kas+H);}
+    if(kind==='wa'){if(f>0)lo=mid;else hi=mid;}else{if(f>0)hi=mid;else lo=mid;}}
+  return (lo+hi)/2;
+}
+function titrSVG(kind,title){
+  const IND=[['Methylorange',3.1,4.4,'#ff7a90'],['Methylrot',4.4,6.2,'#ffa24d'],['Bromthymolblau',6.0,7.6,'#3ddbc0'],['Phenolphthalein',8.2,10,'#c084fc']];
+  const X=function(v){return 38+v/50*236},Y=function(p){return 160-p/14*140};
+  let s='<svg class="gch" viewBox="0 0 300 200" role="img" aria-label="Titrationskurve '+title+'"><text x="150" y="13" fill="#f1f0ff" font-size="12" font-weight="700" text-anchor="middle">'+title+'</text>';
+  IND.forEach(function(r){s+='<rect x="38" y="'+Y(r[2])+'" width="236" height="'+(Y(r[1])-Y(r[2]))+'" fill="'+r[3]+'" opacity=".22"/>';});
+  s+='<line x1="38" y1="20" x2="38" y2="160" stroke="#a9a8d6"/><line x1="38" y1="160" x2="274" y2="160" stroke="#a9a8d6"/>';
+  for(let p=0;p<=14;p+=2){s+='<text x="32" y="'+(Y(p)+4)+'" fill="#a9a8d6" font-size="10" text-anchor="end">'+p+'</text><line x1="38" y1="'+Y(p)+'" x2="274" y2="'+Y(p)+'" stroke="#a9a8d6" opacity=".15"/>';}
+  for(let v=0;v<=50;v+=10)s+='<text x="'+X(v)+'" y="174" fill="#a9a8d6" font-size="10" text-anchor="middle">'+v+'</text>';
+  s+='<text x="156" y="190" fill="#a9a8d6" font-size="10" text-anchor="middle">V(Maßlösung) in mL</text><text x="8" y="90" fill="#a9a8d6" font-size="10" transform="rotate(-90 8 90)" text-anchor="middle">pH</text>';
+  let d='';for(let v=0;v<=50;v+=0.5){d+=(v?' L':'M')+X(v)+' '+Y(Math.max(0,Math.min(14,titrPH(kind,v))));}
+  s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="2.4"/>';
+  return s+'</svg>';
+}
+function indLegend(){return '<div class="hint" style="width:100%;text-align:center">'+[['Methylorange','#ff7a90'],['Methylrot','#ffa24d'],['Bromthymolblau','#3ddbc0'],['Phenolphthalein','#c084fc']].map(function(r){return '<span style="white-space:nowrap;margin:0 8px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+r[1]+';opacity:.6;vertical-align:-2px"></span> '+r[0]+'</span>';}).join('')+'</div>';}
+function orbShapes(){
+  const f='fill="#6db3ff" fill-opacity=".55" stroke="#bfe0ff" stroke-width="1.5"';
+  const A='<svg class="gch" style="max-width:150px;display:inline-block" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" '+f+'/><text x="50" y="97" fill="#f1f0ff" font-size="11" text-anchor="middle">A</text></svg>';
+  const B='<svg class="gch" style="max-width:150px;display:inline-block" viewBox="0 0 100 100"><ellipse cx="50" cy="27" rx="15" ry="22" '+f+'/><ellipse cx="50" cy="73" rx="15" ry="22" '+f+'/><text x="50" y="97" fill="#f1f0ff" font-size="11" text-anchor="middle">B</text></svg>';
+  const C='<svg class="gch" style="max-width:150px;display:inline-block" viewBox="0 0 100 100"><ellipse cx="50" cy="26" rx="10" ry="20" '+f+' transform="rotate(0 50 50) rotate(45 50 26)"/><ellipse cx="50" cy="74" rx="10" ry="20" '+f+' transform="rotate(45 50 74)"/><ellipse cx="26" cy="50" rx="20" ry="10" '+f+' transform="rotate(45 26 50)"/><ellipse cx="74" cy="50" rx="20" ry="10" '+f+' transform="rotate(45 74 50)"/><text x="50" y="97" fill="#f1f0ff" font-size="11" text-anchor="middle">C</text></svg>';
+  return '<div class="burs">'+A+B+C+'</div>';
+}
+function initWG(){
+  document.querySelectorAll('#card .wg').forEach(function(el){
+    const h=document.getElementById(el.dataset.h),p=T.filter(function(x){return x.id===S.cur})[0].parts[+el.dataset.k];
+    ({memory:wgMemory,spectrum:wgSpectrum,slit:wgSlit,orbitals:wgOrbitals,mo:wgMO})[p.w](el,h,p);
+  });
+}
+
+/* ---------- Rendering ---------- */
+function partHTML(t,p,k){
+  const pre='p'+k;let h='<section class="part" data-k="'+k+'"'+(['mc','sel','rank'].indexOf(p.k)>=0?' data-m="'+pre+'"':'')+'>';
+  if(p.q)h+='<div class="q">'+R(p.q)+'</div>';
+  if(p.k==='mc'){
+    shuf(p.o.length,t.id+k).forEach(function(j){h+='<label class="opt"><input type="radio" name="'+pre+'" data-f="'+pre+'" value="'+j+'"><span>'+R(p.o[j])+'</span></label>';});
+  }else if(p.k==='sel'){
+    shuf(p.o.length,t.id+k).forEach(function(j){h+='<label class="opt"><input type="checkbox" data-f="'+pre+'c'+j+'"><span>'+R(p.o[j])+'</span></label>';});
+  }else if(p.k==='tf'){
+    p.s.forEach(function(s,i){h+='<div class="tfrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(s[0])+'</span><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="T"> richtig</label><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="F"> falsch</label></div>';});
+  }else if(p.k==='cloze'){
+    let i=0;h+='<div class="cloze" data-m="'+pre+'">'+R(p.t).replace(/@(\d)/g,function(m,n){const s=p.sels[n-1];let x='<select data-f="'+pre+'i'+(n-1)+'" data-m="'+pre+'i'+(n-1)+'"><option value="">–</option>';s.o.forEach(function(o,j){x+='<option value="'+j+'">'+esc(o)+'</option>'});return x+'</select>';})+'</div>';
+  }else if(p.k==='match'){
+    p.items.forEach(function(it,i){let x='<select data-f="'+pre+'i'+i+'"><option value="">– wählen –</option>';p.o.forEach(function(o,j){x+='<option value="'+j+'">'+esc(o)+'</option>'});h+='<div class="mrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(it[0])+'</span>'+x+'</select></div>';});
+  }else if(p.k==='rank'){
+    const n=p.items.length;shuf(n,t.id+k).forEach(function(i){let x='<select data-f="'+pre+'i'+i+'"><option value="">–</option>';for(let r=1;r<=n;r++)x+='<option value="'+r+'">'+r+'</option>';h+='<div class="mrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(p.items[i])+'</span>'+x+'</select></div>';});
+  }else if(p.k==='num'||p.k==='fill'||p.k==='eq'){
+    p.f.forEach(function(f,i){h+='<div class="frow" data-m="'+pre+'i'+i+'"><span class="s">'+R(f.l||'')+'</span><span><input type="text" class="'+(p.k==='eq'?'wide':'')+'" data-f="'+pre+'i'+i+'" inputmode="'+(p.k==='num'?'text':'text')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'+(f.u?'<span class="unit"> '+R(f.u)+'</span>':'')+'</span></div>';});
+    if(p.h)h+='<div class="hint">'+p.h+'</div>';
+  }else if(p.k==='oz'){
+    p.rows.forEach(function(r,ri){h+='<div class="ozrow"><span class="s">'+R(r.l)+'</span>';r.at.forEach(function(a,ai){h+='<span class="at" data-m="'+pre+'r'+ri+'a'+ai+'"><span>'+esc(a[0])+':</span><input type="text" class="sm" data-f="'+pre+'r'+ri+'a'+ai+'" autocomplete="off" autocapitalize="off" spellcheck="false"></span>';});h+='</div>';});
+    if(p.h)h+='<div class="hint">'+p.h+'</div>';
+  }else if(p.k==='game'){
+    h+='<div class="wg" data-k="'+k+'" data-h="'+pre+'" data-m="'+pre+'"></div><input type="hidden" id="'+pre+'" data-f="'+pre+'">';
+  }else if(p.k==='self'){
+    h+='<label class="opt" data-m="'+pre+'"><input type="checkbox" data-f="'+pre+'"><span>'+R(p.l)+'</span></label>';
+  }
+  return h+'</section>';
+}
+function chartSVG(el){
+  const v=+el.dataset.v,S=48,cy=140;
+  const Y=function(x){return cy+(x-v)*S};
+  let h='<defs><clipPath id="bc'+Math.round(v*100)+'"><rect x="36" y="0" width="60" height="280"/></clipPath></defs>';
+  h+='<rect x="36" y="0" width="60" height="280" fill="#16153a" stroke="#a9a8d6" stroke-width="2"/>';
+  h+='<g clip-path="url(#bc'+Math.round(v*100)+')"><rect x="38" y="0" width="56" height="'+Y(v)+'" fill="#6db3ff" opacity=".55"/><path d="M38 '+(Y(v)-5)+' Q66 '+(Y(v)+5)+' 94 '+(Y(v)-5)+'" fill="none" stroke="#bfe0ff" stroke-width="2"/></g>';
+  h+='<g stroke="#f1f0ff" fill="#f1f0ff" font-size="13" font-family="sans-serif">';
+  for(let i=Math.floor((v-3)*10);i<=Math.ceil((v+3)*10);i++){
+    const x=i/10,y=Y(x);if(y<6||y>274||x<0)continue;
+    const whole=i%10===0,half=i%5===0;
+    h+='<line x1="96" y1="'+y+'" x2="'+(96-(whole?26:half?18:10))+'" y2="'+y+'" stroke-width="'+(whole?2:1.2)+'"/>';
+    if(whole)h+='<text x="104" y="'+(y+5)+'" stroke="none">'+x+'</text>';
+  }
+  h+='</g>';
+  el.innerHTML=h;
+}
+function getVals(){const o={};$('card').querySelectorAll('[data-f]').forEach(function(el){if(el.type==='radio'){if(el.checked)o[el.dataset.f]=el.value;}else if(el.type==='checkbox'){o[el.dataset.f]=el.checked;}else o[el.dataset.f]=el.value;});return o;}
+function setVals(o){$('card').querySelectorAll('[data-f]').forEach(function(el){const v=o[el.dataset.f];if(el.type==='radio')el.checked=(v===el.value);else if(el.type==='checkbox')el.checked=!!v;else el.value=(v==null?'':v);});}
+
+function render(){
+  const t=byId(S.cur),top=TOP[t.t];
+  document.documentElement.style.setProperty('--acc',top.c);
+  const idx=T.filter(function(x){return x.t===t.t}).indexOf(t)+1;
+  let h='<span class="badge">'+top.n.replace('­','')+' · Aufgabe '+idx+'</span><h2>'+esc(t.title)+'</h2>';
+  if(t.text)h+='<div class="txt">'+R(t.text)+'</div>';
+  t.parts.forEach(function(p,k){h+=partHTML(t,p,k);});
+  h+='<div class="fb" id="fb"></div><div id="tipbox"></div><div id="solbox"></div>';
+  h+='<div class="btns"><button class="btn" id="bPrev">← Zurück</button><button class="btn" id="bTip">💡 Tipp</button><button class="btn main" id="bCheck">Prüfen</button><button class="btn" id="bSol">📖 Lösung</button><span class="sp"></span><button class="btn" id="bClear" title="Eingaben dieser Aufgabe löschen">↺</button><button class="btn" id="bNext">Weiter →</button></div>';
+  $('card').innerHTML=h;
+  $('card').querySelectorAll('svg.chart').forEach(chartSVG);
+  setVals(S.vals[t.id]||{});
+  if(t.init)t.init();
+  initWG();
+  showTips();if(S.sol[t.id])showSol();
+  const i=T.indexOf(t);$('bPrev').disabled=i===0;$('bNext').disabled=i===T.length-1;
+  renderNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderNav(){
+  const t=byId(S.cur);
+  let h='';Object.keys(TOP).forEach(function(k){
+    const L=T.filter(function(x){return x.t===k}),ok=L.filter(function(x){return S.st[x.id]==='ok'}).length;
+    h+='<button class="tab '+(k===t.t?'on':'')+'" style="--c:'+TOP[k].c+'" data-top="'+k+'"><span class="dot" style="background:'+TOP[k].c+'"></span><span><b>'+TOP[k].n+'</b><small>'+TOP[k].s+' · '+ok+'/'+L.length+'</small></span></button>';
+  });
+  $('tabs').innerHTML=h;
+  let c='';T.filter(function(x){return x.t===t.t}).forEach(function(x,i){c+='<button class="chip '+(S.st[x.id]||'')+(x.id===t.id?' cur':'')+'" data-id="'+x.id+'" title="'+esc(x.title)+'">'+(i+1)+'</button>';});
+  $('chips').innerHTML=c;
+  const ok=T.filter(function(x){return S.st[x.id]==='ok'}).length;
+  $('progTxt').textContent=ok+' / '+T.length+' gelöst';$('progBar').style.width=(ok/T.length*100)+'%';
+}
+function showTips(){
+  const t=byId(S.cur),n=S.tips[t.id]||0;
+  $('tipbox').innerHTML=n?'<div class="tipbox"><h4>💡 TIPP</h4><ul>'+t.tips.slice(0,n).map(function(x){return '<li>'+R(x)+'</li>'}).join('')+'</ul></div>':'';
+  $('bTip').disabled=n>=t.tips.length;
+}
+function solPart(p){
+  let h='';
+  function row(l,v){return '<div class="solrow">'+(l?l+' ':'')+'<b>'+v+'</b></div>';}
+  if(p.k==='mc')h+=row('',R(p.o[p.a]));
+  else if(p.k==='sel')h+=p.a.map(function(j){return row('✓',R(p.o[j]))}).join('');
+  else if(p.k==='tf')p.s.forEach(function(s){h+=row(s[1]?'✓ richtig:':'✗ falsch:',R(s[0]))});
+  else if(p.k==='cloze'){h+='<div class="solrow"><b>'+R(p.t).replace(/@(\d)/g,function(m,n){const s=p.sels[n-1];return '<u>'+esc(s.o[s.a])+'</u>'})+'</b></div>';}
+  else if(p.k==='match')p.items.forEach(function(it){h+=row(R(it[0])+' →',esc(p.o[it[1]]))});
+  else if(p.k==='rank'){if(p.solT)h+=row('',esc(p.solT));else p.items.forEach(function(it,i){h+=row(p.a[i]+'.',R(it))});}
+  else if(p.k==='num')p.f.forEach(function(f){h+=row(R(f.l),String(f.a).replace('.',',')+(f.u?' '+R(f.u):''))});
+  else if(p.k==='fill')p.f.forEach(function(f){h+=row(R(f.l)+':',fm(f.a[0]))});
+  else if(p.k==='eq')p.f.forEach(function(f){h+=row(R(f.l||''),fm(f.a[0]))});
+  else if(p.k==='oz')p.rows.forEach(function(r){h+=row(R(r.l)+':',r.at.map(function(a){return esc(a[0])+' '+(a[1]>0?'+':a[1]<0?'−':'')+Math.abs(a[1])}).join(' · '))});
+  else if(p.k==='game')h+=row('','Die Lösung findest du im Lösungsweg unten.');
+  else if(p.k==='self')h+=row('','Vergleiche dein Ergebnis mit dem Lösungsweg.');
+  return h;
+}
+function showSol(){
+  const t=byId(S.cur);let h='<div class="solbox"><h4>📖 LÖSUNG</h4>';
+  t.parts.forEach(function(p){h+=solPart(p)});
+  h+='<h4 style="margin-top:10px">LÖSUNGSWEG</h4>'+R(t.way)+'</div>';
+  $('solbox').innerHTML=h;$('bSol').textContent='📖 Lösung ausblenden';
+}
+
+/* ---------- Prüfen ---------- */
+function checkPart(p,k,v){
+  const pre='p'+k;const r={ok:true,empty:false,items:{},emp:{}};
+  function mark(key,ok){r.items[key]=ok;if(!ok)r.ok=false;}
+  function E(key,c){if(c){r.empty=true;r.emp[key]=true;}}
+  if(p.k==='mc'){E(pre,v[pre]==null);mark(pre,v[pre]===String(p.a));}
+  else if(p.k==='sel'){const sel=[];p.o.forEach(function(o,j){if(v[pre+'c'+j])sel.push(j)});E(pre,!sel.length);mark(pre,sel.join()===p.a.slice().sort(function(a,b){return a-b}).join());}
+  else if(p.k==='tf')p.s.forEach(function(s,i){const x=v[pre+'s'+i];E(pre+'i'+i,x==null);mark(pre+'i'+i,x===(s[1]?'T':'F'));});
+  else if(p.k==='cloze')p.sels.forEach(function(s,i){const x=v[pre+'i'+i];E(pre+'i'+i,!x);mark(pre+'i'+i,x===String(s.a));});
+  else if(p.k==='match')p.items.forEach(function(it,i){const x=v[pre+'i'+i];E(pre+'i'+i,!x);mark(pre+'i'+i,x===String(it[1]));});
+  else if(p.k==='rank'){
+    const n=p.items.length,rk=[];
+    for(let i=0;i<n;i++){const x=v[pre+'i'+i];E(pre+'i'+i,!x);rk.push(x?parseInt(x,10):0);}
+    const okAll=p.ok?p.ok(rk):rk.every(function(x,i){return x===p.a[i]});
+    mark(pre,okAll);
+    if(!p.ok)p.items.forEach(function(_,i){r.items[pre+'i'+i]=rk[i]===p.a[i]});
+  }
+  else if(p.k==='num')p.f.forEach(function(f,i){const x=(v[pre+'i'+i]||'').trim();E(pre+'i'+i,!x);const n=parseNum(x);const tol=f.abs!=null?f.abs:Math.abs(f.a)*f.rel;mark(pre+'i'+i,!isNaN(n)&&Math.abs(n-f.a)<=tol+1e-12);});
+  else if(p.k==='fill')p.f.forEach(function(f,i){const x=(v[pre+'i'+i]||'').trim();E(pre+'i'+i,!x);mark(pre+'i'+i,!!x&&checkSp(x,f.a));});
+  else if(p.k==='eq')p.f.forEach(function(f,i){const x=(v[pre+'i'+i]||'').trim();E(pre+'i'+i,!x);mark(pre+'i'+i,!!x&&checkEq(x,f.a));});
+  else if(p.k==='oz')p.rows.forEach(function(row,ri){row.at.forEach(function(a,ai){const key=pre+'r'+ri+'a'+ai;const x=(v[key]||'').trim();E(key,!x);const n=parseOZ(x);mark(key,!isNaN(n)&&n===a[1]);});});
+  else if(p.k==='game'){E(pre,v[pre]!=='1');mark(pre,v[pre]==='1');}
+  else if(p.k==='self'){E(pre,!v[pre]);mark(pre,!!v[pre]);}
+  return r;
+}
+function doCheck(){
+  const t=byId(S.cur),v=getVals();
+  const res=t.parts.map(function(p,k){return checkPart(p,k,v)});
+  $('card').querySelectorAll('.ok2,.bad2,.emp').forEach(function(e){e.classList.remove('ok2','bad2','emp')});
+  const anyEmpty=res.some(function(r){return r.empty});
+  if(anyEmpty){
+    res.forEach(function(r){Object.keys(r.emp).forEach(function(key){const el=$('card').querySelector('[data-m="'+key+'"]');if(el)el.classList.add('emp');});});
+    $('fb').className='fb info';$('fb').textContent=t.parts.some(function(p){return p.k==='game'})?'Es fehlen noch Eingaben – oder das Spiel/Experiment ist noch nicht abgeschlossen.':'Es fehlen noch Eingaben.';
+    say(pick(MSG.empty),'think');return;
+  }
+  let all=true;
+  res.forEach(function(r,k){Object.keys(r.items).forEach(function(key){const ok=r.items[key];const el=$('card').querySelector('[data-m="'+key+'"]');if(el)el.classList.add(ok?'ok2':'bad2');if(!ok)all=false;});if(!r.ok)all=false;});
+  if(all){
+    S.st[t.id]='ok';$('fb').className='fb ok';$('fb').textContent='✔ Richtig!';
+    const L=T.filter(function(x){return x.t===t.t}),topDone=L.every(function(x){return S.st[x.id]==='ok'}),allDone=T.every(function(x){return S.st[x.id]==='ok'});
+    say(allDone?pick(MSG.all):topDone?pick(MSG.topic):pick(MSG.ok),'cheer',allDone);
+  }else{
+    if(S.st[t.id]!=='ok')S.st[t.id]='bad';
+    $('fb').className='fb bad';$('fb').textContent='Noch nicht ganz richtig – rot markierte Stellen prüfen.';
+    say(pick(MSG.bad),'oops');
+  }
+  S.vals[t.id]=v;save();renderNav();
+}
+
+/* ---------- Navigation / Ereignisse ---------- */
+function go(id){try{persist();}catch(e){}S.cur=id;save();render();const t=byId(id);say(pick(MSG[t.t]),'happy');}
+function step(d){const i=T.indexOf(byId(S.cur))+d;if(i>=0&&i<T.length)go(T[i].id);}
+function persist(){const t=byId(S.cur);S.vals[t.id]=getVals();save();}
+document.addEventListener('click',function(e){
+  const el=e.target.closest('button,a');if(!el)return;
+  if(el.dataset.top){const f=T.filter(function(x){return x.t===el.dataset.top})[0];go(f.id);}
+  else if(el.dataset.id)go(el.dataset.id);
+  else if(el.id==='bPrev')step(-1);
+  else if(el.id==='bNext')step(1);
+  else if(el.id==='bCheck')doCheck();
+  else if(el.id==='bTip'){const t=byId(S.cur);S.tips[t.id]=Math.min((S.tips[t.id]||0)+1,t.tips.length);save();showTips();say(pick(MSG.tip),'think');}
+  else if(el.id==='bSol'){const t=byId(S.cur);if(S.sol[t.id]){S.sol[t.id]=false;$('solbox').innerHTML='';el.textContent='📖 Lösung';}else{S.sol[t.id]=true;if(S.st[t.id]!=='ok')S.st[t.id]='sol';showSol();say(pick(MSG.sol),'happy');renderNav();}save();}
+  else if(el.id==='bClear'){const t=byId(S.cur);delete S.vals[t.id];delete S.st[t.id];delete S.tips[t.id];delete S.sol[t.id];save();render();say('Aufgabe zurückgesetzt – neuer Versuch!','happy');}
+  else if(el.id==='btnSave'){persist();save();toast(memOnly?'Nur im Speicher – nutze „Spielstand“ → Code kopieren':'Gespeichert ✓');say(pick(MSG.saved),'happy');}
+  else if(el.id==='btnMenu'){persist();$('code').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('modal').classList.add('on');}
+  else if(el.id==='mClose')$('modal').classList.remove('on');
+  else if(el.id==='mCopy'){const c=$('code');c.select();try{navigator.clipboard.writeText(c.value);}catch(x){try{document.execCommand('copy');}catch(y){}}toast('Code kopiert');}
+  else if(el.id==='mLoad'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));if(o&&o.vals){S=Object.assign({cur:'F1',vals:{},st:{},tips:{},sol:{}},o);if(!byId(S.cur))S.cur='F1';save();$('modal').classList.remove('on');render();toast('Spielstand geladen');}else throw 0;}catch(x){toast('Code ungültig');}}
+  else if(el.id==='mReset'){if(confirm('Wirklich alles zurücksetzen?')){S={cur:'F1',vals:{},st:{},tips:{},sol:{}};save();$('modal').classList.remove('on');render();say(pick(MSG.hello),'happy');}}
+});
+let tmr=null;
+function onEdit(){clearTimeout(tmr);tmr=setTimeout(persist,250);}
+document.addEventListener('input',function(e){if(e.target.closest('#card'))onEdit();});
+document.addEventListener('change',function(e){if(e.target.closest('#card'))onEdit();});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='text'){e.preventDefault();persist();doCheck();}});
+
+load();if(!byId(S.cur))S.cur='F1';
+render();window.scrollTo(0,0);
+const nOk=T.filter(function(x){return S.st[x.id]==='ok'}).length;
+let seenX=false;try{seenX=!!sessionStorage.getItem('kt-expl');sessionStorage.setItem('kt-expl','1')}catch(e){}
+say(seenX?(nOk?'Willkommen zurück! Du hast schon '+nOk+' Aufgaben geschafft.':pick(MSG.hello)):'Hier trainierst du für die Klausur: Indikatorfarbstoffe, Orbitalmodell und Redoxreaktionen. Such dir ein Thema und eine Aufgabe aus, dein Stand wird automatisch gespeichert.'+(nOk?' Du hast schon '+nOk+' Aufgaben geschafft.':''),'happy');
+window.__KT={T:T,S:function(){return S},go:go,parseNum:parseNum,parseOZ:parseOZ,checkEq:checkEq,checkSp:checkSp};
+})();
+
+/* ---------- Kolbi frei beweglich (startet in der Seitenleiste; nur er und seine Sprechblase wandern) ---------- */
+(function(){
+  const mas=document.getElementById('mascot'),grip=document.getElementById('kolbi'),bub=document.getElementById('bubble'),back=document.getElementById('mback');
+  const fl=document.createElement('div');fl.id='kfloat';let d=null,on=false;
+  function vw(){return window.innerWidth}
+  function vh(){return window.innerHeight}
+  function setPos(x,y){const w=fl.offsetWidth,h=fl.offsetHeight;x=Math.max(4,Math.min(vw()-w-4,x));y=Math.max(4,Math.min(vh()-h-4,y));fl.style.left=x+'px';fl.style.top=y+'px'}
+  function free(){
+    if(on)return;const r=grip.getBoundingClientRect();
+    fl.appendChild(back);fl.appendChild(grip);fl.appendChild(bub);document.body.appendChild(fl);mas.classList.add('free');on=true;setPos(r.left,r.top);
+  }
+  function home(){
+    if(!on)return;mas.appendChild(back);mas.appendChild(grip);mas.appendChild(bub);
+    if(fl.parentNode)fl.parentNode.removeChild(fl);mas.classList.remove('free');on=false;fl.style.left=fl.style.top='';
+    try{sessionStorage.removeItem('kt-kolbi')}catch(e){}
+  }
+  function save(){const r=fl.getBoundingClientRect();try{sessionStorage.setItem('kt-kolbi',JSON.stringify({fx:r.left/vw(),fy:r.top/vh()}))}catch(e){}}
+  grip.addEventListener('dragstart',function(e){e.preventDefault()});
+  grip.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'){if(e.button!==0)return;e.preventDefault()}
+    const r=grip.getBoundingClientRect();d={sx:e.clientX,sy:e.clientY,px:r.left,py:r.top,moved:false};
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;
+    if(!d.moved&&Math.abs(dx)+Math.abs(dy)>6){d.moved=true;free();grip.classList.add('drag');const r=fl.getBoundingClientRect();d.px=r.left;d.py=r.top}
+    if(d.moved)setPos(d.px+dx,d.py+dy);
+  });
+  function end(){if(!d)return;const m=d.moved;d=null;grip.classList.remove('drag');if(m)save()}
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  grip.addEventListener('dblclick',home);back.addEventListener('click',home);
+  window.addEventListener('resize',function(){if(on){const r=fl.getBoundingClientRect();setPos(r.left,r.top)}});
+  try{const s=JSON.parse(sessionStorage.getItem('kt-kolbi')||'null');if(s&&isFinite(s.fx)){free();setPos(s.fx*vw(),s.fy*vh())}}catch(e){}
+})();
+</script>
+<script src="../../../../kolbi/neumann-lernen.js"></script>
+</body>
+</html>

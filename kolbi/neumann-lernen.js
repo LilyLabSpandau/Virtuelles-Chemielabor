@@ -21,6 +21,7 @@
     'Molekuelbau-und-Dipol': { aufgabe: 'Arbeite die Kapitel nacheinander durch. Jedes hat einen Merkkasten, ein Musterbeispiel und Übungen. Probiere erst selbst, dann hilft dir der Tipp. Mit „Prüfen“ siehst du, ob deine Antwort stimmt.', hilfe: 'Wähle oben ein Kapitel und beginne mit dem Merkkasten.', glossare: ['molekuelbau'] },
     'Loeslichkeit': { aufgabe: 'Du untersuchst die Löslichkeit in mehreren Modulen. Das erste Modul, die Grundlagen der Polarität, ist Pflicht. Löse die Aufgaben der Reihe nach und prüfe sie.', hilfe: 'Beginne mit Modul 1 und lies die Erklärungen, bevor du das Quiz bearbeitest.', glossare: ['molekuelbau', 'loeslichkeit'] },
     'Eigenschaften-des-Wassers': { aufgabe: 'Du wiederholst Aufbau und Eigenschaften des Wassers in mehreren Modulen. Beginne mit dem Aufbau des Moleküls und arbeite dich nach unten vor.', hilfe: 'Lies zuerst den Text im Modul und bearbeite dann die Aufgaben dazu.', glossare: ['molekuelbau', 'wasser'] },
+    'Klausurtraining-LK': { aufgabe: 'Du bereitest dich auf die Klausur zu Indikatorfarbstoffen, Orbitalmodell und Redoxreaktionen vor. Wähle eine Aufgabe, löse sie und vergleiche dann mit dem Lösungsweg. Zwischendurch warten Experimente und Spiele. Dein Stand wird automatisch gespeichert.', hilfe: 'Du kannst jederzeit zwischen den Aufgaben wechseln. Schreibe bei offenen Aufgaben in ganzen Sätzen und vergleiche dann mit dem Erwartungshorizont.', glossare: ['klausurtraining-lk'] },
     'Klausurtraining': { aufgabe: 'Du trainierst typische Klausuraufgaben zu Säure-Base-Konzepten, Stärke, Titration und Redox. Wähle eine Aufgabe, löse sie und vergleiche dann mit dem Lösungsweg. Dein Stand wird automatisch gespeichert.', hilfe: 'Wechsle jederzeit zwischen den Aufgaben. Arbeite sauber und begründe in ganzen Sätzen.', glossare: ['klausurtraining'] }
   };
   var app = M[key] || { aufgabe: 'Arbeite die Aufgaben nacheinander durch und prüfe deine Antworten.', hilfe: '', glossare: [] };
@@ -67,7 +68,7 @@
   function init() {
     Begleiter.init({ mode: 'lernen', offsetBottom: 56, aufgabe: app.aufgabe, hilfe: app.hilfe, tipps: [] });
     if (!window.NEUMANN_EXPLICIT) watch();
-    if (key === 'Klausurtraining') { var st = document.createElement('style'); st.textContent = '.mascot,#kfloat{display:none!important}'; document.head.appendChild(st); }   // eigenes Kolbi-Maskottchen dieser Seite ausblenden
+    if (key === 'Klausurtraining' || key === 'Klausurtraining-LK') { var st = document.createElement('style'); st.textContent = '.mascot,#kfloat{display:none!important}'; document.head.appendChild(st); }   // eigenes Kolbi-Maskottchen dieser Seite ausblenden
   }
   function load(files, done) {
     var i = 0; (function next() {
