@@ -164,6 +164,7 @@ table.dat th,table.dat td{border:1px solid var(--line);padding:3px 8px;text-alig
 <body>
 <header>
   <h1>Klausurtraining LK<small>Indikatorfarbstoffe · Orbitalmodell · Redoxreaktionen</small></h1>
+  <button class="hbtn" id="btnWheel" type="button">🎨 <span>Farbkreis</span></button>
   <button class="hbtn" id="btnSave">💾 <span>Speichern</span></button>
   <button class="hbtn" id="btnMenu">☰ Spielstand</button>
   <a class="hbtn" href="../index.html">← Zur Pinnwand</a>
@@ -190,6 +191,13 @@ table.dat th,table.dat td{border:1px solid var(--line);padding:3px 8px;text-alig
     <button class="btn" id="mReset">Alles zurücksetzen</button>
     <span class="sp"></span><button class="btn" id="mClose">Schließen</button>
   </div>
+</div></div>
+<div class="modal" id="wheelModal"><div class="mbox" style="max-width:480px">
+  <h3 style="margin-top:0">Farbkreis: absorbierte Farbe und Komplementärfarbe</h3>
+  <p style="margin:.3em 0;color:var(--mut);font-size:14px">Tippe auf eine Farbe: Sie wird absorbiert. Gegenüber siehst du die Farbe, in der die Lösung erscheint.</p>
+  <svg id="wheelSvg" viewBox="-110 -110 220 220" style="width:100%;max-width:340px;display:block;margin:0 auto" role="img" aria-label="Farbkreis"></svg>
+  <div id="wheelInfo" style="min-height:64px;margin-top:8px;background:#1a1a42;border-radius:12px;padding:10px 12px;font-size:15px">Wähle eine Farbe im Kreis.</div>
+  <div class="btns"><span class="sp"></span><button class="btn" id="wheelClose" type="button">Schließen</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -1160,6 +1168,36 @@ window.__KT={T:T,S:function(){return S},go:go,parseNum:parseNum,parseOZ:parseOZ,
   grip.addEventListener('dblclick',home);back.addEventListener('click',home);
   window.addEventListener('resize',function(){if(on){const r=fl.getBoundingClientRect();setPos(r.left,r.top)}});
   try{const s=JSON.parse(sessionStorage.getItem('kt-kolbi')||'null');if(s&&isFinite(s.fx)){free();setPos(s.fx*vw(),s.fy*vh())}}catch(e){}
+})();
+</script>
+<script>
+(function(){
+var C=[['violett','#7b3fb5','400–430 nm','#fff'],['blau','#2f5fd4','430–480 nm','#fff'],['grünblau','#1f9bc9','480–490 nm','#06202b'],['türkis (blaugrün)','#17b8a2','490–500 nm','#06332c'],['grün','#2fcf4a','500–560 nm','#06260f'],['gelbgrün','#b8dc3a','560–580 nm','#2a3300'],['gelb','#f4d21b','580–595 nm','#3a2f00'],['orange','#ff8a1c','595–605 nm','#3a1c00'],['rot','#e8302a','605–750 nm','#fff'],['purpur','#b0245f','Mischfarbe, kein einzelner Wellenlängenbereich','#fff']];
+var N=C.length,svg=document.getElementById('wheelSvg'),info=document.getElementById('wheelInfo'),sel=-1;
+function pt(r,a){return [r*Math.cos(a),r*Math.sin(a)];}
+function draw(){
+  var h='',i;
+  for(i=0;i<N;i++){
+    var a0=(i-.5)*2*Math.PI/N-Math.PI/2,a1=(i+.5)*2*Math.PI/N-Math.PI/2,p0=pt(104,a0),p1=pt(104,a1),q1=pt(36,a1),q0=pt(36,a0),m=pt(72,(a0+a1)/2);
+    var on=i===sel,opp=sel>=0&&i===(sel+N/2)%N;
+    h+='<g data-i="'+i+'" style="cursor:pointer"><path d="M'+p0+' A104 104 0 0 1 '+p1+' L'+q1+' A36 36 0 0 0 '+q0+' Z" fill="'+C[i][1]+'" stroke="'+(on?'#fff':opp?'#ffe27a':'#12112b')+'" stroke-width="'+(on||opp?4:1.5)+'"/>'+
+    '<text x="'+m[0]+'" y="'+(m[1]+3)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+C[i][3]+'" style="pointer-events:none">'+C[i][0].replace(' (blaugrün)','')+'</text></g>';
+  }
+  h+='<text x="0" y="3" text-anchor="middle" font-size="9" fill="#a9a8d6">'+(sel<0?'λ':'↔')+'</text>';
+  svg.innerHTML=h;
+}
+function show(i){
+  sel=i;var o=(i+N/2)%N;draw();
+  var wl=C[i][2].indexOf('nm')>0?' ('+C[i][2]+')':'';
+  info.innerHTML='<b>Absorbiert:</b> '+C[i][0]+wl+'<br><b>Du siehst:</b> <span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+C[o][1]+';vertical-align:-2px"></span> '+C[o][0]+(C[i][2].indexOf('nm')>0?'':' <small style="color:var(--mut)">('+C[i][2]+')</small>');
+}
+svg.addEventListener('click',function(e){var g=e.target.closest('g[data-i]');if(g)show(+g.dataset.i);});
+var m=document.getElementById('wheelModal');
+function open(){m.classList.add('on');draw();}function close(){m.classList.remove('on');}
+document.getElementById('btnWheel').addEventListener('click',open);
+document.getElementById('wheelClose').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 <script src="../../../../kolbi/neumann-lernen.js"></script>
