@@ -945,6 +945,14 @@ function initWG(){
 }
 
 /* ---------- Rendering ---------- */
+function tfOrder(t,k,p){
+  const n=p.s.length;let o;
+  for(let a=0;a<60;a++){o=shuf(n,t.id+k+'tf'+a);const b=o.map(function(i){return p.s[i][1]});let good=!b.every(function(x){return x===b[0]});
+    for(let i=0;i+2<n&&good;i++)if(b[i]===b[i+1]&&b[i+1]===b[i+2])good=false;
+    for(let i=0;i+3<n&&good;i++)if(b[i]!==b[i+1]&&b[i+1]!==b[i+2]&&b[i+2]!==b[i+3])good=false;
+    if(good)return o;}
+  return o;
+}
 function partHTML(t,p,k){
   const pre='p'+k;let h='<section class="part" data-k="'+k+'"'+(['mc','sel','rank'].indexOf(p.k)>=0?' data-m="'+pre+'"':'')+'>';
   if(p.q)h+='<div class="q">'+R(p.q)+'</div>';
@@ -953,11 +961,11 @@ function partHTML(t,p,k){
   }else if(p.k==='sel'){
     shuf(p.o.length,t.id+k).forEach(function(j){h+='<label class="opt"><input type="checkbox" data-f="'+pre+'c'+j+'"><span>'+R(p.o[j])+'</span></label>';});
   }else if(p.k==='tf'){
-    p.s.forEach(function(s,i){h+='<div class="tfrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(s[0])+'</span><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="T"> richtig</label><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="F"> falsch</label></div>';});
+    tfOrder(t,k,p).forEach(function(i){const s=p.s[i];h+='<div class="tfrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(s[0])+'</span><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="T"> richtig</label><label><input type="radio" name="'+pre+'s'+i+'" data-f="'+pre+'s'+i+'" value="F"> falsch</label></div>';});
   }else if(p.k==='cloze'){
-    let i=0;h+='<div class="cloze" data-m="'+pre+'">'+R(p.t).replace(/@(\d)/g,function(m,n){const s=p.sels[n-1];let x='<select data-f="'+pre+'i'+(n-1)+'" data-m="'+pre+'i'+(n-1)+'"><option value="">–</option>';s.o.forEach(function(o,j){x+='<option value="'+j+'">'+esc(o)+'</option>'});return x+'</select>';})+'</div>';
+    let i=0;h+='<div class="cloze" data-m="'+pre+'">'+R(p.t).replace(/@(\d)/g,function(m,n){const s=p.sels[n-1];let x='<select data-f="'+pre+'i'+(n-1)+'" data-m="'+pre+'i'+(n-1)+'"><option value="">–</option>';shuf(s.o.length,t.id+k+'c'+n).forEach(function(j){x+='<option value="'+j+'">'+esc(s.o[j])+'</option>'});return x+'</select>';})+'</div>';
   }else if(p.k==='match'){
-    p.items.forEach(function(it,i){let x='<select data-f="'+pre+'i'+i+'"><option value="">– wählen –</option>';p.o.forEach(function(o,j){x+='<option value="'+j+'">'+esc(o)+'</option>'});h+='<div class="mrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(it[0])+'</span>'+x+'</select></div>';});
+    shuf(p.items.length,t.id+k+'mi').forEach(function(i){const it=p.items[i];let x='<select data-f="'+pre+'i'+i+'"><option value="">– wählen –</option>';shuf(p.o.length,t.id+k+'mo').forEach(function(j){x+='<option value="'+j+'">'+esc(p.o[j])+'</option>'});h+='<div class="mrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(it[0])+'</span>'+x+'</select></div>';});
   }else if(p.k==='rank'){
     const n=p.items.length;shuf(n,t.id+k).forEach(function(i){let x='<select data-f="'+pre+'i'+i+'"><option value="">–</option>';for(let r=1;r<=n;r++)x+='<option value="'+r+'">'+r+'</option>';h+='<div class="mrow" data-m="'+pre+'i'+i+'"><span class="s">'+R(p.items[i])+'</span>'+x+'</select></div>';});
   }else if(p.k==='num'||p.k==='fill'||p.k==='eq'){
