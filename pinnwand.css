@@ -170,3 +170,22 @@ body { min-height: 100vh; display: flex; flex-direction: column; justify-content
   .note { width: auto; min-height: 96px; }
   .leer { position: static; width: auto; margin: 20px 14px; font-size: 1.1em; }
 }
+
+/* Mehr als sechs Zettel: enger hängen, damit alle auf dem Kork bleiben */
+.notes.viele { gap: 1.8em 1.6em; }
+.notes.viele .note { min-height: calc(var(--w) * 0.088); padding: 1.7em 1em .9em; }
+.notes.viele .note b { font-size: 1.02em; hyphens: auto; }
+.notes.viele .note:nth-child(n) { margin-top: 0; }
+.note b { hyphens: auto; }
+
+/* Drei Reihen Zettel (Querformat) */
+@media (min-aspect-ratio: 1/1) {
+  .notes.viele { gap: 1.3em 1.5em; padding-top: .6em; }
+  .notes.viele .note { min-height: 0; padding: 1.35em .9em .75em; }
+  .notes.viele .note b { font-size: 1.02em; }
+  .notes.viele .note::after { margin-top: .35em; padding: .1em .6em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .notes.viele { gap: 28px 18px; }
+  .notes.viele .note { min-height: 96px; padding: 1.9em 1.1em 1.1em; }
+}
