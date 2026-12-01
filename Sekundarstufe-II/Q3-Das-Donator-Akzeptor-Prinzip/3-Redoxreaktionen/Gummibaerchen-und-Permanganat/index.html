@@ -223,6 +223,18 @@
   table.awt{width:100%;table-layout:fixed}table.awt th{font-size:13px;overflow-wrap:anywhere;hyphens:auto}
   table.awt th:first-child,table.awt td:first-child{width:29%}
   .awimg{width:100%;max-width:200px;display:block;border-radius:8px}
+  .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-size:18px;font-weight:600;margin:6px 0 10px;overflow-wrap:anywhere}
+  .eqsp{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.eqop{padding:0 3px;color:#64748b}
+  .eqsp select{min-height:38px;padding:3px 4px;font-weight:700}
+  table.bil{width:auto;min-width:240px;font-size:14px}table.bil td,table.bil th{padding:3px 10px;text-align:center}table.bil td:first-child,table.bil th:first-child{text-align:left}
+  table.bil tr.eqok td{background:#f1fbf4}table.bil tr.eqno td{background:#fdf3f3}
+  .wgcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+  @media (max-width:640px){.wgcards{grid-template-columns:1fr}}
+  .wc{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+  .wc .wh{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--pri2)}
+  .wc .weq{font-size:16.5px;font-weight:600;margin:3px 0 6px;overflow-wrap:anywhere}
+  .wm{display:flex;gap:10px;align-items:center}.wm .btn{min-width:48px;font-size:20px;padding:4px 12px}.wm b{font-size:20px;min-width:52px;text-align:center}
+  .wsvg{width:100%;max-width:520px;margin:4px auto;background:linear-gradient(#f4f8fc,#e6eef7);border-radius:12px}
   .giv{font-size:20px;font-weight:700}
   svg.sf{width:112px;height:auto;display:block;margin:0 auto;color:#1e293b}.card2 svg.sf{width:108px}.card2.on svg.sf{color:#fff}
   .slot{min-width:84px;min-height:46px;border:2px dashed #94a3b8;background:#f8fafc;border-radius:10px;font:inherit;font-size:20px;font-weight:700;cursor:pointer;color:#64748b}
@@ -246,6 +258,7 @@
     <button class="tab on" role="tab" data-t="m1" id="tab-m1">1 · Beobachten<span class="done">✔</span><small>3D-Petrischale und Fotos</small></button>
     <button class="tab" role="tab" data-t="m2" id="tab-m2">2 · Auswertung<span class="done">✔</span><small>Fotos in die Tabelle einordnen</small></button>
     <button class="tab" role="tab" data-t="m3" id="tab-m3">3 · Weiterdenken<span class="done">✔</span><small>Elektronen und Rolle des Zuckers</small></button>
+    <button class="tab" role="tab" data-t="m4" id="tab-m4">4 · Gesamtgleichung<span class="done">✔</span><small>Aus Teilgleichungen aufstellen</small></button>
   </div>
 
   <section class="mod on" id="m1" role="tabpanel">
@@ -287,14 +300,23 @@
     <h2>Station 3: Weiterdenken</h2>
     <div class="lead"><p><b>Auftrag:</b> Überlege, was bei der Reaktion mit den Elektronen geschieht, und beantworte die Fragen.</p></div>
     <div id="m3q"></div>
-    <p class="small">Wie man aus Teilgleichungen eine Gesamtgleichung aufstellt, übst du in der <a href="../Gesamtgleichung-aus-Teilgleichungen/index.html">Redox-Werkstatt</a>.</p>
+    <p class="small">Wie man aus Teilgleichungen eine Gesamtgleichung aufstellt, übst du in Station 4 und ausführlicher in der <a href="../Gesamtgleichung-aus-Teilgleichungen/index.html">Redox-Werkstatt</a>.</p>
+  </section>
+
+  <section class="mod" id="m4" role="tabpanel">
+    <h2>Station 4: Gesamtgleichung</h2>
+    <div class="lead"><p><b>Auftrag:</b> Der Zucker im Gummibärchen (Glucose) reduziert das Permanganat. Stelle die beiden Teilgleichungen auf und füge sie zur Gesamtgleichung zusammen. Betrachte die Reaktion bis zum Mangan(II)-Ion in saurer Lösung.</p></div>
+    <div id="m4g"></div>
+    <div class="merke" id="m4merke" hidden><b class="t">Merke:</b> Die Elektronen aus der Oxidation müssen genau von der Reduktion aufgenommen werden. Deshalb werden die Teilgleichungen mit dem kleinsten gemeinsamen Vielfachen der Elektronenzahlen multipliziert, addiert und anschließend gekürzt.</div>
   </section>
 </div>
 <script src="../../../../vendor/three.min.js"></script>
 <script src="common.js"></script>
+<script src="redox.js"></script>
 <script src="gb.js"></script>
 <script src="aw.js"></script>
 <script src="m3.js"></script>
+<script src="m4.js"></script>
 <script src="../../../../kolbi/kolbi-app.js"></script>
 <a href="/Virtuelles-Chemielabor/impressum.html" style="position: fixed; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; padding: 5px 10px; text-decoration: none; border-radius: 5px; font-family: sans-serif; font-size: 12px; z-index: 9999;">Impressum &amp; Datenschutz</a>
 </body>
