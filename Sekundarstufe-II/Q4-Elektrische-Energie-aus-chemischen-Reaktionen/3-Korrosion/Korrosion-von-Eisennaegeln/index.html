@@ -56,11 +56,23 @@
   .pg { display:grid; gap:10px; } @media (min-width:900px) { .pg { grid-template-columns:repeat(3,1fr); } }
   details.glass summary { cursor:pointer; font-weight:800; font-size:16.5px; }
   details .eq { margin:6px 0 6px 12px; padding:6px 10px; background:rgba(0,0,0,.25); border-left:3px solid var(--org); border-radius:6px; font-size:14.5px; }
+  #tasks .task { border-top:1px solid var(--line); padding:12px 0 4px; } #tasks .task:first-of-type { border-top:0; }
+  #tasks select, #tasks input[type=number] { font:inherit; font-size:14.5px; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:8px; padding:3px 6px; max-width:100%; }
+  #tasks input[type=number] { width:58px; text-align:center; }
+  #tasks .opt { display:block; padding:7px 10px; margin:5px 0; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.05); cursor:pointer; }
+  #tasks .opt input { margin-right:8px; }
+  #tasks .gap { line-height:2.2; } #tasks .eqn { margin:6px 0; font-size:16px; }
+  #tasks .rowm { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:5px 0; }
+  #tasks .rowm b { min-width:170px; }
+  #tasks .ok { outline:2px solid var(--ok); outline-offset:1px; } #tasks .no { outline:2px solid var(--bad); outline-offset:1px; }
+  #tasks .fb { min-height:20px; margin:6px 0; font-size:14px; } #tasks .fb.good { color:var(--ok); } #tasks .fb.bad { color:var(--bad); }
+  #tasks .expl { display:none; margin:6px 0 0; padding:8px 12px; border-left:3px solid var(--cy); background:rgba(0,0,0,.25); border-radius:6px; font-size:14px; }
+  #tasks .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; } #tasks .btn { padding:8px 14px; font-size:14px; }
   @keyframes rise { 0% { transform:translateY(0); opacity:0; } 12% { opacity:.9; } 88% { opacity:.7; } 100% { transform:translateY(-108px); opacity:0; } }
   .bub { animation-name:rise; animation-iteration-count:infinite; animation-timing-function:linear; }
   @media print {
     body { background:#fff; color:#000; } .wrap { max-width:none; padding:0; }
-    .back, #how, .layout, #predict, details, .noprint { display:none !important; }
+    .back, #how, .layout, #predict, details, #tasks, .noprint { display:none !important; }
     .glass { background:#fff; border:1px solid #999; box-shadow:none; color:#000; } h1 { color:#000; background:none; -webkit-text-fill-color:#000; }
     textarea { background:#fff; color:#000; border:1px solid #999; min-height:90px; } .muted { color:#333; }
   }
@@ -80,6 +92,7 @@
       <li><b>Halte eine Vermutung fest</b>, bevor du den Versuch startest.</li>
       <li><b>Starte die Zeitraffung</b> und beobachte die Nägel. Mit dem Regler kannst du jeden Zeitpunkt ansteuern.</li>
       <li><b>Schreibe dein Protokoll</b> und erkläre die Unterschiede.</li>
+      <li><b>Bearbeite die Aufgaben</b> unter dem Protokoll.</li>
     </ol>
   </div>
 
@@ -128,15 +141,25 @@
     <p class="noprint" style="margin:10px 0 0"><button class="btn sec" type="button" onclick="window.print()">🖨 Protokoll drucken</button></p>
   </section>
 
+  <section class="glass" id="tasks">
+    <h2>Aufgaben</h2>
+    <p class="muted small" style="margin:0 0 6px">Bearbeite die Aufgaben mit deinen Beobachtungen. Mit „Prüfen“ siehst du, was stimmt. Deine Eingaben werden nicht gespeichert.</p>
+    <div id="taskList"></div>
+  </section>
+
   <details class="glass" id="explain">
-    <summary>Erklärung zum Nachlesen (öffne sie erst nach deinem Protokoll)</summary>
+    <summary>Erklärung zum Nachlesen (öffne sie erst nach Protokoll und Aufgaben)</summary>
     <h3 style="margin-top:10px">Sauerstoffkorrosion (Rosten)</h3>
-    <p class="small" style="margin:0">Eisen gibt Elektronen ab (Oxidation, Eisen ist der Donator). Sauerstoff nimmt sie auf (Reduktion, Sauerstoff ist der Akzeptor). Beides läuft gleichzeitig an der feuchten Eisenoberfläche ab.</p>
-    <div class="eq">Oxidation: Fe → Fe²⁺ + 2 e⁻<br>Reduktion: O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻</div>
+    <p class="small" style="margin:0">An der Eisenoberfläche bilden sich Lokalelemente: Manche Bereiche wirken als Anode, andere als Kathode. Das Wasser mit gelösten Ionen verbindet sie als Elektrolyt.</p>
+    <div class="eq">Anode (Oxidation): Fe → Fe²⁺ + 2 e⁻<br>Kathode (Reduktion): O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻</div>
     <div class="eq">Gesamt: 2 Fe + O₂ + 2 H₂O → 2 Fe(OH)₂<br>Weiter mit Sauerstoff: Fe(OH)₂ wird zu Fe(OH)₃ bzw. wasserhaltigem Eisen(III)-oxid Fe₂O₃ · x H₂O (Rost) oxidiert. Die Oxidationszahl von Eisen steigt von 0 über +II auf +III.</div>
-    <p class="small" style="margin:0">Rosten braucht also Sauerstoff und Wasser. Gelöste Salze beschleunigen die Reaktion, weil die Ionen den Austausch der Ladungen im Wasser erleichtern. Beim gekochten Wasser ist der gelöste Sauerstoff vertrieben, die Ölschicht verhindert, dass neuer Sauerstoff hineingelangt. In trockener Luft fehlt das Wasser, in dem die Teilchen reagieren können.</p>
+    <p class="small" style="margin:0">Rosten braucht also Sauerstoff und Wasser. Gelöste Salze erhöhen die Leitfähigkeit des Elektrolyten und beschleunigen die Korrosion. Beim Kochen wird der gelöste Sauerstoff vertrieben. Kühlt das Wasser offen ab, löst sich neuer Sauerstoff aus der Luft, und der Nagel rostet fast wie in destilliertem Wasser. Eine Ölschicht bremst den Nachschub stark, schließt ihn aber nicht vollständig ab: Sauerstoff löst sich auch in Öl und gelangt langsam bis zum Wasser. Außerdem haftet etwas Luft am Nagel, und an der Stelle, an der der Nagel durch die Grenzschicht ragt, ist Sauerstoff vorhanden. Deshalb rostet der Nagel mit Ölschicht deutlich später und weniger, aber nicht gar nicht. In trockener Luft fehlt das Wasser als Elektrolyt.</p>
+    <h3 style="margin-top:12px">Magnetit bei Sauerstoffmangel</h3>
+    <p class="small" style="margin:0">Bei wenig Sauerstoff bleibt die Oxidation bei Eisen(II) stehen. Fe(OH)₂ ist weiß bis grünlich und wandelt sich zu schwarzem Magnetit Fe₃O₄ um (Schikorr-Reaktion). In heißem Wasser reagiert Eisen auch direkt mit Wasser, es wird oxidiert und Wasser zu H₂ reduziert.</p>
+    <div class="eq">3 Fe(OH)₂ → Fe₃O₄ + H₂ + 2 H₂O<br>3 Fe + 4 H₂O → Fe₃O₄ + 4 H₂</div>
+    <p class="small" style="margin:0">Magnetit enthält Fe²⁺ und Fe³⁺ im Verhältnis 1 : 2. Die dichte schwarze Schicht schützt das Eisen vor weiterer Korrosion (Passivierung, Prinzip des Brünierens). Mit einem Magneten und verdünnter Salzsäure lässt sie sich von Rost unterscheiden: Magnetit wird vom Magneten angezogen und löst sich nur langsam.</p>
     <h3 style="margin-top:12px">Säurekorrosion</h3>
-    <div class="eq">Oxidation: Fe → Fe²⁺ + 2 e⁻<br>Reduktion: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O<br>Gesamt: Fe + 2 H₃O⁺ → Fe²⁺ + H₂ + 2 H₂O</div>
+    <div class="eq">Anode: Fe → Fe²⁺ + 2 e⁻<br>Kathode: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O<br>Gesamt: Fe + 2 H₃O⁺ → Fe²⁺ + H₂ + 2 H₂O</div>
     <p class="small" style="margin:0">In stark saurer Lösung wird Eisen unter Wasserstoffentwicklung aufgelöst, es bildet sich kein Rost, weil die Eisen-Ionen gelöst bleiben. Je niedriger der pH-Wert, desto schneller läuft die Auflösung. Die Fe²⁺-Ionen färben die Lösung blassgrün. Erst an der Luft werden sie zu Fe³⁺ oxidiert, und die Lösung wird gelbbraun.</p>
     <h3 style="margin-top:12px">Einfluss des pH-Werts</h3>
     <p class="small" style="margin:0">Im neutralen bis schwach sauren Bereich rostet Eisen, die Sauerstoffkorrosion hängt hier kaum vom pH-Wert ab. In stark alkalischer Lösung bildet sich eine dichte Hydroxid- bzw. Oxidschicht (Passivierung), die das Eisen schützt, sodass es kaum rostet.</p>
@@ -163,8 +186,11 @@ var C = {
             rust:function (t) { return .9 * (1 - Math.exp(-t / 3.5)); } },
   salt:   { name:'Kochsalzlösung', tag:'w = 3 %, offenes Becherglas', liquid:true, oil:false,
             rust:function (t) { return 1 * (1 - Math.exp(-t / 1.3)); } },
-  boiled: { name:'Gekochtes destilliertes Wasser', tag:'mit Ölschicht', liquid:true, oil:true,
-            rust:function (t) { return .06 * (1 - Math.exp(-t / 6)); } },
+  boiled: { name:'Gekochtes Wasser mit Ölschicht', tag:'destilliert, 5 min gekocht', liquid:true, oil:true,
+            rust:function (t) { return .18 * (1 - Math.exp(-t / 9)); },
+            dark:function (t) { return .85 * (1 - Math.exp(-t / 1.4)); } },
+  boiledopen: { name:'Gekochtes Wasser ohne Ölschicht', tag:'destilliert, 5 min gekocht, offen abgekühlt', liquid:true, oil:false,
+            rust:function (t) { return .8 * (1 - Math.exp(-t / 5.5)); } },
   ph:     { name:'Lösung mit einstellbarem pH-Wert', tag:'Salzsäure bzw. Natronlauge, offenes Becherglas', liquid:true, oil:false, ph:true,
             rust:function (t, p) {
               var tau = p >= 6 ? 3.5 : Math.max(2.5, 2.5 + (p - 4) * .5);
@@ -172,7 +198,7 @@ var C = {
   dry:    { name:'Trockene Luft', tag:'verschlossen, mit Calciumchlorid als Trockenmittel', liquid:false, oil:false,
             rust:function () { return 0; } }
 };
-var ORDER = ['dest', 'tap', 'salt', 'boiled', 'ph', 'dry'];
+var ORDER = ['dest', 'tap', 'salt', 'boiled', 'boiledopen', 'ph', 'dry'];
 var NAILX = [72, 110, 148];
 
 var slots = [null, null, null];
@@ -269,6 +295,7 @@ function nailSVG(i, cx, k) {
   s1 += '<rect x="' + (cx - 4) + '" y="41" width="8" height="' + (LY - 41) + '" fill="url(#ng' + i + ')" stroke="none"/>';
   var low = '<rect x="' + (cx - 4) + '" y="' + LY + '" width="8" height="118" fill="url(#ng' + i + ')" stroke="none"/>';
   low += '<polygon points="' + (cx - 4) + ',236 ' + (cx + 4) + ',236 ' + cx + ',247" fill="#9ca3af" stroke="#374151" stroke-width=".5"/>';
+  low += '<rect class="rblk" x="' + (cx - 4) + '" y="' + LY + '" width="8" height="118" fill="#15110f" opacity="0"/>';
   low += '<rect class="rwash" x="' + (cx - 4) + '" y="' + LY + '" width="8" height="118" fill="#b45309" opacity="0"/>';
   var cols = ['#8a3b12', '#b45309', '#c2410c', '#7c2d12', '#a0522d'];
   var sp = [];
@@ -334,6 +361,7 @@ function render(t) {
     g.rs.forEach(function (el) { var th = parseFloat(el.dataset.th); el.setAttribute('opacity', clamp((r - th) * 5, 0, 1).toFixed(2)); });
     g.lows.forEach(function (low) {
       low.querySelector('.rwash').setAttribute('opacity', (r * .32).toFixed(3));
+      low.querySelector('.rblk').setAttribute('opacity', (c.dark ? c.dark(t) : 0).toFixed(3));
       var cx = parseFloat(low.dataset.cx), sx = 1;
       if (d > 0) sx = 1 - .38 * d * (1 - Math.exp(-t / (3 + 1.5 * Math.max(0, p - 1))));
       low.setAttribute('transform', 'translate(' + cx + ' 0) scale(' + sx.toFixed(3) + ' 1) translate(' + (-cx) + ' 0)');
@@ -406,6 +434,77 @@ function protocolFields() {
   }
 }
 
+/* ---------- Aufgaben ---------- */
+var BANK1 = ['Kathode', 'Oxidation', 'Passivierung', 'Elektrolyt', 'Anode', 'Reduktion'];
+var BANK2 = ['rotbraun', 'blassgrün', 'schwarz', 'gelbbraun', 'weiß bis grünlich'];
+function selH(bank, ans) { return '<select data-ans="' + ans + '" aria-label="Lücke"><option value="">–</option>' + bank.map(function (w) { return '<option>' + w + '</option>'; }).join('') + '</select>'; }
+function numH(ans) { return '<input type="number" min="1" max="9" data-ans="' + ans + '" aria-label="Koeffizient">'; }
+function radH(name, opts) { return opts.map(function (o) { return '<label class="opt"><input type="radio" name="' + name + '" data-ok="' + (o[1] ? 1 : 0) + '"> ' + o[0] + '</label>'; }).join(''); }
+function chkH(opts) { return opts.map(function (o) { return '<label class="opt"><input type="checkbox" data-ok="' + (o[1] ? 1 : 0) + '"> ' + o[0] + '</label>'; }).join(''); }
+var TASKS = [
+  { title: 'Aufgabe 1 · Lückentext: Rosten als Redoxreaktion',
+    body: '<p class="gap">Beim Rosten gibt Eisen Elektronen ab: Fe → Fe²⁺ + 2 e⁻. Diese Teilreaktion ist eine ' + selH(BANK1, 'Oxidation') + ' und läuft an der ' + selH(BANK1, 'Anode') + ' ab. Sauerstoff nimmt die Elektronen an der ' + selH(BANK1, 'Kathode') + ' auf, dieser Vorgang heißt ' + selH(BANK1, 'Reduktion') + '. Das Wasser mit gelösten Salzen leitet als ' + selH(BANK1, 'Elektrolyt') + ' die Ladung.</p>',
+    expl: 'Eisen wird oxidiert (Anode), Sauerstoff wird reduziert (Kathode). Das Wasser mit gelösten Ionen verbindet beide Stellen als Elektrolyt. Die Passivierung brauchst du erst in den Aufgaben danach.' },
+  { title: 'Aufgabe 2 · Farben der Eisenverbindungen zuordnen',
+    body: [['Fe₃O₄', 'schwarz'], ['Fe²⁺ (gelöst)', 'blassgrün'], ['Fe₂O₃ · x H₂O (Rost)', 'rotbraun'], ['Fe(OH)₂', 'weiß bis grünlich'], ['Fe³⁺ (gelöst)', 'gelbbraun']].map(function (r) { return '<div class="rowm"><b>' + r[0] + '</b>' + selH(BANK2, r[1]) + '</div>'; }).join(''),
+    expl: 'Die Farben zeigen die Oxidationsstufen: Fe²⁺ ist weiß bis blassgrün, Fe³⁺ gelbbraun bis rotbraun, Magnetit mit beiden Stufen ist schwarz.' },
+  { title: 'Aufgabe 3 · Gleichungen ausgleichen',
+    body: '<div class="eqn">a)&nbsp; ' + numH(3) + ' Fe + ' + numH(4) + ' H₂O → ' + numH(1) + ' Fe₃O₄ + ' + numH(4) + ' H₂</div><div class="eqn">b)&nbsp; ' + numH(3) + ' Fe(OH)₂ → ' + numH(1) + ' Fe₃O₄ + ' + numH(1) + ' H₂ + ' + numH(2) + ' H₂O</div>',
+    note: 'Trage die kleinsten ganzen Zahlen ein.',
+    expl: 'In beiden Reaktionen wird Eisen oxidiert und Wasserstoff von +I zu 0 reduziert. Der Sauerstoff aus dem Wasser bleibt in der Oxidationsstufe −II.' },
+  { title: 'Aufgabe 4 · Der schwarze Nagel',
+    body: '<p>Im gekochten Wasser mit Ölschicht läuft der Nagel zuerst schwarz an. Welche Erklärung stimmt?</p>' + radH('a4', [['Das Speiseöl reagiert mit dem Eisen und bildet eine dunkle Schicht aus Eisenseifen.', 0], ['Der Nagel nimmt Kohlenstoff aus dem Wasser auf und bildet schwarzes Eisencarbid.', 0], ['Bei wenig Sauerstoff wird Eisen nur teilweise oxidiert, es entsteht schwarzes Fe₃O₄.', 1], ['Rost ist bei höherer Temperatur schwarz, deshalb sieht der Nagel zuerst dunkel aus, später rot.', 0]]),
+    expl: 'Bei Sauerstoffmangel entsteht Magnetit Fe₃O₄. Er ist kein Rost, sondern eine dichte Schicht aus Fe²⁺ und Fe³⁺, die das Eisen eher schützt.' },
+  { title: 'Aufgabe 5 · Magnetit Fe₃O₄',
+    body: '<p>Welche Aussage über Magnetit stimmt?</p>' + radH('a5', [['Es enthält nur Fe³⁺-Ionen, weil Sauerstoff Eisen immer vollständig oxidiert.', 0], ['Es enthält Fe²⁺- und Fe³⁺-Ionen im Verhältnis 1 : 2, Eisen liegt gemischt oxidiert vor.', 1], ['Es enthält Eisenatome der Oxidationszahl 0 und +III im Verhältnis 1 : 1.', 0], ['Es enthält nur Fe²⁺-Ionen und ist daher genauso gefärbt wie Eisen(II)-hydroxid.', 0]]),
+    expl: 'Die Ladungsbilanz geht auf: 1 · (+2) + 2 · (+3) = +8 gleicht 4 · (−2) = −8 aus.' },
+  { title: 'Aufgabe 6 · Kein Rost in Säure',
+    body: '<p>Bei pH 2 löst sich der Nagel auf, aber es bildet sich kein Rost. Warum?</p>' + radH('a6', [['Säure ist ein Reduktionsmittel und verhindert daher jede Oxidation des Eisens.', 0], ['Salzsäure bildet auf dem Eisen sofort eine dichte Schutzschicht aus Eisenchlorid.', 0], ['Bei niedrigem pH löst sich kein Sauerstoff mehr in Wasser, daher fehlt er ganz.', 0], ['Die Fe²⁺-Ionen bleiben gelöst, weil nicht genug OH⁻ für Eisen(II)-hydroxid da ist.', 1]]),
+    expl: 'Rost entsteht als Hydroxid bzw. Oxid. In Säure sind kaum OH⁻-Ionen vorhanden, die Eisen-Ionen bleiben in Lösung. Zusätzlich oxidieren H₃O⁺-Ionen das Eisen unter H₂-Bildung.' },
+  { title: 'Aufgabe 7 · Opferanode',
+    body: '<p>Welche Metalle eignen sich als Opferanode für Eisen (E° = −0,44 V)? Mehrere Antworten sind möglich.</p>' + chkH([['Zinn (E° = −0,14 V)', 0], ['Magnesium (E° = −2,37 V)', 1], ['Kupfer (E° = +0,34 V)', 0], ['Zink (E° = −0,76 V)', 1]]),
+    expl: 'Eine Opferanode muss unedler sein als Eisen (kleineres E°). Dann gibt sie die Elektronen ab und wird oxidiert, das Eisen bleibt geschützt.' },
+  { title: 'Aufgabe 8 · Verzinkt oder verzinnt?', open: true,
+    body: '<p>Zwei Konservendosen haben beide einen Kratzer bis zum Eisen, die eine ist verzinkt, die andere verzinnt (E° Zn = −0,76 V, Fe = −0,44 V, Sn = −0,14 V). Welche rostet am Kratzer schneller durch? Begründe.</p><textarea aria-label="Antwort Aufgabe 8" placeholder="Deine Begründung"></textarea>',
+    expl: 'Die verzinnte Dose. Zinn ist edler als Eisen, im Lokalelement wird Eisen die Anode und oxidiert (Fe → Fe²⁺ + 2 e⁻). Bei der verzinkten Dose ist Zink unedler und wird statt Eisen oxidiert, das Eisen bleibt geschützt.' }
+];
+function taskUnits(el) {
+  var u = [];
+  el.querySelectorAll('select[data-ans], input[type=number]').forEach(function (c) {
+    u.push({ els: [c], ok: String(c.value).trim() === c.getAttribute('data-ans'), fix: function () { c.value = c.getAttribute('data-ans'); } });
+  });
+  var groups = {};
+  el.querySelectorAll('input[type=radio]').forEach(function (r) { (groups[r.name] = groups[r.name] || []).push(r); });
+  Object.keys(groups).forEach(function (n) {
+    var g = groups[n], ch = g.filter(function (r) { return r.checked; })[0];
+    u.push({ els: g.map(function (r) { return r.parentNode; }), ok: !!ch && ch.getAttribute('data-ok') === '1', fix: function () { g.forEach(function (r) { r.checked = r.getAttribute('data-ok') === '1'; }); } });
+  });
+  el.querySelectorAll('input[type=checkbox]').forEach(function (c) {
+    u.push({ els: [c.parentNode], ok: c.checked === (c.getAttribute('data-ok') === '1'), fix: function () { c.checked = c.getAttribute('data-ok') === '1'; } });
+  });
+  return u;
+}
+function buildTasks() {
+  var box = $('taskList');
+  TASKS.forEach(function (t) {
+    var d = document.createElement('div'); d.className = 'task';
+    d.innerHTML = '<h3>' + t.title + '</h3>' + t.body + (t.note ? '<div class="muted small">' + t.note + '</div>' : '') +
+      '<div class="fb" role="status"></div><div class="btns"><button class="btn" type="button" data-a="chk">' + (t.open ? 'Musterlösung zeigen' : 'Prüfen') + '</button>' +
+      (t.open ? '' : '<button class="btn sec" type="button" data-a="sol" hidden>Lösung zeigen</button>') + '</div><div class="expl">' + t.expl + '</div>';
+    var fb = d.querySelector('.fb'), ex = d.querySelector('.expl'), sol = d.querySelector('[data-a=sol]');
+    function mark(u) { u.forEach(function (x) { x.els.forEach(function (e) { e.classList.remove('ok', 'no'); e.classList.add(x.ok ? 'ok' : 'no'); }); }); }
+    d.querySelector('[data-a=chk]').addEventListener('click', function () {
+      if (t.open) { ex.style.display = 'block'; return; }
+      var u = taskUnits(d), good = u.filter(function (x) { return x.ok; }).length;
+      mark(u);
+      if (good === u.length) { fb.className = 'fb good'; fb.textContent = '✓ Alles richtig.'; ex.style.display = 'block'; sol.hidden = true; }
+      else { fb.className = 'fb bad'; fb.textContent = good + ' von ' + u.length + ' richtig. Versuche es noch einmal.'; sol.hidden = false; ex.style.display = 'none'; }
+    });
+    if (sol) sol.addEventListener('click', function () { taskUnits(d).forEach(function (x) { x.fix(); }); mark(taskUnits(d)); fb.className = 'fb'; fb.textContent = 'Lösung eingetragen.'; ex.style.display = 'block'; sol.hidden = true; });
+    box.appendChild(d);
+  });
+}
+
 /* ---------- Start ---------- */
 (function init() {
   var tk = $('ticks');
@@ -421,7 +520,7 @@ function protocolFields() {
     if (playing) { playing = false; cancelAnimationFrame(raf); $('pauseBtn').textContent = '▶ Weiter'; }
     setS(this.value / 1000);
   });
-  stationsInit(); refresh();
+  stationsInit(); refresh(); buildTasks();
 })();
 </script>
 <script src="../../../../kolbi/kolbi-app.js"></script>
