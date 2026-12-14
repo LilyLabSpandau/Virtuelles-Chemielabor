@@ -44,7 +44,7 @@
     'Haber-Bosch-Verfahren': ['Hier erlebst du das Optimierungs-Dilemma beim Haber-Bosch-Verfahren: Temperatur, Druck und Katalysator spielen dabei zusammen.'],
     'Konduktometrie': ['Hier führst du eine konduktometrische Titration durch: Ca²⁺-Lösung mit Oxalsäure, mit Leitfähigkeitsmessgerät.'],
     'Kunststoff-Werkstatt': ['Hier stellst du Kunststoffe selbst her: Styropor, Sekundenkleber, Kaugummi, Nylon und Bauschaum. Und bei manchen Versuchen werde ich selbst zum Reaktionsgefäß.', 'Ziehen dreht die Modelle, kurzes Antippen wählt ein Atom. Oben wechselst du zwischen den Stationen.'],
-    'Elektrophile-Addition': ['Hier verfolgst du, wie sich Brom oder Chlor an Ethen addiert, Schritt für Schritt mit Elektronenpaarpfeilen. Im zweiten Teil siehst du, wie daraus das Monomer für PVC entsteht.', 'Oben schaltest du zwischen Brom und Chlor um. Mit dem Regler unter der Formel läufst du jeden Schritt von Hand durch. Das 3D-Modell kannst du mit dem Finger drehen.'],
+    'Elektrophile-Addition': ['Hier verfolgst du, wie sich Chlor an Ethen addiert, Schritt für Schritt mit Elektronenpaarpfeilen. Im zweiten Teil führt dieser Weg über Vinylchlorid bis zum PVC.', 'Mit dem Regler unter der Formel läufst du jeden Schritt von Hand durch. Das 3D-Modell kannst du mit dem Finger drehen.'],
     'Nukleophile-Substitution': ['Das Reaktionslabor zeigt Mechanismen wie SN2, SN1 und die Veresterung Schritt für Schritt. Wähle einen Mechanismus und schiebe den Regler.'],
     'Saeure-Base-Titration': ['Im 3D-Labor bestimmst du Konzentration und pH-Wert von Natronlauge durch Titration mit Salzsäure und Universalindikator.'],
     'Saeure-Basen-Konstanten': ['Dieses Lernmodul erklärt pH-Wert und Säurestärke. Wähle zuerst deinen Kurs, dann laden die passenden Aufgaben.'],
