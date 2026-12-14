@@ -43,6 +43,7 @@
     'Gleichgewicht': ['Hier simulierst du das Gleichgewicht von Eisen(III)-thiocyanat und stellst Startwerte und Temperatur ein.'],
     'Haber-Bosch-Verfahren': ['Hier erlebst du das Optimierungs-Dilemma beim Haber-Bosch-Verfahren: Temperatur, Druck und Katalysator spielen dabei zusammen.'],
     'Konduktometrie': ['Hier führst du eine konduktometrische Titration durch: Ca²⁺-Lösung mit Oxalsäure, mit Leitfähigkeitsmessgerät.'],
+    'Elektrophile-Addition': ['Hier verfolgst du, wie sich Brom oder Chlor an Ethen addiert, Schritt für Schritt mit Elektronenpaarpfeilen. Im zweiten Teil siehst du, wie daraus das Monomer für PVC entsteht.', 'Oben schaltest du zwischen Brom und Chlor um. Mit dem Regler unter der Formel läufst du jeden Schritt von Hand durch. Das 3D-Modell kannst du mit dem Finger drehen.'],
     'Nukleophile-Substitution': ['Das Reaktionslabor zeigt Mechanismen wie SN2, SN1 und die Veresterung Schritt für Schritt. Wähle einen Mechanismus und schiebe den Regler.'],
     'Saeure-Base-Titration': ['Im 3D-Labor bestimmst du Konzentration und pH-Wert von Natronlauge durch Titration mit Salzsäure und Universalindikator.'],
     'Saeure-Basen-Konstanten': ['Dieses Lernmodul erklärt pH-Wert und Säurestärke. Wähle zuerst deinen Kurs, dann laden die passenden Aufgaben.'],
@@ -95,7 +96,7 @@
     'Nachweise-von-Gasen': 'gas', '4-Hochofen-Eisen-und-Stahl': 'redox', 'Molekuelbau-und-Dipol': 'wasser', 'Wasseranalyse-und-Wassersynthese': 'wasser', 'Wasserstoff-Energietraeger-der-Zukunft': 'wasser', 'Ionen-Parkscheibe': 'salz', 'Salze-identifizieren': 'salz',
     'pH-Wert-und-Neutralisation': 'saeure', 'Ueberblick-Alkene-Alkine-Cycloalkane': 'organik', 'Ueberblick-Alkohole': 'organik', 'Ueberblick-Alkanale-Alkanone-Alkansaeuren': 'organik', 'Ueberblick-Ester': 'organik',
     'Eigenschaften-des-Wassers': 'wasser', 'Loeslichkeit': 'wasser', 'Aminosaeuren': 'protein', 'Biuretprobe': 'protein', 'Peptidbindung-EPA': 'protein', 'Proteinstrukturen': 'protein',
-    'Systeme-und-1-Hauptsatz': 'energie', 'Der-Kohlenstoffdioxid-Carbonat-Kreislauf': 'energie', 'Gleichgewicht': 'energie', 'Haber-Bosch-Verfahren': 'energie', 'Konduktometrie': 'saeure', 'Nukleophile-Substitution': 'organik',
+    'Systeme-und-1-Hauptsatz': 'energie', 'Der-Kohlenstoffdioxid-Carbonat-Kreislauf': 'energie', 'Gleichgewicht': 'energie', 'Haber-Bosch-Verfahren': 'energie', 'Konduktometrie': 'saeure', 'Nukleophile-Substitution': 'organik', 'Elektrophile-Addition': 'kunststoff',
     'Saeure-Base-Titration': 'saeure', 'Saeure-Basen-Konstanten': 'saeure', 'Säure-Base-Konzept-Brönsted': 'saeure', 'Chromatografie-Rf-Werte': 'farbe', 'Phenolphthalein-Farbumschlag': 'farbe', 'Aldehyd-Nachweis-Fehling-Tollens': 'redox', 'Gesamtgleichung-aus-Teilgleichungen': 'redox', 'Metallbindung-und-Metallgitter': 'redox', 'Gummibaerchen-und-Permanganat': 'redox', 'Indikatoren-Grundlagen': 'saeure', 'Zusammenhang-von-Licht-und-Farbe': 'farbe',
     'Disproportionierung': 'redox', 'Redoxreihe-Metallgewinnung': 'redox', 'Sulfit-Titration': 'saeure', 'Doppelspaltexperiment': 'atom', 'Elektronenkonfiguration': 'atom', 'Orbitalmodell': 'atom', 'd-und-f-Orbitale': 'atom', 'Kupfer-Raffination': 'redox', 'Korrosion-von-Eisennaegeln': 'redox', 'Trinkwasser-Detektiv': 'wasser', 'Wasserhaerte-Titration': 'wasser', 'Farbe-und-Konstitution': 'farbe', 'Blue-Bottle-Farbwechsel': 'farbe', 'Wasser-erforschen': 'wasser', 'Kunststoffklassen': 'kunststoff'
   };
@@ -173,7 +174,7 @@
 
   // Standard für Anwendungen mit Rückmeldefeldern (.fb, .feedback, *-fb, *feedback*): themenbezogene Tipps. Für gezielte Tipps pro Aufgabe oben in CHECKS eintragen.
   var AUTO_SEL = '.fb, .res, .feedback, [id$="-fb"], [id^="fb-"], [id$="fb"], [id*="feedback"], [id$="Fb"]';
-  var AUTO = ['Wasseranalyse-und-Wassersynthese', 'Wasserstoff-Energietraeger-der-Zukunft', 'Trinkwasser-Detektiv', 'Wasser-erforschen', 'Farbe-und-Konstitution', 'Blue-Bottle-Farbwechsel', 'Phenolphthalein-Farbumschlag', 'Aldehyd-Nachweis-Fehling-Tollens', 'Gesamtgleichung-aus-Teilgleichungen', 'Metallbindung-und-Metallgitter', 'Gummibaerchen-und-Permanganat', 'Elektronenkonfiguration', 'Zusammenhang-von-Licht-und-Farbe', 'Molekuelbau-und-Dipol', 'Ueberblick-Alkene-Alkine-Cycloalkane', 'Ueberblick-Alkohole', 'Ueberblick-Alkanale-Alkanone-Alkansaeuren', 'Ueberblick-Ester', 'Brandbekämpfung', 'Laborgeräte', 'simulation-pse', '4-Hochofen-Eisen-und-Stahl', 'Eigenschaften-des-Wassers', 'Loeslichkeit', 'Aminosaeuren', 'Peptidbindung-EPA', 'Proteinstrukturen', 'Systeme-und-1-Hauptsatz', 'Gleichgewicht', 'Saeure-Basen-Konstanten', 'Chromatografie-Rf-Werte', 'Disproportionierung', 'Redoxreihe-Metallgewinnung', 'Doppelspaltexperiment', 'Orbitalmodell', 'd-und-f-Orbitale', 'Kupfer-Raffination', 'Korrosion-von-Eisennaegeln'];
+  var AUTO = ['Elektrophile-Addition', 'Wasseranalyse-und-Wassersynthese', 'Wasserstoff-Energietraeger-der-Zukunft', 'Trinkwasser-Detektiv', 'Wasser-erforschen', 'Farbe-und-Konstitution', 'Blue-Bottle-Farbwechsel', 'Phenolphthalein-Farbumschlag', 'Aldehyd-Nachweis-Fehling-Tollens', 'Gesamtgleichung-aus-Teilgleichungen', 'Metallbindung-und-Metallgitter', 'Gummibaerchen-und-Permanganat', 'Elektronenkonfiguration', 'Zusammenhang-von-Licht-und-Farbe', 'Molekuelbau-und-Dipol', 'Ueberblick-Alkene-Alkine-Cycloalkane', 'Ueberblick-Alkohole', 'Ueberblick-Alkanale-Alkanone-Alkansaeuren', 'Ueberblick-Ester', 'Brandbekämpfung', 'Laborgeräte', 'simulation-pse', '4-Hochofen-Eisen-und-Stahl', 'Eigenschaften-des-Wassers', 'Loeslichkeit', 'Aminosaeuren', 'Peptidbindung-EPA', 'Proteinstrukturen', 'Systeme-und-1-Hauptsatz', 'Gleichgewicht', 'Saeure-Basen-Konstanten', 'Chromatografie-Rf-Werte', 'Disproportionierung', 'Redoxreihe-Metallgewinnung', 'Doppelspaltexperiment', 'Orbitalmodell', 'd-und-f-Orbitale', 'Kupfer-Raffination', 'Korrosion-von-Eisennaegeln'];
   var TIPS = {
     sicher: ['Lies die Aufgabe noch einmal in Ruhe und denk an die Grundregeln im Labor: erst überlegen, dann handeln.', 'Gehe die Antwortmöglichkeiten der Reihe nach durch und streiche gedanklich aus, was sicher nicht passt.'],
     saeure: ['Lies die Aufgabe noch einmal genau und achte auf Einheiten, Vorzeichen und Größenordnungen.', 'Überlege dir zuerst, wer das Proton abgibt und wer es aufnimmt. Danach setzt du die Werte ein.', 'Schreibe die Reaktionsgleichung auf, bevor du rechnest. Sie zeigt dir die Stoffmengenverhältnisse.'],
@@ -184,6 +185,7 @@
     redox: ['Bestimme zuerst die Oxidationszahlen. Wer gibt Elektronen ab, wer nimmt sie auf?', 'Je unedler ein Metall, desto lieber gibt es Elektronen ab. Schau noch einmal in die Redoxreihe.', 'Prüfe, ob die Zahl der abgegebenen und aufgenommenen Elektronen gleich ist.'],
     wasser: ['Überlege, ob die beteiligten Teilchen polar oder unpolar sind. Gleiches löst sich in Gleichem.', 'Denk an den Bau des Moleküls: Winkel, Ladungsverteilung und Wasserstoffbrücken.'],
     farbe: ['Vergleiche die Messwerte noch einmal genau, gerade bei Farben und Wegstrecken sind kleine Unterschiede wichtig.', 'Überlege, welcher Stoff am weitesten wandert und warum.'],
+    kunststoff: ['Frage dich: Wer liefert das Elektronenpaar (Nukleophil), wer nimmt es auf (Elektrophil)?', 'Bei einer Addition öffnet sich die Doppelbindung. Zähle die Bindungen an den C-Atomen vorher und nachher.', 'Ein Monomer braucht eine C=C-Doppelbindung. Suche sie in der Formel.'],
     salz: ['Denk daran: Salze bestehen aus Kationen und Anionen, die sich zu einer neutralen Verbindung ergänzen.'],
     gas: ['Überlege, welcher Nachweis zu welchem Gas gehört, und gehe die Schritte in der richtigen Reihenfolge durch.']
   };
@@ -284,6 +286,10 @@
         var n = document.querySelectorAll('#mesel button.fin').length;
         if (n === 8) Kolbi.tell('Alle acht Gruppen sind bestimmt. Du erkennst jetzt, woran man Donatoren und Akzeptoren unterscheidet. Das brauchst du gleich in Modul 3!', 'excited');
       }).observe(fin, { attributes: true, attributeFilter: ['hidden'] });
+    },
+    'Elektrophile-Addition': function () {
+      var H = window.EAHelp; if (!H) return;
+      Kolbi.init({ tapHelp: function () { return H.tap(); }, idleHelp: function () { return H.idle(); } });
     },
     'Kunststoffklassen': function () {
       var H = window.KSHelp; if (!H) return;

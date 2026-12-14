@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2"><title>Elektrophile Addition · Brom an Ethen</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2"><title>Elektrophile Addition · Brom, Chlor und der Weg zum PVC</title><link rel="icon" type="image/png" href="../../../../icons/icon-192.png"><link rel="apple-touch-icon" href="../../../../icons/apple-touch-icon.png">
 <style>
 :root{--ink:#19352e;--muted:#50665c;--green:#105c46;--line:#d5ded6;--paper:#f7f8f3;--mint:#c6e8b8;--rust:#a4492f;font-family:"Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
 *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #cf8225;outline-offset:2px}
@@ -12,22 +12,51 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.055em;margin
 @media(max-width:960px){.top,main{padding-left:18px;padding-right:18px}.layout{grid-template-columns:minmax(215px,.82fr) minmax(0,2fr);gap:14px}.legend{gap:6px}}
 @media(max-width:710px){.top{min-height:44px}.intro{padding:18px 0}.equation{display:none}.layout{display:flex;flex-direction:column;gap:13px}.side,.viewer{width:100%}.side{display:contents}.steps{order:0;width:100%;grid-template-columns:repeat(4,1fr);gap:4px}.side>.kicker{display:none}.step{flex-direction:column;justify-content:center;gap:5px;padding:6px 2px;min-height:56px;font-size:.72rem;text-align:center}.step span{min-width:22px;height:22px;line-height:20px}.step .wide{display:none}.mobile{display:block;font-style:normal}.expl{order:2;margin-top:0;padding:13px 2px 0;width:100%}.viewer{order:1}.panelhead{padding:11px 12px 0}.space canvas{height:170px}.formula svg.scene{height:175px}.key{font-size:.66rem}.control{min-height:42px;padding:5px 8px}.status{display:none}.modelFoot{padding-left:12px}}
 @media(max-width:380px){.legend{font-size:.65rem;gap:4px}.top,main{padding-left:10px;padding-right:10px}.key{font-size:.6rem}}
+.back{color:var(--green);text-decoration:none;font-weight:650;font-size:.83rem;margin-right:14px;white-space:nowrap}.back:hover{text-decoration:underline}.topl{display:flex;align-items:center;gap:6px;min-width:0}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 16px;min-height:44px;font-weight:650;font-size:.93rem}.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}.tabs button:not([aria-selected=true]):hover{border-color:#61977e}
+.halrow{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:.88rem;color:var(--muted)}.seg{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 15px;min-height:40px;font-weight:650}.seg[aria-pressed=true]{background:#dcefd4;border-color:#8db694;color:var(--ink)}
+.kwrap{max-width:900px;margin:0 auto;padding-bottom:30px}.kcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}.kcard h2{margin:0 0 8px;font-size:1.2rem;letter-spacing:-.02em}.kcard p{margin:0 0 8px;line-height:1.55;font-size:.97rem;color:#324d42}.kcard p:last-child{margin-bottom:0}
+.kroute{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.kroute button{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 8px;min-height:54px;font-weight:650;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:3px}.kroute button small{font-weight:500;color:var(--muted);font-size:.74rem}.kroute button[aria-current=step]{background:#dcefd4;border-color:#8db694}
+.kfig{background:#fbfcf8;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}.kfig svg{display:block;width:100%;height:auto}
+.kq{border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fcfdff}.kq.done{border-left-color:#2e8f5a;background:#f1fbf4}.kq h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.kq p{margin:0 0 9px;line-height:1.7;font-size:.97rem}
+.kq select,.kq input[type=number]{font:inherit;padding:6px 8px;border-radius:8px;border:1.5px solid #94a3b8;background:#fff;max-width:100%;min-height:40px}.kq input[type=number]{width:62px}.kq select.ok,.kq input.ok{border-color:#2e8f5a;background:#e8f6ee}.kq select.no,.kq input.no{border-color:#e08a8a;background:#fdeeee}
+.kopts{display:grid;gap:7px}.kopt{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 12px;font:inherit;text-align:left;min-height:44px}.kopt:hover:not(:disabled){border-color:var(--green)}.kopt.ok{border-color:#2e8f5a;background:#e8f6ee}.kopt.no{border-color:#e4a0a0;background:#fdeeee;color:#7f1d1d}.kopt:disabled{cursor:default}
+.kchk{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;margin:0 0 7px;cursor:pointer;line-height:1.35}.kchk input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.kord{display:flex;gap:10px;align-items:center;margin:0 0 7px}.kord span{line-height:1.35}
+.kact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.kbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;min-height:42px;font-weight:600;font-size:.88rem}.kbtn.main{background:var(--green);color:#fff;border-color:var(--green)}.kbtn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:8px;padding:8px 11px;border-radius:9px;font-size:.93rem;line-height:1.45}.fb[hidden]{display:none}.fb.ok{background:#e8f6ee;color:#14532d}.fb.bad{background:#fdeeee;color:#7f1d1d}.fb.neu{background:#eef3f0;color:#324d42}
+.kq textarea{width:100%;min-height:96px;font:inherit;border:1.5px solid #94a3b8;border-radius:9px;padding:8px;resize:vertical}.muster{margin-top:8px;padding:9px 12px;border-radius:9px;background:#eef6ff;color:#17324d;font-size:.93rem;line-height:1.5}
+.chainbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}.kn{font-variant-numeric:tabular-nums;font-weight:650}
+details.hint{margin:8px 0 0;font-size:.9rem;color:#324d42}details.hint summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+@media(max-width:710px){.tabs button{flex:1;padding:9px 8px;font-size:.84rem}.kroute button{font-size:.8rem}.kcard{padding:13px 14px}.kq{padding:11px 11px}.topl{flex-wrap:wrap}}
 </style></head>
-<body><header><div class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 15 6-7 6 7M7 16h10"/><circle cx="5" cy="17" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="17" r="2.4"/></svg>Organische Chemie</div><span class="course">Grundkurs · Q1</span></div></header>
-<main><div class="intro"><div><h1>Elektrophile Addition</h1><p>Wie reagiert Brom mit Ethen?</p></div><div class="equation" aria-label="Ethen und Brom reagieren zu 1,2-Dibromethan">C<sub>2</sub>H<sub>4</sub> + <span class="brText">Br<sub>2</sub></span> → C<sub>2</sub>H<sub>4</sub><span class="brText">Br<sub>2</sub></span></div></div>
+<body><header><div class="top"><div class="topl"><a class="back" href="../index.html">← Zurück zu den Kunststoffen</a><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 15 6-7 6 7M7 16h10"/><circle cx="5" cy="17" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="17" r="2.4"/></svg>Organische Chemie</div></div><span class="course">Grundkurs · Q1</span></div></header>
+<main><div class="intro"><div><h1>Elektrophile Addition</h1><p id="sub">Wie reagiert Brom mit Ethen?</p></div><div class="equation" id="eq" aria-label="Ethen und Halogen reagieren zu einem 1,2-Dihalogenethan">C<sub>2</sub>H<sub>4</sub> + <span class="brText">Br<sub>2</sub></span> → C<sub>2</sub>H<sub>4</sub><span class="brText">Br<sub>2</sub></span></div></div>
+<nav class="tabs" role="tablist" aria-label="Teile des Moduls"><button type="button" role="tab" id="tabBtnMech" aria-selected="true">① Mechanismus</button><button type="button" role="tab" id="tabBtnKunst" aria-selected="false">② Anwendung: Vom Ethen zum PVC</button></nav>
+<div id="tabMech"><div class="halrow" role="group" aria-label="Halogen wählen"><span>Halogen:</span><button type="button" class="seg" data-h="Br" aria-pressed="true">Brom</button><button type="button" class="seg" data-h="Cl" aria-pressed="false">Chlor</button></div>
 <div class="layout"><aside class="side"><p class="kicker">Reaktionsschritte</p><nav class="steps" aria-label="Reaktionsschritte"></nav><section class="expl" aria-live="polite"><p class="kicker" id="counter"></p><h2 id="stepTitle"></h2><p id="explanation"></p></section></aside>
-<div class="viewer"><section class="space"><div class="panelhead"><span class="viewTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>Kugel-Stab-Modell</span><div class="legend"><span><i style="--atom:#52636d"></i>C</span><span><i style="--atom:#eff4ef"></i>H</span><span><i style="--atom:#cb6747"></i>Br</span></div></div><canvas id="model" tabindex="0" aria-label="Drehbares Molekülmodell. Mit Ziehen oder den Pfeiltasten drehen."></canvas><div class="modelFoot"><span>↔ &nbsp; Zum Drehen ziehen</span><button id="home">Ansicht zurücksetzen</button></div></section>
+<div class="viewer"><section class="space"><div class="panelhead"><span class="viewTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>Kugel-Stab-Modell</span><div class="legend"><span><i style="--atom:#52636d"></i>C</span><span><i style="--atom:#eff4ef"></i>H</span><span><i id="legX" style="--atom:#cb6747"></i><b id="legXt" style="font-weight:inherit">Br</b></span></div></div><canvas id="model" tabindex="0" aria-label="Drehbares Molekülmodell. Mit Ziehen oder den Pfeiltasten drehen."></canvas><div class="modelFoot"><span>↔ &nbsp; Zum Drehen ziehen</span><button id="home">Ansicht zurücksetzen</button></div></section>
 <section class="formula"><div class="panelhead"><span class="viewTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 17 7-10 7 9 6-9M10 4l7 9"/></svg>Strukturformel</span><span class="key" id="arrowKey"></span></div><svg id="scheme" class="scene" viewBox="0 0 530 246" role="img" aria-label="Strukturformel zum gewählten Reaktionsschritt"></svg></section>
-<div class="strip"><input id="time" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt im gewählten Schritt"><div class="buttons"><button id="play" class="control primary"></button><button id="repeat" class="control" title="Diesen Schritt von vorn abspielen">↺ Wiederholen</button><span id="status" class="status"></span><button id="next" class="control next"></button></div></div></div></div></main>
-<footer style="max-width:1310px;margin:0 auto;padding:6px clamp(18px,4vw,62px) 22px;font-size:.72rem;color:#7a8c83">Von Herrn Stolp · <a href="/Virtuelles-Chemielabor/impressum.html" style="color:inherit">Impressum &amp; Datenschutz</a></footer>
+<div class="strip"><input id="time" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt im gewählten Schritt"><div class="buttons"><button id="play" class="control primary"></button><button id="repeat" class="control" title="Diesen Schritt von vorn abspielen">↺ Wiederholen</button><span id="status" class="status"></span><button id="next" class="control next"></button></div></div></div></div></div>
+<section id="tabKunst" hidden><div class="kwrap">
+<div class="kcard"><h2>Wozu braucht man das? Das Monomer für PVC</h2><p>PVC (Polyvinylchlorid) steckt in Abflussrohren, Fensterprofilen, Fußbodenbelägen und Kabelummantelungen. Es wird aus dem Monomer <b>Vinylchlorid</b> (Chlorethen, H₂C=CHCl) hergestellt. Am Anfang steht Ethen. Der Weg führt über drei Stationen, und die erste ist eine elektrophile Addition.</p></div>
+<nav class="kroute" id="kroute" aria-label="Stationen"></nav><div id="kstation"></div>
+</div></section></main>
+<footer style="max-width:1310px;margin:0 auto;padding:6px clamp(18px,4vw,62px) 22px;font-size:.72rem;color:#7a8c83">Die Idee und die ursprüngliche Animation stammen von Herrn Stolp. Erweitert wurde sie vom Betreiber dieses Chemielabors gemeinsam mit Claude: Chlor-Variante, Anwendung „Vom Ethen zum PVC“ mit 3D-Modellen und Aufgaben, Kolbi. · <a href="/Virtuelles-Chemielabor/impressum.html" style="color:inherit">Impressum &amp; Datenschutz</a></footer>
 
 <script>
 'use strict';
+const HALS={
+ Br:{X:'Br',Name:'Brom',Mol:'Brommolekül',Ide:'Bromid',Onium:'Bromonium',Prod:'1,2-Dibromethan',Bridge:'Brombrücke',col:'#a14930',atomCol:'#cb6747',mat:{light:'#ffd1a4',mid:'#c66a48',dark:'#743321'},r:.48},
+ Cl:{X:'Cl',Name:'Chlor',Mol:'Chlormolekül',Ide:'Chlorid',Onium:'Chloronium',Prod:'1,2-Dichlorethan',Bridge:'Chlorbrücke',col:'#2f7d4a',atomCol:'#4fa36a',mat:{light:'#d4f2c4',mid:'#4fa36a',dark:'#1d4f31'},r:.42}
+};
+let hal=HALS.Br;
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>hal[k]);
 const stages=[
- {label:'Annäherung',short:'Annäherung',title:'Annäherung und Polarisierung',duration:5800,text:'Die elektronenreiche Doppelbindung des Ethens verdrängt Elektronendichte zum ferneren Br-Atom. Durch diese <strong>Polarisierung</strong> trägt das nähere Br-Atom die positive <strong>Partialladung</strong> δ+, das fernere die negative Partialladung δ−. Die Doppelbindung wirkt als <strong>Nukleophil</strong>, weil sie ein Elektronenpaar für eine neue Bindung bereitstellt. Das Brommolekül ist das <strong>Elektrophil</strong>, weil sein positiv polarisiertes Br-Atom dieses Paar aufnehmen kann.'},
- {label:'Bromonium-Ion',short:'Ionenbildung',title:'Bildung des Bromonium-Ions',duration:9300,text:'Ein Paar aus der Doppelbindung und ein freies Paar des nahen Br-Atoms bilden zwei C–Br-Bindungen. Bei der gleichzeitigen <strong>heterolytischen Bindungsspaltung</strong> erhält das fernere Br-Atom das gesamte Paar der Br–Br-Bindung und wird zum Bromid-Ion. Jeder gekrümmte <strong>Elektronenpaarpfeil</strong> zeigt, wo ein Paar startet und wohin es gelangt. Der positiv geladene Dreiring heißt <strong>Bromonium-Ion</strong> und ist ein Zwischenprodukt.'},
- {label:'Rückseitenangriff',short:'Angriff',title:'Nukleophiler Rückseitenangriff',duration:11300,text:'Das Bromid-Ion ist jetzt das <strong>Nukleophil</strong>. Es nähert sich einem C-Atom von der Seite, die der Brombrücke gegenüberliegt, und stellt ein freies Elektronenpaar für eine neue C–Br-Bindung bereit. Bei diesem <strong>nukleophilen Angriff</strong> geht das Elektronenpaar der Bindung zwischen diesem C-Atom und dem Brückenatom auf das Brückenatom über. Der Ring öffnet sich.'},
- {label:'Produktbildung',short:'Produkt',title:'1,2-Dibromethan',duration:4400,text:'An jedem C-Atom sitzt jetzt ein Br-Atom. Zwischen den beiden C-Atomen liegt eine Einfachbindung vor, und alle Atome sind formal ungeladen. Die beiden hervorgehobenen C–Br-Bindungen zeigen, an welchen Stellen Brom an das Ethen addiert wurde.'}
+ {label:'Annäherung',short:'Annäherung',title:'Annäherung und Polarisierung',duration:5800,text:'Die elektronenreiche Doppelbindung des Ethens verdrängt Elektronendichte zum ferneren {X}-Atom. Durch diese <strong>Polarisierung</strong> trägt das nähere {X}-Atom die positive <strong>Partialladung</strong> δ+, das fernere die negative Partialladung δ−. Die Doppelbindung wirkt als <strong>Nukleophil</strong>, weil sie ein Elektronenpaar für eine neue Bindung bereitstellt. Das {Mol} ist das <strong>Elektrophil</strong>, weil sein positiv polarisiertes {X}-Atom dieses Paar aufnehmen kann.'},
+ {label:'{Onium}-Ion',short:'Ionenbildung',title:'Bildung des {Onium}-Ions',duration:9300,text:'Ein Paar aus der Doppelbindung und ein freies Paar des nahen {X}-Atoms bilden zwei C–{X}-Bindungen. Bei der gleichzeitigen <strong>heterolytischen Bindungsspaltung</strong> erhält das fernere {X}-Atom das gesamte Paar der {X}–{X}-Bindung und wird zum {Ide}-Ion. Jeder gekrümmte <strong>Elektronenpaarpfeil</strong> zeigt, wo ein Paar startet und wohin es gelangt. Der positiv geladene Dreiring heißt <strong>{Onium}-Ion</strong> und ist ein Zwischenprodukt.'},
+ {label:'Rückseitenangriff',short:'Angriff',title:'Nukleophiler Rückseitenangriff',duration:11300,text:'Das {Ide}-Ion ist jetzt das <strong>Nukleophil</strong>. Es nähert sich einem C-Atom von der Seite, die der {Bridge} gegenüberliegt, und stellt ein freies Elektronenpaar für eine neue C–{X}-Bindung bereit. Bei diesem <strong>nukleophilen Angriff</strong> geht das Elektronenpaar der Bindung zwischen diesem C-Atom und dem Brückenatom auf das Brückenatom über. Der Ring öffnet sich.'},
+ {label:'Produktbildung',short:'Produkt',title:'{Prod}',duration:4400,text:'An jedem C-Atom sitzt jetzt ein {X}-Atom. Zwischen den beiden C-Atomen liegt eine Einfachbindung vor, und alle Atome sind formal ungeladen. Die beiden hervorgehobenen C–{X}-Bindungen zeigen, an welchen Stellen {Name} an das Ethen addiert wurde.'}
 ];
 const q=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}
@@ -170,7 +199,7 @@ function draw2(s){
  bond(a,b,1,4*s.second);bond(a,b,s.second,-4);
  bond(br,ion,s.brbr);bond(a,br,s.left,0,s.accent>0);bond(b,br,s.right);bond(b,ion,s.attack,0,s.accent>0);
  for(const p of [a,b])labels+=txt(p,'C',27,'#293e36');
- for(const p of [br,ion])labels+=txt(p,'Br',26,'#a14930');
+ for(const p of [br,ion])labels+=txt(p,hal.X,26,hal.col);
  pair(br,180,1);pair(br,-90*s.ring,1);pair(br,90,1-s.ring);pair(br,0,s.open);
  pair(ion,0,1);pair(ion,270,1);pair(ion,90,s.ring);pair(ion,180,1-s.open);
  for(const [p,pol,formal] of [[br,'δ+','+'],[ion,'δ−','−']]){
@@ -195,16 +224,16 @@ function draw2(s){
  q('#scheme').innerHTML='<defs><marker id="tip" viewBox="0 0 10 9" refX="9" refY="4.5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 4.5 0 9 2.5 4.5Z" fill="#2775aa"/></marker></defs>'+ink+labels+'<g opacity="'+s.arrow+'">'+arrows+'</g>';
 }
 const steps=q('.steps');
-stages.forEach((x,i)=>{
- const btn=document.createElement('button');btn.className='step';btn.innerHTML='<span>'+ (i+1)+'</span><b class="wide" style="font-weight:inherit">'+x.label+'</b><em class="mobile">'+x.short+'</em>';btn.setAttribute('aria-label','Schritt '+(i+1)+': '+x.title);
+function buildSteps(){steps.innerHTML='';stages.forEach((x,i)=>{
+ const btn=document.createElement('button');btn.className='step';btn.innerHTML='<span>'+ (i+1)+'</span><b class="wide" style="font-weight:inherit">'+fill(x.label)+'</b><em class="mobile">'+fill(x.short)+'</em>';btn.setAttribute('aria-label','Schritt '+(i+1)+': '+fill(x.title));
  btn.onclick=()=>select(i);steps.append(btn);
-});
+})}buildSteps();
 function setDetails(){
  [...steps.children].forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
  q('#counter').textContent='Schritt '+(step+1)+' von 4';
- q('#stepTitle').textContent=stages[step].title;q('#explanation').innerHTML=stages[step].text;
+ q('#stepTitle').textContent=fill(stages[step].title);q('#explanation').innerHTML=fill(stages[step].text);
  q('#arrowKey').textContent=step===1||step===2?'↷ Elektronenpaarverschiebung':step===3?'Grün · neue C–Br-Bindungen':'';
- q('#scheme').setAttribute('aria-label',stages[step].title+'. '+q('#explanation').textContent);
+ q('#scheme').setAttribute('aria-label',fill(stages[step].title)+'. '+q('#explanation').textContent);
  q('#next').textContent=step===3?'Gesamtablauf ↻':'Weiter →';
 }
 function controls(){
@@ -243,5 +272,386 @@ canvas.onkeydown=e=>{const move={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[
 window.addEventListener('resize',()=>draw3(state()));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 setDetails();render();if(matchMedia('(prefers-reduced-motion: reduce)').matches){controls()}else{run()}
-</script></body></html>
+function eqHtml(){const c='<span style="color:'+hal.col+'">'+hal.X+'<sub>2</sub></span>';return 'C<sub>2</sub>H<sub>4</sub> + '+c+' → C<sub>2</sub>H<sub>4</sub>'+c}
+function applyHal(){
+ Object.assign(materials[2],hal.mat,{r:hal.r});
+ q('#legX').style.setProperty('--atom',hal.atomCol);q('#legXt').textContent=hal.X;
+ q('#eq').innerHTML=eqHtml();q('#eq').setAttribute('aria-label','Ethen und '+hal.Name+' reagieren zu '+hal.Prod);
+ if(typeof KS!=='undefined'&&KS.tab==='mech')q('#sub').textContent='Wie reagiert '+hal.Name+' mit Ethen?';
+ document.querySelectorAll('.seg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===hal.X));
+ buildSteps();setDetails();render();
+}
+
+/* ===================== Teil 2: Anwendung Kunststoffe (Vom Ethen zum PVC) ===================== */
+const CLG='#2f7d4a';
+const SV={
+ t(x,y,s,o={}){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="'+(o.size||25)+'" font-weight="'+(o.w||550)+'" fill="'+(o.c||'#293e36')+'">'+s+'</text>'},
+ b(a,c,ra,rb,dbl,dash){
+  const dx=c[0]-a[0],dy=c[1]-a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+  const p=[a[0]+ux*ra,a[1]+uy*ra],r=[c[0]-ux*rb,c[1]-uy*rb];
+  const ln=o=>'<line x1="'+(p[0]-uy*o)+'" y1="'+(p[1]+ux*o)+'" x2="'+(r[0]-uy*o)+'" y2="'+(r[1]+ux*o)+'" stroke="#32483e" stroke-width="2.6" stroke-linecap="round"'+(dash?' stroke-dasharray="3 6"':'')+'/>';
+  return dbl?ln(-4)+ln(4):ln(0);
+ },
+ arrow(x1,x2,y,label){return '<line x1="'+x1+'" y1="'+y+'" x2="'+(x2-9)+'" y2="'+y+'" stroke="#32483e" stroke-width="2.6" stroke-linecap="round"/><path d="M'+(x2-12)+' '+(y-8)+'L'+x2+' '+y+'L'+(x2-12)+' '+(y+8)+'Z" fill="#32483e"/>'+(label?SV.t((x1+x2)/2,y-22,label,{size:17,w:500,c:'#50665c'}):'')},
+ svg(w,h,inner,label){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+inner+'</svg>'}
+};
+function fig1(){
+ let s='';const C1=[70,90],C2=[130,90];
+ s+=SV.b(C1,C2,12,12,true);
+ [[C1,40,58],[C1,40,122],[C2,160,58],[C2,160,122]].forEach(([c,x,y])=>{s+=SV.b(c,[x,y],12,10)+SV.t(x,y,'H',{size:22,w:450})});
+ s+=SV.t(70,90,'C')+SV.t(130,90,'C')+SV.t(205,90,'+',{size:32,w:400});
+ s+=SV.b([250,90],[312,90],16,16)+SV.t(250,90,'Cl',{c:CLG,size:26})+SV.t(312,90,'Cl',{c:CLG,size:26});
+ s+=SV.arrow(360,432,90,'Addition');
+ const P1=[535,90],P2=[595,90];
+ s+=SV.b([480,90],P1,16,12)+SV.b(P1,P2,12,12)+SV.b(P2,[650,90],12,16);
+ [[P1,535,52],[P1,535,128],[P2,595,52],[P2,595,128]].forEach(([c,x,y])=>{s+=SV.b(c,[x,y],12,10)+SV.t(x,y,'H',{size:22,w:450})});
+ s+=SV.t(480,90,'Cl',{c:CLG,size:26})+SV.t(650,90,'Cl',{c:CLG,size:26})+SV.t(535,90,'C')+SV.t(595,90,'C');
+ return SV.svg(700,180,s,'Ethen und Chlor reagieren zu einem Molekül mit zwei C-Atomen, an die je ein Chlor-Atom und zwei Wasserstoff-Atome gebunden sind');
+}
+function fig2(){
+ let s='';const P1=[105,90],P2=[165,90];
+ s+=SV.b([50,90],P1,16,12)+SV.b(P1,P2,12,12)+SV.b(P2,[220,90],12,16);
+ [[P1,105,52],[P1,105,128],[P2,165,52],[P2,165,128]].forEach(([c,x,y])=>{s+=SV.b(c,[x,y],12,10)+SV.t(x,y,'H',{size:22,w:450})});
+ s+=SV.t(50,90,'Cl',{c:CLG,size:26})+SV.t(220,90,'Cl',{c:CLG,size:26})+SV.t(105,90,'C')+SV.t(165,90,'C');
+ s+=SV.arrow(262,350,90,'ca. 500 °C');
+ const A=[410,90],B=[470,90];
+ s+=SV.b(A,B,12,12,true);
+ [[A,380,58],[A,380,122],[B,500,58]].forEach(([c,x,y])=>{s+=SV.b(c,[x,y],12,10)+SV.t(x,y,'H',{size:22,w:450})});
+ s+=SV.b(B,[500,124],12,16)+SV.t(500,126,'Cl',{c:CLG,size:26})+SV.t(410,90,'C')+SV.t(470,90,'C');
+ s+=SV.t(560,90,'+',{size:32,w:400});
+ s+=SV.b([600,90],[650,90],11,16)+SV.t(600,90,'H',{size:22,w:450})+SV.t(652,90,'Cl',{c:CLG,size:26});
+ return SV.svg(700,180,s,'1,2-Dichlorethan wird bei etwa 500 Grad Celsius zu einem Molekül mit Doppelbindung und zu Chlorwasserstoff');
+}
+function chainSvg(k){
+ const n=2*k,dx=62,x0=(700-(n-1)*dx)/2;let s='';
+ const pts=[];for(let i=0;i<n;i++)pts.push([x0+i*dx,i%2?122:58]);
+ s+=SV.b([pts[0][0]-40,122],pts[0],0,30,false,true);
+ for(let i=0;i<n-1;i++)s+=SV.b(pts[i],pts[i+1],30,30);
+ s+=SV.b(pts[n-1],[pts[n-1][0]+40,58],30,0,false,true);
+ pts.forEach((p,i)=>{s+=SV.t(p[0],p[1],i%2?'CH<tspan fill="'+CLG+'">Cl</tspan>':'CH<tspan font-size="22" dy="8">2</tspan>',{size:32})});
+ return SV.svg(700,180,s,'Kette aus '+k+' verknüpften Vinylchlorid-Einheiten');
+}
+
+const STATIONS=[
+ {name:'Addition',sub:'Ethen + Chlor',title:'Station 1: Chlor addiert sich an Ethen',
+  intro:'Ethen gewinnt man beim Cracken von Erdöl. Es reagiert mit Chlor nach demselben Muster wie mit Brom: Die Doppelbindung öffnet sich, an beiden C-Atomen sitzt danach ein Chlor-Atom.',
+  fig:fig1,
+  extra:'<div class="kact"><button class="kbtn main" id="toMech">▶ Mechanismus mit Chlor ansehen</button></div><details class="hint"><summary>Hinweis zur Zwischenstufe</summary><p style="margin:6px 0 0">Bei Chlor trägt das Halogen die positive Ladung weniger fest als bei Brom. Je nach Darstellung steht dann ein Dreiring (Chloronium-Ion) oder ein offenes Carbenium-Ion mit einem positiv geladenen C-Atom. Das Prinzip bleibt gleich: Die Doppelbindung liefert das Paar, das Halogen-Molekül nimmt es auf.</p></details>'},
+ {name:'Spaltung',sub:'1,2-Dichlorethan',title:'Station 2: Vom Dichlorethan zum Monomer',
+  intro:'Das Produkt von Station 1 ist noch kein Monomer. Bei etwa 500 °C wird aus 1,2-Dichlorethan Chlorwasserstoff abgespalten. Der Chlorwasserstoff wird in der Technik zurückgewonnen und in einer Folgereaktion wieder genutzt.',
+  fig:fig2,extra:''},
+ {name:'Polymerisation',sub:'Vinylchlorid → PVC',title:'Station 3: Aus dem Monomer wird PVC',
+  intro:'Vinylchlorid (Chlorethen) wird mit Radikalbildnern gestartet. Dann öffnen sich nacheinander die Doppelbindungen vieler Moleküle, und sie verknüpfen sich zu einer langen Kette: Polyvinylchlorid.',
+  fig:()=>'<div id="chain">'+chainSvg(1)+'</div>',extra:''}
+];
+const opt=(a,i)=>a;
+const TASKS=[
+ {st:0,type:'gap',title:'Aufgabe 1 · Rollen im Mechanismus',
+  html:'Die Doppelbindung im Ethen stellt ein Elektronenpaar bereit und wirkt als {0}. Das polarisierte Cl₂-Molekül nimmt dieses Paar auf und ist das {1}. Dabei wird die Cl–Cl-Bindung {2} gespalten, und das entstehende {3}-Ion greift anschließend von der Rückseite an.',
+  sel:[{o:['Elektrophil','Radikal','Nukleophil'],a:2},{o:['Elektrophil','Nukleophil','Radikal'],a:0},{o:['elektrolytisch','heterolytisch','homolytisch'],a:1},{o:['Chlorat','Chlorid','Chloronium'],a:1}],
+  hint:'Überlege, wer das Elektronenpaar liefert und wer es aufnimmt. Vergleiche mit den Pfeilen im Mechanismus.',note:'Die Doppelbindung ist das Nukleophil, das Halogen-Molekül das Elektrophil. Das gilt bei Chlor genauso wie bei Brom.'},
+ {st:0,type:'mc',title:'Aufgabe 2 · Produkt der Addition',q:'Welches Produkt entsteht, wenn sich Chlor an Ethen addiert?',
+  o:['Chlorethan (C₂H₅Cl), ein Chlor-Atom je Molekül','1,2-Dichlorethan (C₂H₄Cl₂), an jedem C-Atom ein Cl','1,1-Dichlorethan (C₂H₄Cl₂), beide Cl am selben C','Chlorethen (C₂H₃Cl), die Doppelbindung bleibt'],a:1,
+  hint:'Bei einer Addition entstehen keine Nebenprodukte: Beide Atome des Cl₂-Moleküls werden angelagert, und zwar an verschiedene C-Atome.',note:'Aus der Doppelbindung wird eine Einfachbindung, an jedem C-Atom sitzt ein Cl-Atom.'},
+ {st:1,type:'num',title:'Aufgabe 3 · Formeln der Spaltung',
+  html:'C₂H₄Cl₂ → C₂H{0}Cl{1} + H{2}Cl{3}',ans:[3,1,1,1],
+  hint:'Zähle die Atome: Auf beiden Seiten muss gleich viel von jeder Sorte stehen. Ein Index 1 wird sonst nicht geschrieben, hier bitte trotzdem eintragen.',note:'Aus C₂H₄Cl₂ entstehen Vinylchlorid C₂H₃Cl und Chlorwasserstoff HCl.'},
+ {st:1,type:'gap',title:'Aufgabe 4 · Reaktionstyp',
+  html:'Die Reaktion ist die Umkehrung einer Addition und heißt {0}. Zwischen den beiden C-Atomen entsteht dabei wieder eine {1}.',
+  sel:[{o:['Substitution','Kondensation','Eliminierung'],a:2},{o:['Doppelbindung','Ionenbindung','Dreifachbindung'],a:0}],
+  hint:'Bei der Addition wird die Doppelbindung geöffnet. Was geschieht bei der Umkehrung?',note:'Genau diese Doppelbindung macht Vinylchlorid zum Monomer: Sie kann sich bei der Polymerisation öffnen.'},
+ {st:2,type:'order',title:'Aufgabe 5 · Der Weg zum PVC',q:'Bringe die Schritte in die richtige Reihenfolge (1 bis 4).',
+  items:['Spaltung zu Vinylchlorid und Chlorwasserstoff','Ethen aus Erdöl durch Cracken','Polymerisation zu PVC','Addition von Chlor an Ethen'],ans:[3,1,4,2],
+  hint:'Beginne mit dem Rohstoff. Das Monomer muss vorhanden sein, bevor die Kette entsteht.',note:'Cracken, Addition, Spaltung, Polymerisation: Die elektrophile Addition liefert die Vorstufe des Monomers.'},
+ {st:2,type:'mc',title:'Aufgabe 6 · Repetiereinheit',q:'Eine Repetiereinheit der PVC-Kette stammt von einem Vinylchlorid-Molekül. Was ist in der Kette im Vergleich zum Monomer anders?',
+  o:['Die Einheit enthält ein Chlor-Atom mehr als das Monomer','Das Chlor-Atom sitzt an beiden C-Atomen der Einheit','Die C=C-Doppelbindung ist zu einer Einfachbindung geworden','Die Einheit enthält zwei Wasserstoff-Atome weniger'],a:2,
+  hint:'Die Summenformel der Einheit bleibt gleich. Was sich ändert, sind die Bindungen zwischen den C-Atomen und zu den Nachbarn.',note:'Aus C=C wird –C–C– mit zwei neuen Bindungen zu den Nachbareinheiten. Die Zusammensetzung C₂H₃Cl bleibt gleich.'},
+ {st:2,type:'multi',title:'Aufgabe 7 · Welche Stoffe sind Monomere?',q:'Wähle alle Stoffe, die sich wie Vinylchlorid zu einer Kette verknüpfen lassen.',
+  o:['Chlorethan, C₂H₅Cl','Ethen, C₂H₄','Propan, C₃H₈','Chlorethen, C₂H₃Cl','Propen, C₃H₆','Ethan, C₂H₆'],a:[1,3,4],
+  hint:'Suche die Stoffe mit einer C=C-Doppelbindung. Nur sie können sich öffnen.',note:'Ethen (PE), Chlorethen (PVC) und Propen (PP) haben eine C=C-Doppelbindung. Die Alkane und Chlorethan haben keine.'},
+ {st:2,type:'open',title:'Aufgabe 8 · Transfer',q:'Du hast zwei farblose Gase: Ethen und Ethan. Wie kannst du mit braunem Bromwasser herausfinden, welches Gas sich als Monomer eignet? Beschreibe Beobachtung und Erklärung.',
+  muster:'<b>Musterlösung:</b> Leitet man Ethen in Bromwasser, entfärbt sich die braune Lösung. Das Brom wird an die Doppelbindung addiert, es entsteht farbloses 1,2-Dibromethan. Ethan entfärbt Bromwasser im Dunkeln nicht, denn es hat keine Doppelbindung und damit kein Nukleophil für das polarisierte Br₂. Das Gas, das Bromwasser entfärbt, enthält eine C=C-Doppelbindung und eignet sich als Monomer.'}
+];
+
+/* ===== 3D-Ansicht für Teil 2: gleiche Darstellung wie im Mechanismus (Kugel-Stab-Modell, drehbar) ===== */
+const MATK=[{r:.38,light:'#b3c5c8',mid:'#546872',dark:'#1a292f'},{r:.24,light:'#ffffff',mid:'#e6eee8',dark:'#849c91'},{r:.44,light:'#d4f2c4',mid:'#4fa36a',dark:'#1d4f31'}];
+const LH=1.09,LCL=1.77;
+const sp3=(c,sx,phi,len)=>{const p=phi*Math.PI/180;return [c[0]+sx*.334*len,c[1]+.943*len*Math.cos(p),c[2]+.943*len*Math.sin(p)]};
+const sp2=(c,sx,sz,len)=>[c[0]+sx*.5*len,c[1],c[2]+sz*.866*len];
+class MolView{
+ constructor(cv,model,fit){
+  this.cv=cv;this.cx=cv.getContext('2d');this.model=model;this.fit=fit||(()=>[]);this.t=1;this.y0=0;this.p0=.5;this.yaw=0;this.pitch=.5;
+  let drag=null;
+  cv.onpointerdown=e=>{if(drag)return;drag=[e.pointerId,e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag||e.pointerId!==drag[0])return;this.yaw+=(e.clientX-drag[1])*.012;this.pitch=clamp(this.pitch+(e.clientY-drag[2])*.012,-1.48,1.48);drag=[e.pointerId,e.clientX,e.clientY];this.draw()};
+  cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>{drag=null};
+  cv.onkeydown=e=>{const mv={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(mv){e.preventDefault();this.yaw+=mv[0];this.pitch=clamp(this.pitch+mv[1],-1.48,1.48);this.draw()}};
+ }
+ reset(){this.yaw=this.y0;this.pitch=this.p0;this.draw()}
+ proj(p){const x=p[0]*Math.cos(this.yaw)+p[2]*Math.sin(this.yaw),zz=p[2]*Math.cos(this.yaw)-p[0]*Math.sin(this.yaw);return [x,-p[1]*Math.cos(this.pitch)+zz*Math.sin(this.pitch),p[1]*Math.sin(this.pitch)+zz*Math.cos(this.pitch)]}
+ draw(){
+  const cv=this.cv,ctx=this.cx,w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+  if(w<=56||h<=13)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const m=this.model(this.t),fr=[m].concat(this.fit());
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  fr.forEach(f=>f.atoms.forEach(a=>{const p=this.proj(a.p),r=a.k<0?0:MATK[a.k].r;x0=Math.min(x0,p[0]-r);x1=Math.max(x1,p[0]+r);y0=Math.min(y0,p[1]-r);y1=Math.max(y1,p[1]+r)}));
+  const scale=Math.min((w-56)/(x1-x0),(h-13)/(y1-y0),h/3.72);
+  const P=m.atoms.map(a=>{const p=this.proj(a.p);return [(p[0]-(x0+x1)/2)*scale+w/2,(p[1]-(y0+y1)/2)*scale+h/2,p[2]]});
+  const items=[];
+  const rad=i=>m.atoms[i].k<0?0:MATK[m.atoms[i].k].r;
+  const stick=(i,j,alpha,off,hl)=>{
+   if(alpha<.01)return;
+   const a=P[i],b=P[j],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,o=off*scale;
+   const ax=a[0]+o*nx,ay=a[1]+o*ny,bx=b[0]+o*nx,by=b[1]+o*ny,radius=scale*(off!==0?.045:.073);
+   const d=Math.hypot(...m.atoms[i].p.map((v,k)=>v-m.atoms[j].p[k]))||1;
+   const st=rad(i)*.90/d,fi=1-rad(j)*.90/d;
+   if(fi<=st)return;
+   items.push({z:mix(a[2],b[2],.5),paint(){
+    const px=mix(ax,bx,st),py=mix(ay,by,st);
+    const f=ctx.createLinearGradient(px-nx*radius,py-ny*radius,px+nx*radius,py+ny*radius);
+    f.addColorStop(0,hl?'#5e8e64':'#768c85');f.addColorStop(.34,hl?'#c8ecac':'#d6e1d9');f.addColorStop(1,hl?'#69965f':'#91a29b');
+    ctx.globalAlpha=alpha;ctx.strokeStyle=f;ctx.lineCap='round';ctx.lineWidth=radius*2;
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(mix(ax,bx,fi),mix(ay,by,fi));ctx.stroke();ctx.globalAlpha=1;
+   }});
+  };
+  m.bonds.forEach(b=>stick(b[0],b[1],b[2]===undefined?1:b[2],b[3]||0,b[4]));
+  P.forEach(([x,y,z],i)=>{
+   if(m.atoms[i].k<0)return;
+   const mat=MATK[m.atoms[i].k],r=mat.r*scale;
+   items.push({z:z+.12,paint(){
+    const f=ctx.createRadialGradient(x-r*.32,y-r*.39,r*.015,x,y,r*1.03);
+    f.addColorStop(0,mat.light);f.addColorStop(.45,mat.mid);f.addColorStop(1,mat.dark);
+    ctx.fillStyle=f;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+   }});
+  });
+  items.sort((a,b)=>a.z-b.z).forEach(o=>o.paint());
+ }
+}
+/* Station 1: Addition von Chlor an Ethen (anti-Addition, wie im Mechanismus) */
+function model1(t){
+ const near=ramp(t,.02,.30),bind=ramp(t,.30,.50),orbit=ramp(t,.50,.90),attach=ramp(t,.90,1),sc=ramp(t,.55,.95);
+ const Ci=[[-.67,0,0],[.67,0,0]],Cf=[[-.77,0,0],[.77,0,0]];
+ const CA=blend(Ci[0],Cf[0],sc),CB=blend(Ci[1],Cf[1],sc);
+ const H=[[0,-1,1,120],[0,-1,-1,240],[1,1,1,60],[1,1,-1,300]].map(([c,sx,sz,phi])=>blend(sp2(Ci[c],sx,sz,LH),sp3(Cf[c],sx,phi,LH),sc));
+ const y=mix(3.9,2.4,near),sep=[2.3,2.2,0],behind=[2.2,-2.7,0];
+ const ca=blend([-.99,y,0],[-1.361,1.669,0],bind);
+ let cb=blend([.99,y,0],sep,bind);
+ if(orbit>0)cb=curve(sep,[4.1,2.0,.15],[4.7,-2.5,.1],behind,orbit);
+ cb=blend(cb,[1.361,-1.669,0],attach);
+ const dbl=1-sc,hl=t>.97;
+ return {atoms:[CA,CB,H[0],H[1],H[2],H[3],ca,cb].map((p,i)=>({p,k:[0,0,1,1,1,1,2,2][i]})),
+  bonds:[[0,2],[0,3],[1,4],[1,5],[0,1,1,-.103*dbl,hl],[0,1,dbl,.103,hl],[6,7,1-bind],[0,6,bind,0,hl],[1,7,attach,0,hl]]};
+}
+/* Station 2: Abspaltung von HCl aus 1,2-Dichlorethan */
+function model2(t){
+ const lv=ramp(t,.10,.55),sc=ramp(t,.40,.85),dep=ramp(t,.70,1);
+ const Ci=[[-.77,0,0],[.77,0,0]],Cf=[[-.67,0,0],[.67,0,0]];
+ const C=[blend(Ci[0],Cf[0],sc),blend(Ci[1],Cf[1],sc)];
+ const hA=blend(sp3(Ci[0],-1,120,LH),sp2(Cf[0],-1,1,LH),sc),hB=blend(sp3(Ci[0],-1,240,LH),sp2(Cf[0],-1,-1,LH),sc);
+ const hC=blend(sp3(Ci[1],1,240,LH),sp2(Cf[1],1,-1,LH),sc),cl2=blend(sp3(Ci[1],1,120,LCL),sp2(Cf[1],1,1,LCL),sc);
+ let cl1=blend(sp3(Ci[0],-1,0,LCL),[-.8,2.6,0],lv),h2=blend(sp3(Ci[1],1,0,LH),[.47,2.6,0],lv);
+ cl1=[cl1[0],cl1[1]+1.4*dep,cl1[2]];h2=[h2[0],h2[1]+1.4*dep,h2[2]];
+ const leave=1-ramp(t,.35,.55),hl=t>.9;
+ return {atoms:[C[0],C[1],hA,hB,cl1,h2,hC,cl2].map((p,i)=>({p,k:[0,0,1,1,2,1,1,2][i]})),
+  bonds:[[0,2],[0,3],[0,4,leave],[1,5,leave],[1,6],[1,7],[4,5,ramp(t,.5,.65)],[0,1,1,-.103*sc,hl],[0,1,sc,.103,hl]]};
+}
+/* Station 3: Kette aus Vinylchlorid-Einheiten (syndiotaktisch gezeichnet), das nächste Monomer lagert sich an */
+const S3={k:1,anim:null};
+const XS=1.258,YA=.445;
+function unitPos(u){
+ const Ca=[2*u*XS,YA,0],Cb=[(2*u+1)*XS,-YA,0],zc=u%2?-1:1;
+ return [Ca,Cb,[Ca[0],Ca[1]+.577*LH,.816*LH],[Ca[0],Ca[1]+.577*LH,-.816*LH],[Cb[0],Cb[1]-.577*LH,-zc*.816*LH],[Cb[0],Cb[1]-.577*LCL,zc*.816*LCL]];
+}
+function vinylPos(u){
+ const F=unitPos(u),zc=u%2?-1:1,off=[(F[0][0]+F[1][0])/2+1.6,3.4,.6];
+ return [[-.67,0,0],[.67,0,0],[-1.215,0,.944],[-1.215,0,-.944],[1.215,0,-zc*.944],[1.535,0,zc*1.498]].map(p=>[p[0]+off[0],p[1]+off[1],p[2]+off[2]]);
+}
+function model3(t){
+ const k=S3.k,an=t!=null,units=an?k+1:k;
+ const move=an?ramp(t,.05,.85):1,bond=an?ramp(t,.7,.95):1,dbl=an?1-ramp(t,.45,.85):0;
+ const atoms=[],bonds=[];
+ for(let u=0;u<units;u++){
+  const F=unitPos(u),inc=an&&u===k,P=inc?vinylPos(u).map((v,i)=>blend(v,F[i],move)):F,b=6*u;
+  P.forEach((p,i)=>atoms.push({p,k:i<2?0:i===5?2:1}));
+  if(inc){bonds.push([b,b+1,1,-.103*dbl],[b,b+1,dbl,.103])}else bonds.push([b,b+1]);
+  bonds.push([b,b+2],[b,b+3],[b+1,b+4],[b+1,b+5]);
+  if(u>0)bonds.push([b-5,b,inc?bond:1]);
+ }
+ const stub=(from,pos,al)=>{atoms.push({p:pos,k:-1});bonds.push([from,atoms.length-1,al])};
+ stub(1,[-XS,-YA,0],.45);
+ stub(6*(units-1)+1,[2*units*XS,YA,0],.45*(an?bond:1));
+ if(an)stub(6*(k-1)+1,[2*k*XS,YA,0],.45*(1-bond));
+ return {atoms,bonds};
+}
+const KV=[null,null,null],KP=[null,null,null];
+function viewerHtml(i){
+ const leg='<div class="legend"><span><i style="--atom:#52636d"></i>C</span><span><i style="--atom:#eff4ef"></i>H</span><span><i style="--atom:#4fa36a"></i>Cl</span></div>';
+ const ctl=i<2?'<input id="kt'+i+'" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt in der Reaktion"><div class="buttons"><button type="button" id="kplay'+i+'" class="control primary">▶ Start</button><button type="button" id="krep'+i+'" class="control">↺ Wiederholen</button></div>'
+  :'<div class="buttons"><button type="button" id="chainAdd" class="control primary">＋ Monomer anlagern</button><button type="button" id="chainReset" class="control">↺ Neu</button><span class="kn" id="chainN" style="margin-left:6px"></span></div>';
+ return '<div class="viewer" style="margin:12px 0"><section class="space"><div class="panelhead"><span class="viewTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>Kugel-Stab-Modell</span>'+leg+'</div><canvas id="kc'+i+'" tabindex="0" aria-label="Drehbares Molekülmodell. Mit Ziehen oder den Pfeiltasten drehen."></canvas><div class="modelFoot"><span>↔ &nbsp; Zum Drehen ziehen</span><button type="button" data-home="'+i+'">Ansicht zurücksetzen</button></div></section><div class="strip">'+ctl+'</div></div>';
+}
+function kpCtl(i){const p=KP[i];if(!p)return;kq('#kplay'+i).textContent=p.playing?'Ⅱ Pause':p.t>=1?'▶ Abspielen':'▶ Start'}
+function kpRun(i){
+ const p=KP[i];cancelAnimationFrame(p.fr);p.playing=true;p.prev=0;kpCtl(i);
+ p.fr=requestAnimationFrame(function tick(now){
+  if(!p.playing)return;
+  if(p.prev)p.t=Math.min(1,p.t+(now-p.prev)/p.dur);
+  p.prev=now;KV[i].t=p.t;KV[i].draw();kq('#kt'+i).value=Math.round(p.t*1000);
+  if(p.t>=1){p.playing=false;kpCtl(i);return}
+  p.fr=requestAnimationFrame(tick);
+ });
+}
+function kPauseAll(){
+ KP.forEach((p,i)=>{if(p&&p.playing){p.playing=false;cancelAnimationFrame(p.fr);if(i<2)kpCtl(i)}});
+ if(S3.anim!=null){cancelAnimationFrame(S3.fr);S3.k=Math.min(5,S3.k+1);S3.anim=null;KV[2].t=null;chainUpdate()}
+}
+function s3Add(){
+ if(S3.anim!=null||S3.k>=5)return;
+ S3.anim=0;KV[2].t=0;kq('#chainAdd').disabled=true;let prev=0,t=0;
+ S3.fr=requestAnimationFrame(function tick(now){
+  if(S3.anim==null)return;
+  if(prev)t=Math.min(1,t+(now-prev)/2400);prev=now;S3.anim=t;KV[2].t=t;KV[2].draw();
+  if(t>=1){S3.k++;S3.anim=null;KV[2].t=null;chainUpdate();KV[2].draw();return}
+  S3.fr=requestAnimationFrame(tick);
+ });
+}
+function kInitViews(){
+ KV[0]=new MolView(kq('#kc0'),model1,()=>[model1(0),model1(.5),model1(1)]);
+ KV[1]=new MolView(kq('#kc1'),model2,()=>[model2(0),model2(.5),model2(1)]);
+ KV[2]=new MolView(kq('#kc2'),model3,()=>S3.anim!=null?[model3(0),model3(1)]:[]);
+ KV[2].t=null;KV[2].y0=.35;KV[2].p0=.15;KV[2].yaw=.35;KV[2].pitch=.15;
+ [[0,7000],[1,6500]].forEach(([i,dur])=>{
+  KP[i]={t:0,dur,playing:false,prev:0,fr:0};KV[i].t=0;
+  kq('#kplay'+i).onclick=()=>{const p=KP[i];if(p.playing){p.playing=false;cancelAnimationFrame(p.fr);kpCtl(i);return}if(p.t>=1)p.t=0;kpRun(i)};
+  kq('#krep'+i).onclick=()=>{KP[i].t=0;kpRun(i)};
+  kq('#kt'+i).oninput=e=>{const p=KP[i];p.playing=false;cancelAnimationFrame(p.fr);p.t=+e.target.value/1000;KV[i].t=p.t;KV[i].draw();kpCtl(i)};
+ });
+ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>KV[+b.dataset.home].reset());
+ kq('#chainAdd').onclick=s3Add;
+ kq('#chainReset').onclick=()=>{kPauseAll();S3.k=1;chainUpdate();KV[2].draw()};
+ window.addEventListener('resize',()=>{const v=KV[KS.st];if(v&&KS.tab==='kunst')v.draw()});
+}
+
+const KS={tab:'mech',st:0,seen:{}};
+const kq=s=>document.querySelector(s);
+function kolbiSay(text,mood,delay){setTimeout(()=>{try{if(window.Kolbi&&Kolbi.tell)Kolbi.tell(text,mood||'interested')}catch(e){}},delay||0)}
+function selHtml(sel,i,pre){return '<select data-i="'+i+'"><option value="">…</option>'+sel.o.map((x,k)=>'<option value="'+k+'">'+x+'</option>').join('')+'</select>'}
+function taskHtml(t,n){
+ let body='';
+ if(t.type==='gap')body='<p>'+t.html.replace(/\{(\d+)\}/g,(m,i)=>selHtml(t.sel[+i],i))+'</p>';
+ else if(t.type==='num')body='<p style="font-size:1.1rem">'+t.html.replace(/\{(\d+)\}/g,(m,i)=>'<input type="number" min="0" max="9" inputmode="numeric" data-i="'+i+'" aria-label="Index '+(+i+1)+'">')+'</p>';
+ else if(t.type==='mc')body='<p><b>'+t.q+'</b></p><div class="kopts">'+t.o.map((x,k)=>'<button type="button" class="kopt" data-k="'+k+'">'+x+'</button>').join('')+'</div>';
+ else if(t.type==='multi')body='<p><b>'+t.q+'</b></p>'+t.o.map((x,k)=>'<label class="kchk"><input type="checkbox" data-k="'+k+'"><span>'+x+'</span></label>').join('');
+ else if(t.type==='order')body='<p><b>'+t.q+'</b></p>'+t.items.map((x,k)=>'<div class="kord"><select data-i="'+k+'" aria-label="Position"><option value="">…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>'+x+'</span></div>').join('');
+ else if(t.type==='open')body='<p><b>'+t.q+'</b></p><textarea aria-label="Deine Antwort" placeholder="Schreibe deine Antwort hier auf. Sie wird nicht gespeichert."></textarea>';
+ let act='';
+ if(t.type==='open')act='<div class="kact"><button type="button" class="kbtn main" data-act="muster">Musterlösung zeigen</button></div><div class="muster" hidden>'+t.muster+'</div>';
+ else if(t.type==='mc')act='<div class="fb" hidden></div>';
+ else act='<div class="kact"><button type="button" class="kbtn main" data-act="check">Prüfen</button><button type="button" class="kbtn" data-act="solve">Lösung zeigen</button></div><div class="fb" hidden></div>';
+ return '<div class="kq" data-n="'+n+'"><h3>'+t.title+'</h3>'+body+act+'</div>';
+}
+function setFb(box,ok,text,neutral){
+ const f=box.querySelector('.fb');if(!f)return;
+ f.hidden=false;f.className='fb '+(neutral?'neu':ok?'ok':'bad');
+ f.textContent=(neutral?'':ok?'✓ ':'✗ ')+text;
+}
+function done(box,ok){box.classList.toggle('done',ok)}
+function checkTask(box){
+ const t=TASKS[+box.dataset.n];
+ if(t.type==='gap'){
+  const ss=[...box.querySelectorAll('select')];
+  if(ss.some(s=>s.value==='')){setFb(box,0,'Wähle in jeder Lücke eine Antwort.',1);return}
+  let good=0;ss.forEach((s,i)=>{const ok=+s.value===t.sel[i].a;s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);if(ok)good++});
+  if(good===ss.length){window.KolbiNote=t.note;setFb(box,1,'Richtig. '+t.note);done(box,1)}else{setFb(box,0,good+' von '+ss.length+' Lücken stimmen. '+t.hint);done(box,0)}
+ }else if(t.type==='num'){
+  const ii=[...box.querySelectorAll('input')];
+  if(ii.some(i=>i.value==='')){setFb(box,0,'Trage in jedes Feld eine Zahl ein.',1);return}
+  let good=0;ii.forEach((e,i)=>{const ok=+e.value===t.ans[i];e.classList.toggle('ok',ok);e.classList.toggle('no',!ok);if(ok)good++});
+  if(good===ii.length){window.KolbiNote=t.note;setFb(box,1,'Richtig. '+t.note);done(box,1)}else{setFb(box,0,good+' von '+ii.length+' Indizes stimmen. '+t.hint);done(box,0)}
+ }else if(t.type==='order'){
+  const ss=[...box.querySelectorAll('select')];
+  if(ss.some(s=>s.value==='')){setFb(box,0,'Vergib für jeden Schritt eine Nummer.',1);return}
+  const vals=ss.map(s=>+s.value);
+  if(new Set(vals).size<vals.length){setFb(box,0,'Jede Nummer darf nur einmal vorkommen.',1);return}
+  let good=0;ss.forEach((s,i)=>{const ok=vals[i]===t.ans[i];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);if(ok)good++});
+  if(good===ss.length){window.KolbiNote=t.note;setFb(box,1,'Richtig. '+t.note);done(box,1)}else{setFb(box,0,good+' von '+ss.length+' Schritten stehen an der richtigen Stelle. '+t.hint);done(box,0)}
+ }else if(t.type==='multi'){
+  const cs=[...box.querySelectorAll('input[type=checkbox]')];
+  const pick=cs.map((c,k)=>c.checked?k:-1).filter(k=>k>=0);
+  if(!pick.length){setFb(box,0,'Wähle mindestens einen Stoff.',1);return}
+  const ok=pick.length===t.a.length&&pick.every(k=>t.a.includes(k));
+  cs.forEach((c,k)=>{const l=c.closest('.kchk');l.style.borderColor=c.checked?(t.a.includes(k)?'#2e8f5a':'#e08a8a'):'#cbd5e1'});
+  if(ok){window.KolbiNote=t.note;setFb(box,1,'Richtig. '+t.note);done(box,1)}else{setFb(box,0,'Die Auswahl stimmt noch nicht vollständig. '+t.hint);done(box,0)}
+ }
+}
+function solveTask(box){
+ const t=TASKS[+box.dataset.n];
+ if(t.type==='gap')box.querySelectorAll('select').forEach((s,i)=>{s.value=t.sel[i].a;s.className='ok'});
+ else if(t.type==='num')box.querySelectorAll('input').forEach((e,i)=>{e.value=t.ans[i];e.className='ok'});
+ else if(t.type==='order')box.querySelectorAll('select').forEach((s,i)=>{s.value=t.ans[i];s.className='ok'});
+ setFb(box,0,t.note,1);
+}
+function buildKunst(){
+ const route=kq('#kroute'),host=kq('#kstation');
+ STATIONS.forEach((s,i)=>{
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+(i+1)+' · '+s.name+'</span><small>'+s.sub+'</small>';b.onclick=()=>kStation(i);route.append(b);
+  const p=document.createElement('section');p.className='kcard';p.hidden=true;p.id='kst'+i;
+  let h='<h2>'+s.title+'</h2><p>'+s.intro+'</p>'+viewerHtml(i)+'<div class="kfig">'+s.fig()+'</div>'+s.extra;
+  TASKS.forEach((t,n)=>{if(t.st===i)h+=taskHtml(t,n)});
+  p.innerHTML=h;host.append(p);
+ });
+ host.addEventListener('click',e=>{
+  const box=e.target.closest('.kq');
+  const act=e.target.closest('[data-act]');
+  if(act&&box){const a=act.dataset.act;if(a==='check')checkTask(box);else if(a==='solve')solveTask(box);else if(a==='muster'){box.querySelector('.muster').hidden=false;act.disabled=true}return}
+  const o=e.target.closest('.kopt');
+  if(o&&box&&!o.disabled){
+   const t=TASKS[+box.dataset.n],k=+o.dataset.k;
+   if(k===t.a){o.classList.add('ok');box.querySelectorAll('.kopt').forEach(x=>x.disabled=true);window.KolbiNote=t.note;setFb(box,1,'Richtig. '+t.note);done(box,1)}
+   else{o.classList.add('no');o.disabled=true;setFb(box,0,'Das stimmt nicht. '+t.hint);done(box,0)}
+   return}
+  if(e.target.id==='toMech'){selectHal('Cl');kTab('mech');select(0)}
+ });
+ kInitViews();kStation(0,true);
+}
+function chainUpdate(){
+ const k=S3.k;
+ kq('#chain').innerHTML=chainSvg(k);
+ kq('#chainN').textContent=k+(k===1?' Vinylchlorid-Molekül verknüpft':' Vinylchlorid-Moleküle verknüpft');
+ kq('#chainAdd').disabled=k>=5;
+ if(k===5)kolbiSay('So geht das weiter: Bei PVC sind es mehrere hundert Moleküle in einer Kette. Hier haben wir nur ein Stück gezeichnet.','excited');
+}
+const KMSG=['Hier siehst du, wie die elektrophile Addition praktisch genutzt wird: Aus Ethen und Chlor entsteht die Vorstufe des Monomers für PVC.','Aus 1,2-Dichlorethan wird Chlorwasserstoff abgespalten. Danach hat das Molekül wieder eine Doppelbindung. Prüfe das an der Formel.','Jetzt wird es zur Kette. Tippe auf „Monomer anlagern“ und achte darauf, was mit der Doppelbindung passiert.'];
+function kStation(i,quiet){
+ kPauseAll();KS.st=i;
+ [...kq('#kroute').children].forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ STATIONS.forEach((s,k)=>{kq('#kst'+k).hidden=k!==i});
+ if(KV[i]){KV[i].draw();if(i===2)chainUpdate();if(i<2&&!KP[i].started&&!matchMedia('(prefers-reduced-motion: reduce)').matches){KP[i].started=1;kpRun(i)}else if(i<2){kpCtl(i)}}
+ if(!quiet&&!KS.seen[i]){KS.seen[i]=1;kolbiSay(KMSG[i],'interested',350)}
+}
+function kTab(name){
+ KS.tab=name;pause();if(name==='mech')kPauseAll();
+ kq('#tabMech').hidden=name!=='mech';kq('#tabKunst').hidden=name!=='kunst';
+ kq('#tabBtnMech').setAttribute('aria-selected',name==='mech');kq('#tabBtnKunst').setAttribute('aria-selected',name==='kunst');
+ q('.equation').style.display=name==='mech'?'':'none';
+ q('#sub').textContent=name==='mech'?'Wie reagiert '+hal.Name+' mit Ethen?':'Wie wird aus Ethen der Kunststoff PVC?';
+ if(name==='mech'){render();controls()}
+ else{kStation(KS.st,true);if(!KS.seen.k){KS.seen.k=1;KS.seen[0]=1;kolbiSay(KMSG[0],'interested',350)}}
+}
+function selectHal(h){hal=HALS[h];applyHal()}
+window.EAHelp={
+ tap(){
+  if(KS.tab==='kunst')return {text:['Station 1 zeigt dir die Addition von Chlor an Ethen, Station 2 die Spaltung zum Monomer, Station 3 die Kette. Zu jeder Station gibt es Aufgaben.','Hier wird aus 1,2-Dichlorethan wieder ein Molekül mit Doppelbindung. Überlege, welches Teilchen dabei abgespalten wird.','Beobachte, was mit der Doppelbindung des Monomers passiert, wenn es sich an die Kette anlagert.'][KS.st],tip:'Mit „Prüfen“ kontrollierst du deine Antwort. „Lösung zeigen“ nimmst du erst, wenn du es selbst versucht hast.'};
+  return {text:'Hier siehst du, wie sich '+hal.Name+' an Ethen addiert. Jeder Pfeil zeigt, wohin ein Elektronenpaar wandert.',tip:'Mit dem Regler unter der Formel läufst du jeden Schritt von Hand durch. Das 3D-Modell kannst du mit dem Finger drehen. Oben schaltest du zwischen Brom und Chlor um.'};
+ },
+ idle(){return {text:['Kommst du gut voran?','Hängst du irgendwo fest? Ich helfe gern.','Alles klar bei dir?'][Math.floor(Math.random()*3)],tip:'Tippe mich an, dann erkläre ich dir, was du gerade siehst.'}}
+};
+
+document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{selectHal(b.dataset.h);select(step)});
+q('#tabBtnMech').onclick=()=>kTab('mech');q('#tabBtnKunst').onclick=()=>kTab('kunst');
+buildKunst();
+</script>
+<script src="../../../../kolbi/kolbi-app.js"></script></body></html>
 
