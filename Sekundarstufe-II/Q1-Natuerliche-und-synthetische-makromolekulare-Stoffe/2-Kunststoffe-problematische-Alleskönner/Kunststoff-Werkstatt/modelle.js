@@ -3,17 +3,19 @@
 /* ---------- Kettenpolymerisation (radikalisch, anionisch, kationisch) ----------
    o: {sub:[X,Y] am zweiten C-Atom, init:'RO'|'HO'|'H', mk:'•'|'−'|'+', n: fertige Einheiten,
        inc: neues Monomer unterwegs, term: zweites Radikal zum Abbruch, noMk, hideNew} */
+/* Ebene des Benzolrings an der Kette: schräg zur Kettenachse, damit er im Bild als Sechseck erkennbar ist */
+const RING=d=>V3.nrm(V3.add(V3.cross(d,[1,0,0]),[.3,0,0]));
 function buildChain(o,att){
  const M=new MB(),mt=M.meta,units=o.n+(o.inc?1:0);
  if(o.init==='RO'){mt.ini=M.at('O',zpos(-1));const R=M.at('R',zpos(-2));M.bd(mt.ini,R)}
  else if(o.init==='HO'){mt.ini=M.at('O',zpos(-1));const h=M.at('H',V3.add(zpos(-1),V3.mul(V3.nrm(V3.sub(zpos(-2),zpos(-1))),.96)));M.bd(mt.ini,h)}
  mt.C=[];
  for(let u=0;u<units;u++){
-  const inc=o.inc&&u===o.n,park=inc&&!att,ia=2*u,ib=2*u+1,zs=u%2?-1:1;
+  const inc=o.inc&&u===o.n,park=inc&&!att,ia=2*u,ib=2*u+1,zs=(u%2&&o.sub[1]!=='Ph')?-1:1;
   let Ca,Cb,dA,dB,qA,qB;
-  if(!park){Ca=zpos(ia);Cb=zpos(ib);dA=tetDirs(ia);dB=tetDirs(ib,zs);qA=dA.map(d=>V3.cross(d,[1,0,0]));qB=dB.map(d=>V3.cross(d,[1,0,0]))}
+  if(!park){Ca=zpos(ia);Cb=zpos(ib);dA=tetDirs(ia);dB=tetDirs(ib,zs);qA=dA.map(d=>V3.cross(d,[1,0,0]));qB=dB.map(d=>RING(d))}
   else{const c=V3.add(V3.mul(V3.add(zpos(ia),zpos(ib)),.5),[1.5,3.1,1.1]);Ca=V3.add(c,[-.67,0,0]);Cb=V3.add(c,[.67,0,0]);
-   dA=[[-.5,0,.866],[-.5,0,-.866]];dB=[[.5,0,.866*zs],[.5,0,-.866*zs]];qA=dA.map(d=>V3.cross(d,[0,1,0]));qB=dB.map(d=>V3.cross(d,[0,1,0]))}
+   dA=[[-.5,.866,0],[-.5,-.866,0]];dB=[[.5,.866*zs,0],[.5,-.866*zs,0]];qA=dA.map(d=>V3.cross(d,[0,0,1]));qB=dB.map(d=>V3.cross(d,[0,0,1]))}
   const a=M.at('C',Ca),b=M.at('C',Cb);mt.C.push([a,b]);
   const cc=M.bd(a,b);if(inc){mt.incCC=cc;mt.inA=a;mt.inB=b}
   M.grp('H',a,dA[0],qA[0]);M.grp('H',a,dA[1],qA[1]);
@@ -142,7 +144,7 @@ function backbone(spec){
   const a=idx[i],sub=s[1],o=zout(i),L=s[2]==='L',got=[];
   if(sub==='H2')tetDirs(i).forEach(d=>got.push(M.grp('H',a,d,[1,0,0]).x));
   else if(sub==='Me2')tetDirs(i).forEach(d=>M.grp('CH3',a,d,[1,0,0]));
-  else if(sub==='HPh+'||sub==='HPh-'){const ds=tetDirs(i,sub==='HPh+'?1:-1);M.grp('Ph',a,ds[0],V3.cross(ds[0],[1,0,0]));M.grp('H',a,ds[1],[1,0,0])}
+  else if(sub==='HPh+'||sub==='HPh-'){const ds=tetDirs(i,sub==='HPh+'?1:-1);M.grp('Ph',a,ds[0],RING(ds[0]));M.grp('H',a,ds[1],[1,0,0])}
   else if(sub==='Hp'){const h=M.at('H',V3.add(zpos(i),[0,1.01*o,0]));M.bd(a,h);got.push(h)}
   else if(sub==='Op'){const x=M.at('O',V3.add(zpos(i),[0,1.22*o,0]));M.bd(a,x,{d:1});got.push(x)}
   if(L){link.push(a);got.forEach(g=>link.push(g))}
@@ -152,7 +154,7 @@ function backbone(spec){
 const CASES=[
  {name:'Nylon-6,6',use:'Strumpfhosen, Seile, Zahnbürsten',type:'pk',spec:[['C','H2'],['C','H2'],['C','Op','L'],['N','Hp','L'],['C','H2'],['C','H2'],['C','H2'],['C','H2']],
   ok:'Die Amidgruppe –CO–NH– verknüpft ein Diamin mit einer Dicarbonsäure. Bei jeder Verknüpfung wurde Wasser (bzw. HCl beim Säurechlorid) abgespalten.'},
- {name:'Polystyrol',use:'Joghurtbecher, Styropor',type:'pm',spec:[['C','H2'],['C','HPh+'],['C','H2'],['C','HPh-'],['C','H2'],['C','HPh+']],
+ {name:'Polystyrol',use:'Joghurtbecher, Styropor',type:'pm',spec:[['C','H2'],['C','HPh+'],['C','H2'],['C','HPh+'],['C','H2'],['C','HPh+']],
   ok:'Die Kette besteht nur aus C–C-Bindungen. Der Benzolring hängt seitlich an. Styrol-Moleküle wurden über ihre C=C-Doppelbindung verknüpft.'},
  {name:'Polyurethan',use:'Bauschaum, Matratzen, Schuhsohlen',type:'pa',spec:[['C','H2'],['C','H2'],['N','Hp','L'],['C','Op','L'],['O','','L'],['C','H2'],['C','H2']],
   ok:'Die Urethangruppe –NH–CO–O– verknüpft Diisocyanat und Diol. Das H-Atom der OH-Gruppe ist zum N-Atom gewandert. Abgespalten wurde nichts.'},

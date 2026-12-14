@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const KO=()=>window.Kolbi;
 function ktell(t,m,d){setTimeout(()=>{try{KO()&&KO().tell(t,m||'interested')}catch(e){}},d||0)}
-function kreact(m,t){try{KO()&&KO().react(m,t)}catch(e){}}
+/* Kurze Reaktionen nur über Kolbis Gesicht: Eine Sprechblase würde über dem Modell liegen. Die Rückmeldung steht unter dem Modell. */
+function kreact(m,t){try{KO()&&KO().mood&&KO().mood(m,2600)}catch(e){}}
 function ktint(c,a){try{KO()&&KO().tint&&KO().tint(c,a)}catch(e){}}
 const OKS=['Richtig!','Genau!','Stark!','Volltreffer!','Sehr gut!'];
 function fb(el,kind,text){el.hidden=false;el.className='fb '+kind;el.innerHTML=(kind==='ok'?'✓ ':kind==='bad'?'✗ ':'')+text}
@@ -18,12 +19,14 @@ $$('[data-viewer]').forEach(d=>{
  w.innerHTML='<section class="space"><div class="panelhead"><span class="viewTitle">'+CUBE+'Kugel-Stab-Modell</span><div class="legend">'+els.map(e=>'<span><i style="--atom:'+EL[e].mid+'"></i>'+(e==='R'?'R = Rest':e)+'</span>').join('')+'</div></div>'+
   '<canvas id="cv-'+id+'" tabindex="0" aria-label="Drehbares Molekülmodell. Ziehen dreht das Modell, Antippen wählt ein Atom."></canvas>'+
   '<div class="modelFoot"><span>↔ Ziehen dreht · Tippen wählt</span><button type="button" data-home="'+id+'">Ansicht zurücksetzen</button></div></section>'+
-  '<div class="strip"><p class="prompt" id="pr-'+id+'" aria-live="polite"></p><div class="buttons" id="bt-'+id+'"></div></div>';
+  '<div class="strip"><p class="prompt" id="pr-'+id+'" aria-live="polite"></p><p class="hint" id="hn-'+id+'" aria-live="polite" hidden></p><div class="buttons" id="bt-'+id+'"></div></div>';
  d.replaceWith(w);
- VIEWS[id]=new MolView($('#cv-'+id),{pitch:.35,yaw:.15});
+ VIEWS[id]=new MolView($('#cv-'+id),(id==='rad'||id==='det')?{pitch:.5,yaw:.3}:{pitch:.35,yaw:.15});
 });
 $$('[data-home]').forEach(b=>b.onclick=()=>VIEWS[b.dataset.home].reset());
-function prompt(id,t){$('#pr-'+id).textContent=t||''}
+function prompt(id,t){$('#pr-'+id).textContent=t||'';hint(id)}
+/* Hinweis nach falschem Antippen: steht direkt unter dem Modell, damit nichts das Modell verdeckt. Kolbi schaut nur betroffen. */
+function hint(id,t){const e=$('#hn-'+id);if(!e)return;e.hidden=!t;e.textContent=t||'';if(t)try{KO()&&KO().mood&&KO().mood('oops',2600)}catch(_){}}
 function expl(id,h){$('#ex-'+id).innerHTML=h||''}
 function btns(id,list){const b=$('#bt-'+id);b.innerHTML='';list.forEach(([label,fn,pri])=>{const e=document.createElement('button');e.type='button';e.className='control'+(pri?' primary':'');e.textContent=label;e.onclick=fn;b.append(e)})}
 
@@ -48,8 +51,8 @@ class ChainGame{
  targets(){const s=this.s,mt=this.m&&this.m.meta;if(!s||!mt)return null;if(s.k==='perox')return [0,1];if(s.k==='attack')return [mt.inA];if(s.k==='where'||s.k==='term')return [mt.end];return null}
  tap(i){
   if(this.v.busy())return;const tg=this.targets();if(!tg)return;
-  if(tg.includes(i)){this.rings={[i]:'ok'};prompt(this.id,'');expl(this.id,this.s.ok);kreact('excited',pick(OKS));this.after()}
-  else{this.rings[i]='bad';this.v.draw();ktell(this.s.bad,'oops')}
+  if(tg.includes(i)){this.rings={[i]:'ok'};prompt(this.id,'');hint(this.id);expl(this.id,this.s.ok);kreact('excited',pick(OKS));this.after()}
+  else{this.rings[i]='bad';this.v.draw();hint(this.id,this.s.bad)}
  }
  after(){
   const s=this.s;
@@ -230,9 +233,9 @@ function pkReset(){VK.stop();PK.t=0;PK.rings={};PK.sel=new Set();PK.done=false;b
  prompt('pk','Tippe alle Atome an, die bei der Verknüpfung gemeinsam als kleines Molekül abgespalten werden.');VK.draw()}
 VK.onTap=i=>{
  if(PK.done||VK.busy())return;const need=pkNeed(PK.m.meta),grp=need.findIndex(g=>g.includes(i));
- if(grp<0){PK.rings[i]='bad';VK.draw();ktell(PK.kind==='amid'?'Abgespalten wird ein kleines anorganisches Molekül. Es entsteht aus einem Atom der Aminogruppe und einem Atom am Carbonyl-C-Atom.':'Es entsteht Wasser: aus der OH-Gruppe der Säure und einem Atom der OH-Gruppe des Alkohols.','oops');return}
+ if(grp<0){PK.rings[i]='bad';VK.draw();hint('pk',PK.kind==='amid'?'Abgespalten wird ein kleines anorganisches Molekül. Es entsteht aus einem Atom der Aminogruppe und einem Atom am Carbonyl-C-Atom.':'Es entsteht Wasser: aus der OH-Gruppe der Säure und einem Atom der OH-Gruppe des Alkohols.');return}
  for(const k in PK.rings)if(PK.rings[k]==='bad')delete PK.rings[k];
- PK.sel.add(grp);PK.rings[i]='sel';VK.draw();
+ hint('pk');PK.sel.add(grp);PK.rings[i]='sel';VK.draw();
  if(PK.sel.size<need.length){prompt('pk','Gut! '+(need.length-PK.sel.size===1?'Ein Atom fehlt noch.':'Es fehlen noch '+(need.length-PK.sel.size)+' Atome.'));return}
  PK.done=true;prompt('pk','');kreact('excited',PK.kind==='amid'?'H + Cl = HCl!':'H + OH = H₂O!');
  setTimeout(()=>{PK.rings={};VK.play(3400,t=>PK.t=t,()=>{
@@ -268,8 +271,8 @@ function paWater(){btns('pa',[]);prompt('pa','');VA.play(4200,t=>PA.t=t,()=>{
  btns('pa',[['↺ Noch einmal',paReset]]);ktell('Blubb! Das CO₂ macht aus dem Kunststoff einen Schaum.','excited',300)})}
 VA.onTap=i=>{
  if(PA.kind!=='diol'||PA.done||VA.busy())return;
- if(i!==PA.m.meta.h){PA.rings[i]='bad';VA.draw();ktell('Dieses Atom bleibt, wo es ist. Gesucht ist ein kleines Atom, das am Ende an einem anderen Atom sitzt als vorher.','oops');return}
- PA.done=true;PA.rings={[i]:'sel'};prompt('pa','');VA.draw();kreact('excited',pick(OKS));
+ if(i!==PA.m.meta.h){PA.rings[i]='bad';VA.draw();hint('pa','Dieses Atom bleibt, wo es ist. Gesucht ist ein kleines Atom, das am Ende an einem anderen Atom sitzt als vorher.');return}
+ hint('pa');PA.done=true;PA.rings={[i]:'sel'};prompt('pa','');VA.draw();kreact('excited',pick(OKS));
  setTimeout(()=>{PA.rings={};VA.play(3600,t=>PA.t=t,()=>{
   expl('pa','<b>Polyaddition:</b> Das O-Atom der OH-Gruppe bindet an das C-Atom der Isocyanatgruppe. Sein H-Atom wandert zum N-Atom. Es entsteht die <b>Urethangruppe</b> –NH–CO–O– (grün). Alle Atome beider Moleküle bleiben im Produkt: <b>Es wird nichts abgespalten</b>. Das ist der Unterschied zur Polykondensation.');
   btns('pa',[['↺ Noch einmal',paReset]]);})},400);
@@ -325,13 +328,13 @@ function detLoad(i){
 function detFound(){DT.found=true;$$('.stamp').forEach(b=>b.disabled=false);prompt('det','Schritt 2: Welcher Reaktionstyp hat diese Kette erzeugt? Stemple unten.');btns('det',[])}
 function detNone(){
  if(DT.found)return;const C=CASES[DT.ci];
- if(C.type==='pm'){kreact('excited',pick(OKS));detFound()}
- else ktell('Schau noch einmal genau hin: In dieser Kette gibt es Atome, die keine C-Atome sind.','oops');
+ if(C.type==='pm'){hint('det');kreact('excited',pick(OKS));detFound()}
+ else hint('det','Schau noch einmal genau hin: In dieser Kette gibt es Atome, die keine C-Atome sind.');
 }
 VD.onTap=i=>{
  if(DT.found)return;const C=CASES[DT.ci],link=DT.m.meta.link;
- if(C.type!=='pm'&&link.includes(i)){link.forEach(k=>DT.rings[k]='ok');for(const k in DT.rings)if(DT.rings[k]==='bad')delete DT.rings[k];VD.draw();kreact('excited',pick(OKS));detFound()}
- else{DT.rings[i]='bad';VD.draw();ktell(C.type==='pm'?'Das ist ein Teil der Kohlenwasserstoffkette. Gibt es hier überhaupt eine besondere Verknüpfungsgruppe?':'Das gehört zur Kohlenwasserstoffkette. Suche Atome, die weder C noch H sind, und ihre direkten Nachbarn.','oops')}
+ if(C.type!=='pm'&&link.includes(i)){hint('det');link.forEach(k=>DT.rings[k]='ok');for(const k in DT.rings)if(DT.rings[k]==='bad')delete DT.rings[k];VD.draw();kreact('excited',pick(OKS));detFound()}
+ else{DT.rings[i]='bad';VD.draw();hint('det',C.type==='pm'?'Das ist ein Teil der Kohlenwasserstoffkette. Gibt es hier überhaupt eine besondere Verknüpfungsgruppe?':'Das gehört zur Kohlenwasserstoffkette. Suche Atome, die weder C noch H sind, und ihre direkten Nachbarn.')}
 };
 $$('.stamp').forEach(b=>b.onclick=()=>{
  const C=CASES[DT.ci],s=b.dataset.s;
@@ -373,3 +376,11 @@ window.KWHelp={
  tap(){const p=$('#pr-'+CUR);const t=p&&p.textContent;return {text:t?'Dein Auftrag gerade: '+t:'Wähle oben eine Station. Die Modelle kannst du mit dem Finger drehen, Atome wählst du durch kurzes Antippen.',tip:'Ziehen dreht das Modell, kurzes Antippen wählt ein Atom. Mit „Ansicht zurücksetzen“ kommst du zur Ausgangsansicht zurück.'}},
  idle(){return {text:pick(['Kommst du gut voran?','Hängst du irgendwo fest? Ich helfe gern.','Alles klar bei dir?']),tip:'Tippe mich an, dann sage ich dir, was gerade zu tun ist.'}}
 };
+
+/* ---------- Kolbis Sprechblase darf kein Modell verdecken ---------- */
+(function(){
+ let t=0;const watch=()=>{const b=document.getElementById('kolbi-bubble');if(!b){setTimeout(watch,500);return}
+  new MutationObserver(()=>{clearTimeout(t);if(!b.classList.contains('show'))return;const n=(b.textContent||'').length;t=setTimeout(()=>{try{KO().hush()}catch(_){}},Math.min(11000,2600+n*55))}).observe(b,{attributes:true,attributeFilter:['class']})};
+ watch();
+ document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas, .viewer, .stage'))try{KO()&&KO().hush()}catch(_){}},true);
+})();
