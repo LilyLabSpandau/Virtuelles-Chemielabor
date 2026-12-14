@@ -43,6 +43,7 @@
     'Gleichgewicht': ['Hier simulierst du das Gleichgewicht von Eisen(III)-thiocyanat und stellst Startwerte und Temperatur ein.'],
     'Haber-Bosch-Verfahren': ['Hier erlebst du das Optimierungs-Dilemma beim Haber-Bosch-Verfahren: Temperatur, Druck und Katalysator spielen dabei zusammen.'],
     'Konduktometrie': ['Hier führst du eine konduktometrische Titration durch: Ca²⁺-Lösung mit Oxalsäure, mit Leitfähigkeitsmessgerät.'],
+    'Kunststoff-Werkstatt': ['Hier stellst du Kunststoffe selbst her: Styropor, Sekundenkleber, Kaugummi, Nylon und Bauschaum. Und bei manchen Versuchen werde ich selbst zum Reaktionsgefäß.', 'Ziehen dreht die Modelle, kurzes Antippen wählt ein Atom. Oben wechselst du zwischen den Stationen.'],
     'Elektrophile-Addition': ['Hier verfolgst du, wie sich Brom oder Chlor an Ethen addiert, Schritt für Schritt mit Elektronenpaarpfeilen. Im zweiten Teil siehst du, wie daraus das Monomer für PVC entsteht.', 'Oben schaltest du zwischen Brom und Chlor um. Mit dem Regler unter der Formel läufst du jeden Schritt von Hand durch. Das 3D-Modell kannst du mit dem Finger drehen.'],
     'Nukleophile-Substitution': ['Das Reaktionslabor zeigt Mechanismen wie SN2, SN1 und die Veresterung Schritt für Schritt. Wähle einen Mechanismus und schiebe den Regler.'],
     'Saeure-Base-Titration': ['Im 3D-Labor bestimmst du Konzentration und pH-Wert von Natronlauge durch Titration mit Salzsäure und Universalindikator.'],
@@ -96,7 +97,7 @@
     'Nachweise-von-Gasen': 'gas', '4-Hochofen-Eisen-und-Stahl': 'redox', 'Molekuelbau-und-Dipol': 'wasser', 'Wasseranalyse-und-Wassersynthese': 'wasser', 'Wasserstoff-Energietraeger-der-Zukunft': 'wasser', 'Ionen-Parkscheibe': 'salz', 'Salze-identifizieren': 'salz',
     'pH-Wert-und-Neutralisation': 'saeure', 'Ueberblick-Alkene-Alkine-Cycloalkane': 'organik', 'Ueberblick-Alkohole': 'organik', 'Ueberblick-Alkanale-Alkanone-Alkansaeuren': 'organik', 'Ueberblick-Ester': 'organik',
     'Eigenschaften-des-Wassers': 'wasser', 'Loeslichkeit': 'wasser', 'Aminosaeuren': 'protein', 'Biuretprobe': 'protein', 'Peptidbindung-EPA': 'protein', 'Proteinstrukturen': 'protein',
-    'Systeme-und-1-Hauptsatz': 'energie', 'Der-Kohlenstoffdioxid-Carbonat-Kreislauf': 'energie', 'Gleichgewicht': 'energie', 'Haber-Bosch-Verfahren': 'energie', 'Konduktometrie': 'saeure', 'Nukleophile-Substitution': 'organik', 'Elektrophile-Addition': 'kunststoff',
+    'Systeme-und-1-Hauptsatz': 'energie', 'Der-Kohlenstoffdioxid-Carbonat-Kreislauf': 'energie', 'Gleichgewicht': 'energie', 'Haber-Bosch-Verfahren': 'energie', 'Konduktometrie': 'saeure', 'Nukleophile-Substitution': 'organik', 'Elektrophile-Addition': 'kunststoff', 'Kunststoff-Werkstatt': 'kunststoff',
     'Saeure-Base-Titration': 'saeure', 'Saeure-Basen-Konstanten': 'saeure', 'Säure-Base-Konzept-Brönsted': 'saeure', 'Chromatografie-Rf-Werte': 'farbe', 'Phenolphthalein-Farbumschlag': 'farbe', 'Aldehyd-Nachweis-Fehling-Tollens': 'redox', 'Gesamtgleichung-aus-Teilgleichungen': 'redox', 'Metallbindung-und-Metallgitter': 'redox', 'Gummibaerchen-und-Permanganat': 'redox', 'Indikatoren-Grundlagen': 'saeure', 'Zusammenhang-von-Licht-und-Farbe': 'farbe',
     'Disproportionierung': 'redox', 'Redoxreihe-Metallgewinnung': 'redox', 'Sulfit-Titration': 'saeure', 'Doppelspaltexperiment': 'atom', 'Elektronenkonfiguration': 'atom', 'Orbitalmodell': 'atom', 'd-und-f-Orbitale': 'atom', 'Kupfer-Raffination': 'redox', 'Korrosion-von-Eisennaegeln': 'redox', 'Trinkwasser-Detektiv': 'wasser', 'Wasserhaerte-Titration': 'wasser', 'Farbe-und-Konstitution': 'farbe', 'Blue-Bottle-Farbwechsel': 'farbe', 'Wasser-erforschen': 'wasser', 'Kunststoffklassen': 'kunststoff'
   };
@@ -286,6 +287,10 @@
         var n = document.querySelectorAll('#mesel button.fin').length;
         if (n === 8) Kolbi.tell('Alle acht Gruppen sind bestimmt. Du erkennst jetzt, woran man Donatoren und Akzeptoren unterscheidet. Das brauchst du gleich in Modul 3!', 'excited');
       }).observe(fin, { attributes: true, attributeFilter: ['hidden'] });
+    },
+    'Kunststoff-Werkstatt': function () {
+      var H = window.KWHelp; if (!H) return;
+      Kolbi.init({ tapHelp: function () { return H.tap(); }, idleHelp: function () { return H.idle(); } });
     },
     'Elektrophile-Addition': function () {
       var H = window.EAHelp; if (!H) return;

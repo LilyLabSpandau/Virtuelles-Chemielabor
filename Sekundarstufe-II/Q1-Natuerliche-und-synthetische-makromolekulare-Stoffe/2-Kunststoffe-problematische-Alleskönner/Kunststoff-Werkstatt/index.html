@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Kunststoff-Werkstatt · Polymerisation, Polykondensation, Polyaddition</title>
+<meta name="description" content="Kunststoffe selbst herstellen: radikalische, anionische und kationische Polymerisation, Polykondensation und Polyaddition mit drehbaren 3D-Molekülen und interaktiven Aufgaben.">
+<link rel="icon" type="image/png" href="../../../../icons/icon-192.png"><link rel="apple-touch-icon" href="../../../../icons/apple-touch-icon.png">
+<style>
+:root{--ink:#19352e;--muted:#50665c;--green:#105c46;--line:#d5ded6;--paper:#f7f8f3;--ok:#2e8f5a;--okbg:#e8f6ee;--bad:#b83a3a;--badbg:#fdeeee;font-family:"Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #cf8225;outline-offset:2px}
+header{border-bottom:1px solid var(--line)}.top,main{max-width:1060px;margin:auto;padding:0 clamp(14px,3vw,40px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-size:.83rem}.back{color:var(--green);text-decoration:none;font-weight:650}.back:hover{text-decoration:underline}.course{color:var(--muted)}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.05em;margin:0;font-weight:650}.intro{padding:clamp(16px,3vw,30px) 0 14px}.intro p{margin:8px 0 0;color:var(--muted);font-size:1.02rem}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 16px}.tabs button{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 4px;min-height:58px;font-weight:650;font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15;text-align:center}
+.tabs button span{font-size:1.15rem}.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}.tabs button:not([aria-selected=true]):hover{border-color:#61977e}
+section.tab[hidden]{display:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}.card h2{margin:0 0 8px;font-size:1.22rem;letter-spacing:-.02em}.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0 0 8px;line-height:1.55;color:#324d42}.card p:last-child{margin-bottom:0}
+.kicker{font-size:.7rem;letter-spacing:.13em;font-weight:720;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.viewer{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 20px #17342809;margin:0 0 12px}
+.space{position:relative;color:#f7fcf8;background-color:#183e36;background-image:radial-gradient(ellipse at 52% 54%,#38605080,transparent 70%),radial-gradient(#b1d5b626 .8px,transparent .9px);background-size:auto,17px 17px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 0}.viewTitle{font-size:.85rem;font-weight:650;display:flex;align-items:center;gap:8px}.viewTitle svg{width:18px;height:18px}
+.legend{display:flex;gap:10px;font-size:.72rem;flex-wrap:wrap;justify-content:flex-end}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border-radius:50%;background:var(--atom);border:1px solid #ffffff80}
+.space canvas{display:block;width:100%;height:clamp(230px,36vh,340px);touch-action:none;cursor:grab}
+.modelFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:0 12px 4px 16px;color:#d0e3d8;font-size:.72rem}.modelFoot button{background:transparent;border:0;color:inherit;font-size:.74rem;min-height:36px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+.strip{border-top:1px solid var(--line);padding:10px 14px 12px;background:#fbfcf8}.prompt{margin:0 0 8px;font-weight:620;line-height:1.45}.prompt:empty{display:none}.prompt::before{content:"👉 "}
+.buttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.buttons:empty{display:none}
+.control,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px 13px;font-size:.88rem;font-weight:620}.control.primary,.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn:disabled,.control:disabled{opacity:.45;cursor:default}
+.expl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:12px 15px;margin:0 0 14px;line-height:1.57;color:#324d42}.expl:empty{display:none}.expl b{color:var(--ink)}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.prod button{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:120px}.prod button:hover{border-color:#61977e}.prod b{font-size:.98rem}.prod small{color:var(--muted);line-height:1.35}.prod .em{font-size:1.7rem}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.types div{background:#f4f8f2;border:1px solid var(--line);border-radius:12px;padding:12px}.types b{display:block;margin-bottom:4px}.types p{margin:0;font-size:.93rem}
+/* Experimente in 2D */
+.lab{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.plate{background:#fff;border:2px solid var(--line);border-radius:13px;padding:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px}.plate svg{width:100%;max-width:150px;height:auto}.plate.pick{border-color:#cf8225;background:#fff8ec}.plate small{color:var(--muted);line-height:1.3}
+.res{font-size:.86rem;line-height:1.35;font-weight:600;min-height:2.4em}
+.fb{margin-top:8px;padding:8px 11px;border-radius:9px;font-size:.93rem;line-height:1.45}.fb[hidden]{display:none}.fb.ok{background:var(--okbg);color:#14532d}.fb.bad{background:var(--badbg);color:#7f1d1d}.fb.neu{background:#eef3f0;color:#324d42}
+/* Steuerpult */
+.pult{display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(3,1fr);gap:6px;align-items:stretch}.pult .hd{font-size:.78rem;font-weight:700;text-align:center;color:var(--muted);padding:4px 2px;display:flex;flex-direction:column;justify-content:flex-end}.pult .hd b{color:var(--ink);font-size:.9rem}
+.pult .mono{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.86rem;line-height:1.3}.pult .mono b{display:block}.pult .mono small{color:var(--muted)}
+.cell{border:2px dashed #b9c7bd;background:#fff;border-radius:10px;min-height:58px;font-size:1.5rem;font-weight:700}.cell[data-v="1"]{border-style:solid;border-color:#2e8f5a;color:#2e8f5a}.cell[data-v="2"]{border-style:solid;border-color:#b83a3a;color:#b83a3a}
+.cell.r1{background:#e8f6ee}.cell.r0{background:#f1f1ef}.cell.hit{box-shadow:inset 0 0 0 3px #2e8f5a}.cell.miss{box-shadow:inset 0 0 0 3px #e08a8a}
+.cell small{display:block;font-size:.62rem;font-weight:600;color:var(--muted)}
+.rule{background:#eef6ff;border:1px solid #bcd6f3;border-radius:12px;padding:12px 14px;line-height:1.55;color:#17324d;margin-top:10px}
+/* Seiltrick, Fuge, Perlen */
+.duo{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:16px;align-items:start}
+.stage{background:#fbfcf8;border:1px solid var(--line);border-radius:12px;padding:6px;touch-action:none;user-select:none;-webkit-user-select:none}.stage svg{display:block;width:100%;height:auto}
+.meter{font-variant-numeric:tabular-nums;font-weight:650}
+.tog{display:flex;gap:8px;align-items:center;margin:8px 0;line-height:1.35;cursor:pointer}.tog input{width:20px;height:20px;accent-color:var(--green)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 10px}.seg button{border:0;background:#fff;padding:8px 14px;min-height:40px;font-weight:620;font-size:.88rem}.seg button[aria-pressed=true]{background:#dcefd4}
+.stepper{display:inline-flex;align-items:center;gap:6px}.stepper button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1.3rem;font-weight:700}.stepper output{min-width:54px;text-align:center;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);height:30px}
+.lvl{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.lvl button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;min-height:38px;font-weight:620;font-size:.85rem}.lvl button[aria-pressed=true]{background:#dcefd4;border-color:#8db694}
+/* Detektiv */
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stamp{border:2px solid #8a6d3b;color:#6b4f1d;background:#fffaf0;border-radius:10px;min-height:48px;font-weight:750;letter-spacing:.02em;font-size:.86rem;padding:6px}.stamp:disabled{opacity:.4;cursor:default}
+.case{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}.case b{font-size:1.05rem}.dots{display:flex;gap:5px}.dots i{width:11px;height:11px;border-radius:50%;background:#d5ded6}.dots i.on{background:var(--green)}.dots i.cur{outline:2px solid #cf8225;outline-offset:1px}
+footer{max-width:1060px;margin:0 auto;padding:8px clamp(14px,3vw,40px) 26px;font-size:.72rem;color:#7a8c83}footer a{color:inherit}
+@media(max-width:820px){.tabs{grid-template-columns:repeat(4,1fr)}.types{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
+@media(max-width:560px){.lab{grid-template-columns:1fr}.plate{flex-direction:row;text-align:left;min-height:0}.plate svg{max-width:90px}.pult{grid-template-columns:minmax(92px,1.2fr) repeat(3,1fr);gap:4px}.pult .mono{font-size:.76rem;padding:6px}.cell{min-height:52px;font-size:1.25rem}.legend{gap:6px;font-size:.66rem}.card{padding:13px 14px}.tabs button{font-size:.72rem;min-height:54px}}
+</style></head>
+<body>
+<header><div class="top"><a class="back" href="../index.html">← Zurück zu den Kunststoffen</a><span class="course">Q1 · Kunststoffe</span></div></header>
+<main>
+<div class="intro"><h1>Kunststoff-Werkstatt</h1><p>Wie aus kleinen Molekülen Styropor, Sekundenkleber, Kaugummi, Nylon und Bauschaum werden.</p></div>
+<nav class="tabs" role="tablist" aria-label="Stationen">
+ <button role="tab" data-tab="start" aria-selected="true"><span>🏭</span>Start</button>
+ <button role="tab" data-tab="rad" aria-selected="false"><span>📦</span>Radikalisch</button>
+ <button role="tab" data-tab="an" aria-selected="false"><span>💧</span>Anionisch</button>
+ <button role="tab" data-tab="kat" aria-selected="false"><span>🚲</span>Kationisch</button>
+ <button role="tab" data-tab="pult" aria-selected="false"><span>🎛️</span>Steuerpult</button>
+ <button role="tab" data-tab="pk" aria-selected="false"><span>🧵</span>Poly&shy;kondensation</button>
+ <button role="tab" data-tab="pa" aria-selected="false"><span>🧽</span>Poly&shy;addition</button>
+ <button role="tab" data-tab="det" aria-selected="false"><span>🔍</span>Detektiv</button>
+</nav>
+
+<!-- START -->
+<section class="tab" id="tab-start">
+ <div class="card"><h2>Fünf Produkte, drei Reaktionstypen</h2>
+ <p>Kunststoffe bestehen aus Makromolekülen. Sie entstehen, wenn sich sehr viele kleine Moleküle, die <b>Monomere</b>, zu langen Ketten verbinden. Wie das passiert, hängt davon ab, welche funktionellen Gruppen die Monomere tragen.</p>
+ <div class="types">
+  <div><b>Polymerisation</b><p>Monomere mit einer C=C-Doppelbindung verknüpfen sich. Gestartet wird sie von einem Radikal, einem Anion oder einem Kation.</p></div>
+  <div><b>Polykondensation</b><p>Monomere mit zwei funktionellen Gruppen verknüpfen sich. Bei jeder Verknüpfung wird ein kleines Molekül abgespalten.</p></div>
+  <div><b>Polyaddition</b><p>Monomere mit zwei funktionellen Gruppen verknüpfen sich. Ein Atom wechselt dabei seinen Platz, abgespalten wird nichts.</p></div>
+ </div></div>
+ <div class="card"><h2>Wähle ein Produkt</h2><div class="prod" id="prodGrid"></div></div>
+</section>
+
+<!-- RADIKALISCH -->
+<section class="tab" id="tab-rad" hidden>
+ <div class="card"><p class="kicker">Radikalische Polymerisation</p><h2>Styropor: Polystyrol aus Styrol</h2>
+ <p>Styropor ist aufgeschäumtes Polystyrol (PS). Polystyrol entsteht aus dem Monomer Styrol. Die Reaktion startet ein <b>Initiator</b>, zum Beispiel Dibenzoylperoxid. In der Animation steht die violette Kugel R für den Rest des Initiator-Moleküls.</p></div>
+ <div data-viewer="rad" data-els="C,H,O,R"></div>
+ <div class="expl" id="ex-rad"></div>
+ <div class="card" id="foam" hidden><h3>Vom Polystyrol zum Styropor</h3>
+  <p>Polystyrol-Perlen enthalten etwas Pentan. Mit heißem Wasserdampf werden sie weich, das Pentan verdampft und bläht sie auf. Halte den Knopf gedrückt.</p>
+  <div class="duo"><div class="stage"><svg id="beads" viewBox="0 0 240 150" aria-label="Polystyrol-Perlen werden mit Dampf aufgeschäumt"></svg></div>
+  <div><button type="button" class="btn primary" id="steam">♨️ Dampf (gedrückt halten)</button><p class="meter" id="beadTxt" style="margin:10px 0 0"></p></div></div>
+ </div>
+</section>
+
+<!-- ANIONISCH -->
+<section class="tab" id="tab-an" hidden>
+ <div class="card"><p class="kicker">Anionische Polymerisation</p><h2>Sekundenkleber: Cyanacrylat</h2>
+ <p>Sekundenkleber besteht aus Methyl-2-cyanacrylat. Das Monomer polymerisiert anionisch, also über ein negativ geladenes Kettenende. Doch was startet die Reaktion, sobald der Kleber aus der Tube kommt? Teste es.</p></div>
+ <div class="card"><h3>Klebetest</h3>
+  <p id="glueTxt">Auf welcher Glasplatte wird der Tropfen am schnellsten fest? Tippe zuerst deine Vermutung an.</p>
+  <div class="lab" id="glueLab"></div>
+  <div class="buttons"><button type="button" class="btn primary" id="glueGo" disabled>🧪 Tropfen auftragen</button><button type="button" class="btn" id="glueReset">↺ Neu</button></div>
+  <div class="fb" id="glueFb" hidden></div>
+ </div>
+ <div data-viewer="an" data-els="C,H,O,N"></div>
+ <div class="expl" id="ex-an"></div>
+</section>
+
+<!-- KATIONISCH -->
+<section class="tab" id="tab-kat" hidden>
+ <div class="card"><p class="kicker">Kationische Polymerisation</p><h2>Kaugummi und Fahrradschlauch: Polyisobuten</h2>
+ <p>Polyisobuten (PIB) ist Hauptbestandteil vieler Kaugummi-Grundmassen. Mit etwas Isopren als zweitem Monomer entsteht Butylkautschuk, der Fahrradschläuche luftdicht macht. Das Monomer Isobuten (2-Methylpropen) polymerisiert kationisch. Der Starter ist ein Proton (H⁺), das zum Beispiel aus Bortrifluorid und Spuren von Wasser stammt.</p></div>
+ <div data-viewer="kat" data-els="C,H"></div>
+ <div class="expl" id="ex-kat"></div>
+</section>
+
+<!-- STEUERPULT -->
+<section class="tab" id="tab-pult" hidden>
+ <div class="card"><p class="kicker">Vergleich</p><h2>Reaktor-Steuerpult</h2>
+ <p>Vier Monomere, drei Starter. Welche Kombination liefert lange Ketten? Tippe jedes Feld an: einmal für ✓ (läuft), zweimal für ✗ (läuft nicht). Dann starte den Reaktor.</p>
+ <div class="pult" id="pult"></div>
+ <div class="buttons" style="margin-top:12px"><button type="button" class="btn primary" id="pultGo">⚙️ Reaktor starten</button><button type="button" class="btn" id="pultReset">↺ Neu</button></div>
+ <div class="fb" id="pultFb" hidden></div>
+ <div class="rule" id="pultRule" hidden></div>
+ </div>
+</section>
+
+<!-- POLYKONDENSATION -->
+<section class="tab" id="tab-pk" hidden>
+ <div class="card"><p class="kicker">Polykondensation</p><h2>Nylon: der Nylonseiltrick</h2>
+ <p>Nylon war die erste vollsynthetische Faser. Nylon-6,6 entsteht aus Hexan-1,6-diamin und Adipinsäure (Hexandisäure). Im Schulversuch nimmt man statt der Säure das reaktivere Adipinsäuredichlorid. Unten liegt das Diamin in Wasser mit etwas Natronlauge, darüber das Dichlorid in Heptan. An der Grenzfläche bildet sich sofort ein Film.</p>
+ <div class="duo"><div class="stage" id="ropeStage"><svg id="rope" viewBox="0 0 220 270" aria-label="Becherglas mit zwei Schichten. Ziehe den Nylonfaden mit der Pinzette nach oben."></svg></div>
+ <div><p><b>Ziehe mit der Pinzette</b> den Film aus der Grenzfläche nach oben. Ist der Faden lang genug, wird er auf den Glasstab gewickelt.</p>
+ <label class="tog"><input type="checkbox" id="naoh" checked> Natronlauge in der unteren Schicht</label>
+ <p class="meter" id="ropeTxt">Fadenlänge: 0 cm</p><div class="buttons"><button type="button" class="btn" id="ropeReset">↺ Neues Becherglas</button></div>
+ <div class="fb" id="ropeFb" hidden></div></div></div>
+ </div>
+ <div class="card" style="margin-bottom:10px"><h3>Was passiert bei jeder Verknüpfung?</h3><div class="seg" role="group" aria-label="Beispiel"><button type="button" data-pk="amid" aria-pressed="true">Nylon (Polyamid)</button><button type="button" data-pk="ester" aria-pressed="false">Polyester (z. B. PET)</button></div></div>
+ <div data-viewer="pk" data-els="C,H,O,N,Cl"></div>
+ <div class="expl" id="ex-pk"></div>
+ <div class="card"><h3>Bilanz-Rätsel</h3>
+  <p>Aus 10 Diamin-Molekülen und 10 Dichlorid-Molekülen entsteht eine einzige, unverzweigte Kette. Wie viele HCl-Moleküle werden dabei abgespalten?</p>
+  <div class="buttons"><span class="stepper"><button type="button" id="bm" aria-label="weniger">−</button><output id="bv">0</output><button type="button" id="bp" aria-label="mehr">+</button></span><button type="button" class="btn primary" id="bCheck">Prüfen</button></div>
+  <div class="fb" id="bFb" hidden></div>
+ </div>
+</section>
+
+<!-- POLYADDITION -->
+<section class="tab" id="tab-pa" hidden>
+ <div class="card"><p class="kicker">Polyaddition</p><h2>Bauschaum: Polyurethan</h2>
+ <p>Polyurethane (PUR) stecken in Bauschaum, Matratzen und Schuhsohlen. Sie entstehen aus einem Diisocyanat mit zwei –N=C=O-Gruppen und einem Diol mit zwei –OH-Gruppen. Hier siehst du jeweils das Ende eines Moleküls.</p>
+ <div class="seg" role="group" aria-label="Reaktionspartner"><button type="button" data-pa="diol" aria-pressed="true">Isocyanat + Alkohol</button><button type="button" data-pa="wasser" aria-pressed="false">Isocyanat + Wasser</button></div></div>
+ <div data-viewer="pa" data-els="C,H,O,N"></div>
+ <div class="expl" id="ex-pa"></div>
+ <div class="card"><h3>Fugen-Füller</h3>
+  <p>Ein Türrahmen soll eingeschäumt werden. Die Dose gibt pro Sekunde 2 Volumeneinheiten Schaum ab. Mit Wasser (feuchte Fuge) wächst der Schaum auf das 2,5-Fache und härtet durch. Ohne Wasser wächst er nur auf das 1,6-Fache und bleibt lange weich. Fülle die Fuge, ohne dass zu viel herausquillt.</p>
+  <div class="lvl" id="fLvl"></div>
+  <div class="duo"><div class="stage"><svg id="fuge" viewBox="0 0 240 200" aria-label="Türrahmen mit Fuge"></svg></div>
+  <div><label for="fSec"><b>Sprühdauer:</b> <span class="meter" id="fSecTxt">2,0 s</span></label><input type="range" id="fSec" min="0.4" max="6" step="0.2" value="2">
+  <label class="tog"><input type="checkbox" id="fWet"> Fuge vorher mit Wasser einsprühen</label>
+  <div class="buttons"><button type="button" class="btn primary" id="fGo">🧴 Sprühen</button></div>
+  <div class="fb" id="fFb" hidden></div></div></div>
+ </div>
+</section>
+
+<!-- DETEKTIV -->
+<section class="tab" id="tab-det" hidden>
+ <div class="card"><p class="kicker">Kunststoff-Detektiv</p><h2>Wie wurde dieser Kunststoff hergestellt?</h2>
+ <p>Untersuche jeden Ausschnitt aus einer Polymerkette. Suche zuerst die Stelle, an der zwei Monomere über eine funktionelle Gruppe verknüpft sind. Dann stempelst du den Reaktionstyp.</p>
+ <div class="case"><b id="detTitle"></b><span class="dots" id="detDots"></span></div></div>
+ <div data-viewer="det" data-els="C,H,O,N"></div>
+ <div class="card"><p class="kicker">Schritt 2: Stempel</p><div class="stamps"><button type="button" class="stamp" data-s="pm">POLYMERISATION</button><button type="button" class="stamp" data-s="pk">POLYKONDENSATION</button><button type="button" class="stamp" data-s="pa">POLYADDITION</button></div>
+ <div class="fb" id="detFb" hidden></div><div class="buttons" style="margin-top:10px"><button type="button" class="btn primary" id="detNext" hidden>Nächster Fall →</button></div></div>
+</section>
+</main>
+<footer>Erstellt vom Betreiber dieses Chemielabors gemeinsam mit Claude. Darstellung der Molekülmodelle nach der Animation „Elektrophile Addition“ von Herrn Stolp. · <a href="/Virtuelles-Chemielabor/impressum.html">Impressum &amp; Datenschutz</a></footer>
+<script src="mol.js"></script>
+<script src="modelle.js"></script>
+<script src="werk.js"></script>
+<script src="../../../../kolbi/kolbi-app.js"></script>
+</body></html>
