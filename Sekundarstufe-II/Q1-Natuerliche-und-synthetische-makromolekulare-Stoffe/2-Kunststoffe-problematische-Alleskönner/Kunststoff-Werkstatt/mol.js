@@ -56,8 +56,8 @@ class MolView{
   this.y0=o.yaw||0;this.p0=o.pitch==null?.5:o.pitch;this.yaw=this.y0;this.pitch=this.p0;this.hits=[];this.onTap=null;this.raf=0;this.pend=null;
   let drag=null,down=null;
   cv.addEventListener('pointerdown',e=>{if(drag)return;drag=[e.pointerId,e.clientX,e.clientY];down={x:e.clientX,y:e.clientY,t:Date.now(),moved:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}} );
-  cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag[0])return;const dx=e.clientX-drag[1],dy=e.clientY-drag[2];if(down)down.moved+=Math.abs(dx)+Math.abs(dy);if(down&&down.moved<14)return;this.yaw+=dx*.012;this.pitch=clamp(this.pitch+dy*.012,-1.48,1.48);drag=[e.pointerId,e.clientX,e.clientY];this.draw()});
-  const up=e=>{if(drag&&down&&down.moved<14&&Date.now()-down.t<900&&e.type==='pointerup')this.tap(e.clientX,e.clientY);drag=null;down=null};
+  cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag[0])return;const dx=e.clientX-drag[1],dy=e.clientY-drag[2];if(down)down.moved=Math.max(down.moved,Math.hypot(dx,dy));if(down&&down.moved<12)return;this.yaw+=dx*.012;this.pitch=clamp(this.pitch+dy*.012,-1.48,1.48);drag=[e.pointerId,e.clientX,e.clientY];this.draw()});
+  const up=e=>{if(drag&&down&&down.moved<12&&Date.now()-down.t<1500&&e.type==='pointerup')this.tap(e.clientX,e.clientY);drag=null;down=null};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',()=>{drag=null});
   cv.addEventListener('keydown',e=>{const mv={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(mv){e.preventDefault();this.yaw+=mv[0];this.pitch=clamp(this.pitch+mv[1],-1.48,1.48);this.draw()}});
  }
