@@ -1,5 +1,5 @@
 // Netzwerk zuerst, damit Änderungen sofort ankommen; ohne Netz kommt die zuletzt geladene Fassung aus dem Zwischenspeicher.
-const CACHE = 'chemielabor-v4';
+const CACHE = 'chemielabor-v5';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./index.html', './lab-table.jpg', './impressum.html', './manifest.webmanifest', './icons/icon-192.png'])).catch(() => {}));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    fetch(r).then(res => {
+    fetch(r, { cache: 'no-cache' }).then(res => {   // no-cache: immer beim Server nachfragen (GitHub Pages erlaubt sonst bis zu 10 Minuten alte Dateien)
       if (res.ok && new URL(r.url).origin === location.origin) { const c = res.clone(); caches.open(CACHE).then(ch => ch.put(r, c)); }
       return res;
     }).catch(() => caches.match(r).then(m => m || caches.match('./index.html')))
