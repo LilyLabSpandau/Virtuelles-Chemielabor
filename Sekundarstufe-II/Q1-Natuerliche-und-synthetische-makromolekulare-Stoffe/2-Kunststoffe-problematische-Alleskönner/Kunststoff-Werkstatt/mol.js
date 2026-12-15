@@ -55,9 +55,10 @@ class MolView{
   o=o||{};this.cv=cv;this.cx=cv.getContext('2d');this.model=o.model||(()=>({atoms:[],bonds:[]}));this.fit=o.fit||(()=>[]);
   this.y0=o.yaw||0;this.p0=o.pitch==null?.5:o.pitch;this.yaw=this.y0;this.pitch=this.p0;this.hits=[];this.onTap=null;this.raf=0;this.pend=null;
   let drag=null,down=null;
-  cv.addEventListener('pointerdown',e=>{if(drag)return;drag=[e.pointerId,e.clientX,e.clientY];down={x:e.clientX,y:e.clientY,t:Date.now(),moved:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}} );
-  cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag[0])return;const dx=e.clientX-drag[1],dy=e.clientY-drag[2];if(down)down.moved=Math.max(down.moved,Math.hypot(dx,dy));if(down&&down.moved<12)return;this.yaw+=dx*.012;this.pitch=clamp(this.pitch+dy*.012,-1.48,1.48);drag=[e.pointerId,e.clientX,e.clientY];this.draw()});
-  const up=e=>{if(drag&&down&&down.moved<12&&Date.now()-down.t<1500&&e.type==='pointerup')this.tap(e.clientX,e.clientY);drag=null;down=null};
+  cv.addEventListener('pointerdown',e=>{this.dragged=false;if(drag)return;drag=[e.pointerId,e.clientX,e.clientY];down={x:e.clientX,y:e.clientY,t:Date.now(),moved:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}} );
+  cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag[0])return;const dx=e.clientX-drag[1],dy=e.clientY-drag[2];if(down)down.moved=Math.max(down.moved,Math.hypot(dx,dy));if(down&&down.moved<12)return;this.dragged=true;this.yaw+=dx*.012;this.pitch=clamp(this.pitch+dy*.012,-1.48,1.48);drag=[e.pointerId,e.clientX,e.clientY];this.draw()});
+  const up=e=>{drag=null;down=null};
+  cv.addEventListener('click',e=>{if(this.dragged){this.dragged=false;return}this.tap(e.clientX,e.clientY)});
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',()=>{drag=null});
   cv.addEventListener('keydown',e=>{const mv={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(mv){e.preventDefault();this.yaw+=mv[0];this.pitch=clamp(this.pitch+mv[1],-1.48,1.48);this.draw()}});
  }
@@ -67,6 +68,7 @@ class MolView{
   // Zuerst Atome, die genau getroffen wurden (das vorderste gewinnt), sonst das nächste in Fingerreichweite
   for(const h of this.hits){const d=Math.hypot(x-h.x,y-h.y);if(d<=h.r&&(!best||h.z>best.z))best=h}
   if(!best){let bd=1e9;for(const h of this.hits){const d=Math.hypot(x-h.x,y-h.y)-h.r;if(d<=12&&d<bd){bd=d;best=h}}}
+  try{const d=document.getElementById('dbg');if(d)d.textContent=' · letzter Tipp: '+(best?'Atom '+best.i+' getroffen':'kein Atom in Reichweite')}catch(_){}
   if(best)this.onTap(best.i);
  }
  proj(p){const x=p[0]*Math.cos(this.yaw)+p[2]*Math.sin(this.yaw),zz=p[2]*Math.cos(this.yaw)-p[0]*Math.sin(this.yaw);return [x,-p[1]*Math.cos(this.pitch)+zz*Math.sin(this.pitch),p[1]*Math.sin(this.pitch)+zz*Math.cos(this.pitch)]}
