@@ -37,7 +37,7 @@ class ChainGame{
  fitList(){if(this.mode==='perox')return [peroxModel(0),peroxModel(1)];if(this.o.inc||this.o.term)return [chainModel(this.o,0),chainModel(this.o,1)];return []}
  reset(first){this.v.stop();this.o=Object.assign({n:0},this.cfg.o);this.mode=this.cfg.steps[0].k==='perox'?'perox':'chain';this.t=0;this.rings={};this.si=-1;expl(this.id,'');if(!first)ktint(null);this.cfg.onReset&&this.cfg.onReset();this.next()}
  next(){
-  this.si++;const s=this.s=this.cfg.steps[this.si];this.rings={};btns(this.id,[]);
+  this.si++;this.miss=0;const s=this.s=this.cfg.steps[this.si];this.rings={};btns(this.id,[]);
   if(!s)return;
   if(s.k==='perox'){this.mode='perox';this.t=0}
   else if(s.k==='attack'){this.mode='chain';this.o.inc=true;this.o.term=false;this.t=0}
@@ -52,7 +52,10 @@ class ChainGame{
  tap(i){
   if(this.v.busy())return;const tg=this.targets();if(!tg)return;
   if(tg.includes(i)){this.rings={[i]:'ok'};prompt(this.id,'');hint(this.id);expl(this.id,this.s.ok);kreact('excited',pick(OKS));this.after()}
-  else{this.rings[i]='bad';this.v.draw();hint(this.id,this.s.bad)}
+  else{this.miss=(this.miss||0)+1;this.rings={[i]:'bad'};let h=this.s.bad;
+   // Nach zwei Fehlversuchen wird das gesuchte Atom gelb gestrichelt markiert, damit niemand am Handy hängen bleibt
+   if(this.miss>=2){tg.forEach(k=>{if(k!==i)this.rings[k]='sel'});h+=' Gelb gestrichelt markiert ist das gesuchte Atom.'}
+   this.v.draw();hint(this.id,h)}
  }
  after(){
   const s=this.s;
