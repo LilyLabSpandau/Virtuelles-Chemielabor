@@ -14,7 +14,7 @@
   var el = {}, pos = { x: 0, y: 0 };
   var wanderT = null, quietUntil = 0, bubbleOpen = false, curAsk = null, shownIds = {}, queue = [], closeT = null, introActive = false, locked = false;
   var lastAct = Date.now(), nextRemark = 45, base = 'happy', curMood = 'happy', moodT = null, wasSleeping = false, yawned = false;
-  var tint0 = null, shakeT = 0, reduce0 = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, eyeT = '', lastPtr = 0, taps = [], lastDizzy = 0, microT = null, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var matter = null, tint0 = null, shakeT = 0, reduce0 = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, eyeT = '', lastPtr = 0, taps = [], lastDizzy = 0, microT = null, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && typeof o === 'object') { st.off = !!o.off; st.mute = o.mute || {}; st.met = !!o.met; st.quiet = !!o.quiet; } } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -161,6 +161,9 @@
   '#kolbi-char.talk .k-armr{animation:kolbi-wave .7s ease-in-out infinite}' +
   '#kolbi-char.talk .k-mouth{transform-box:fill-box;transform-origin:center;animation:kolbi-talk .32s ease-in-out infinite}' +
   '#kolbi-eyes{transition:transform .22s ease-out}' +
+  '#kolbi-body svg.k-still .k-bub{display:none}' +
+  '#kolbi-body .k-drip{transform-box:fill-box;transform-origin:50% 0;animation:kolbi-drip 3.6s ease-in-out infinite}@keyframes kolbi-drip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.35)}}' +
+  '#kolbi-body .k-puff{transform-box:fill-box;transform-origin:50% 100%;animation:kolbi-puff 2.8s ease-in-out infinite}@keyframes kolbi-puff{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
   '#kolbi-body .k-bub{animation:kolbi-rise 3.4s linear infinite;opacity:0}#kolbi-body .k-bub.b2{animation-delay:1.1s;animation-duration:4s}#kolbi-body .k-bub.b3{animation-delay:2.2s;animation-duration:3.1s}' +
   '#kolbi-body .k-zzz{animation:kolbi-zzz 3s ease-in-out infinite}' +
   '@keyframes kolbi-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}' +
@@ -266,9 +269,15 @@
     if (SK.phys) SK.phys(el, ph, tn, amp);
   }
   function kolbiPhys(el, ph, tn, amp) {
-    var L0 = 62, d = '', y;
+    var L0 = 62, d = '', y, sp = 7;
+    if (matter === 'solid' || matter === 'glued' || matter === 'foam' || matter === 'rise') {   // fest oder Schaum: Oberfläche bleibt stehen
+      if (ph.mt !== matter) { ph.mt = matter; var lv = matter === 'foam' || matter === 'rise' ? 40 : 48; if (el.liq) el.liq.setAttribute('d', 'M-2 ' + lv + ' H106 V125 H-2Z'); if (el.surf) el.surf.setAttribute('d', 'M-2 ' + lv + ' H106'); }
+      return;
+    }
+    ph.mt = matter;
+    if (matter === 'viscous') { tn *= 0.3; amp *= 0.25; sp = 1.6; L0 = 52; }   // zäh: neigt sich kaum, schwappt langsam
     for (var x = -2; x <= 106; x += 6) {
-      y = L0 + tn * (x - 51) + amp * Math.sin(x * 0.11 + ph.t * 7) * 0.6;
+      y = L0 + tn * (x - 51) + amp * Math.sin(x * 0.11 + ph.t * sp) * 0.6;
       y = Math.max(40, Math.min(118, y));
       d += (d ? ' L' : 'M') + x + ' ' + y.toFixed(1);
     }
@@ -473,7 +482,7 @@
     if (wd === 1 && h >= 5 && h < 17) t += ' Auf in die Woche!';
     else if (wd === 5 && h >= 5 && h < 17) t += ' Und gleich ist Wochenende!';
     else if ((wd === 0 || wd === 6) && h >= 5 && h < 22) t += ' Am Wochenende im Labor? Das nenne ich Einsatz!';
-    if (v.last && Date.now() - v.last > 7 * 86400000) t = 'Lange nicht gesehen! Schön, dass du wieder da bist. 💙';
+    if (v.last && Date.now() - v.last > 7 * 86400000) t = 'Lange nicht gesehen! Schön, dass du wieder da bist!';
     else if (v.n >= 3) t = 'Schon wieder da? Ich freu mich jedes Mal!';
     else if (v.n === 2) t = 'Willkommen zurück! Das ging ja schnell.';
     return t;
@@ -621,8 +630,51 @@
     // Färbung der Füllung (für Versuche, bei denen Kolbi die Lösung im Kolben ist): tint('rgb(31,79,216)', 0.9); tint(null) stellt den Normalzustand wieder her
     // Wird gesetzt, wenn Kolbi selbst geschüttelt werden soll (schnelles Hin-und-her-Ziehen); API.onShake = function () { … }
     onShake: null,
+    // Aggregatzustand des Inhalts sichtbar machen: matter('solid'|'glued'|'foam'|'rise'|'viscous'|'fiber', Farbe, Deckkraft); matter(null) = normale Flüssigkeit
+    //   solid: fester, glasartiger Block · glued: fest mit erstarrten Tropfen an der Wand · foam: Schaum aus vielen Zellen
+    //   rise: Schaum, der oben aus dem Hals quillt · viscous: zähe Masse, die Fäden zieht · fiber: Lösung, aus der ein Faden gezogen wird
+    matter: function (kind, col, alpha) {
+      var svgEl0 = el.root && el.root.querySelector('#kolbi-body svg'); if (!svgEl0) return;
+      var old = svgEl0.querySelectorAll('.kk-matter'); for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+      matter = kind || null; svgEl0.classList.toggle('k-still', !!kind && kind !== 'fiber');
+      if (!kind) return;
+      if (col) API.tint(col, alpha == null ? .9 : alpha);
+      var lv = { solid: 48, glued: 48, foam: 40, rise: 40, viscous: 52, fiber: 62 }[kind], lq = svgEl0.querySelector('#kk-liq'), sf = svgEl0.querySelector('#kk-surf');
+      if (lq) lq.setAttribute('d', 'M-2 ' + lv + ' H106 V125 H-2Z'); if (sf) sf.setAttribute('d', 'M-2 ' + lv + ' H106');
+      var clip = svgEl0.querySelector('g[clip-path]'), faceG = svgEl0.querySelector('#kk-face'), h = '', top = '';
+      var R = function (k) { var x = Math.sin(k * 12.9898) * 43758.5453; return x - Math.floor(x); };
+      if (kind === 'solid' || kind === 'glued') {
+        // fester Block: helle Oberseite mit harter Kante, Glanzflächen und Bruchkanten wie bei Glas oder Kunststoff
+        h += '<path d="M-2 48 H106 V55 H-2Z" fill="#fff" fill-opacity=".55"/><path d="M-2 48 H106" stroke="#64748b" stroke-opacity=".55" stroke-width="1.4"/><path d="M-2 55 H106" stroke="#64748b" stroke-opacity=".3" stroke-width="1"/>' +
+          '<path d="M20 70 L30 58 L36 58 L26 70Z M66 108 L80 92 L85 92 L72 108Z" fill="#fff" fill-opacity=".6"/>' +
+          '<path d="M58 58 L64 70 L58 80 L66 92 M22 92 L34 100 L32 110 M78 64 L86 74" stroke="#475569" stroke-opacity=".4" stroke-width="1.1" fill="none" stroke-linejoin="round"/>';
+        if (kind === 'glued') top += '<g fill="' + (col || '#eef2f3') + '" stroke="#64748b" stroke-opacity=".6" stroke-width="1.1"><path d="M38 7 Q36 9 37 14 Q38 22 37 27 Q37 32 39.5 32 Q42 32 41.5 27 Q41 20 42 12 Z"/><path d="M63 7 Q65 10 64.5 14 Q64 19 64.8 22 Q65 26 62.6 26 Q60.4 26 60.8 22 Q61.4 16 60 9 Z"/><path d="M34 5 Q51 1 68 5 L68 8 Q51 5 34 8 Z"/></g>';
+      } else if (kind === 'foam' || kind === 'rise') {
+        // viele geschlossene Zellen, gewölbte Oberfläche
+        var c = '';
+        for (var k = 0; k < 70; k++) { var x = 4 + R(k + 1) * 96, y = 42 + R(k + 101) * 74, r = 2.2 + R(k + 201) * 4.2; c += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"/>'; }
+        h += '<g fill="#fff" fill-opacity=".55" stroke="#9aa5ad" stroke-opacity=".45" stroke-width=".8">' + c + '</g>';
+        var b = ''; for (var j = 0; j < 9; j++) b += '<circle cx="' + (6 + j * 12) + '" cy="' + (40 + (j % 2) * 2) + '" r="' + (6 + (j % 3)) + '"/>';
+        h += '<g fill="' + (col || '#fff') + '" stroke="#9aa5ad" stroke-opacity=".5" stroke-width=".8">' + b + '</g>';
+        if (kind === 'rise') top += '<g class="k-puff" fill="' + (col || '#fff') + '" stroke="#a16207" stroke-opacity=".45" stroke-width="1"><circle cx="44" cy="10" r="7"/><circle cx="58" cy="9" r="7.5"/><circle cx="51" cy="2" r="8"/><circle cx="40" cy="2" r="5"/><circle cx="63" cy="1" r="5.5"/></g>';
+      } else if (kind === 'viscous') {
+        // zähe Masse: wulstige Oberfläche, ein Faden zieht sich bis in den Hals, eingeschlossene Luftblasen
+        h += '<path d="M-2 52 Q10 44 22 52 Q34 58 46 50 Q58 43 70 51 Q82 58 94 50 Q100 47 106 50 V56 H-2Z" fill="' + (col || '#e7e1d6') + '"/>' +
+          '<path d="M-2 52 Q10 44 22 52 Q34 58 46 50 Q58 43 70 51 Q82 58 94 50 Q100 47 106 50" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>' +
+          '<ellipse cx="70" cy="92" rx="5" ry="3.2" fill="#fff" fill-opacity=".6"/><ellipse cx="34" cy="80" rx="3" ry="2" fill="#fff" fill-opacity=".5"/>';
+        top += '<g class="k-drip"><path d="M50 14 Q49.2 30 50.6 44 Q51 49 52 49 Q53 49 53.2 44 Q54.4 30 52.6 14 Z" fill="' + (col || '#e7e1d6') + '" stroke="#78716c" stroke-opacity=".5" stroke-width=".9"/></g>';
+      } else if (kind === 'fiber') {
+        // zwei Schichten, an der Grenze wird ein Faden nach oben herausgezogen
+        h += '<path d="M-2 88 H106 V125 H-2Z" fill="#9cc7e8" fill-opacity=".55"/><path d="M-2 88 H106" stroke="#fff" stroke-width="2.2" stroke-opacity=".9"/>';
+        top += '<path d="M51 88 C49 60 54 40 50 18 C48 4 58 -4 70 -2 C82 0 86 8 92 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M51 88 C49 60 54 40 50 18 C48 4 58 -4 70 -2 C82 0 86 8 92 4" fill="none" stroke="#94a3b8" stroke-width=".8" stroke-linecap="round"/>';
+      }
+      var ns = svgEl0.namespaceURI;
+      if (h && clip) { var g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'kk-matter'); g.innerHTML = h; clip.appendChild(g); }
+      if (top) { var g2 = document.createElementNS(ns, 'g'); g2.setAttribute('class', 'kk-matter'); g2.innerHTML = top; svgEl0.insertBefore(g2, faceG); }
+    },
     tint: function (col, alpha) {
       var svgEl0 = el.root && el.root.querySelector('#kolbi-body svg'); if (!svgEl0) return;
+      if (col == null && matter) { API.matter(null); }
       var st0 = svgEl0.querySelectorAll('#kk-g stop'), liq = svgEl0.querySelector('#kk-liq'), surf = svgEl0.querySelector('#kk-surf');
       if (!st0.length) return;
       if (!tint0) tint0 = [st0[0].getAttribute('stop-color'), st0[1].getAttribute('stop-color')];

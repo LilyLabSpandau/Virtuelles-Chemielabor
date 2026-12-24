@@ -7,6 +7,8 @@ function ktell(t,m,d){setTimeout(()=>{try{KO()&&KO().tell(t,m||'interested')}cat
 /* Kurze Reaktionen nur über Kolbis Gesicht: Eine Sprechblase würde über dem Modell liegen. Die Rückmeldung steht unter dem Modell. */
 function kreact(m,t){try{KO()&&KO().mood&&KO().mood(m,2600)}catch(e){}}
 function ktint(c,a){try{KO()&&KO().tint&&KO().tint(c,a)}catch(e){}}
+/* Kolbis Inhalt zeigt den Aggregatzustand des entstandenen Kunststoffs (fest, Schaum, zäh, Faden) */
+function kmatter(k,c,a){try{const K=KO();if(!K)return;if(K.matter)K.matter(k,c,a);else K.tint(c,a)}catch(e){}}
 const OKS=['Richtig!','Genau!','Stark!','Volltreffer!','Sehr gut!'];
 function fb(el,kind,text){el.hidden=false;el.className='fb '+kind;el.innerHTML=(kind==='ok'?'✓ ':kind==='bad'?'✗ ':'')+text}
 
@@ -16,14 +18,16 @@ const VIEWS={};
 $$('[data-viewer]').forEach(d=>{
  const id=d.dataset.viewer,els=d.dataset.els.split(',');
  const w=document.createElement('div');w.className='viewer';
- w.innerHTML='<section class="space"><div class="panelhead"><span class="viewTitle">'+CUBE+'Kugel-Stab-Modell</span><div class="legend">'+els.map(e=>'<span><i style="--atom:'+EL[e].mid+'"></i>'+(e==='R'?'R = Rest':e)+'</span>').join('')+'</div></div>'+
+ w.innerHTML='<section class="space"><div class="panelhead"><span class="viewTitle">'+CUBE+'<span class="t-3d">Kugel-Stab-Modell</span><span class="t-lw">Lewis-Formel</span></span><div class="legend">'+els.map(e=>'<span><i style="--atom:'+EL[e].mid+'"></i>'+(e==='R'?'R = Rest':e)+'</span>').join('')+'</div></div>'+
   '<canvas id="cv-'+id+'" tabindex="0" aria-label="Drehbares Molekülmodell. Ziehen dreht das Modell, Antippen wählt ein Atom."></canvas>'+
-  '<div class="modelFoot"><span>↔ Ziehen dreht · Tippen wählt</span><button type="button" data-home="'+id+'">Ansicht zurücksetzen</button></div></section>'+
+  '<div class="modelFoot"><div class="vmode" role="group" aria-label="Darstellung"><button type="button" data-vmode="3d" aria-pressed="true">3D-Modell</button><button type="button" data-vmode="lewis" aria-pressed="false">Lewis-Formel</button></div><button type="button" data-home="'+id+'">Ansicht zurücksetzen</button></div></section>'+
   '<div class="strip"><p class="prompt" id="pr-'+id+'" aria-live="polite"></p><p class="hint" id="hn-'+id+'" aria-live="polite" hidden></p><div class="buttons" id="bt-'+id+'"></div></div>';
  d.replaceWith(w);
  VIEWS[id]=new MolView($('#cv-'+id),(id==='rad'||id==='det')?{pitch:.5,yaw:.3}:{pitch:.35,yaw:.15});
 });
 $$('[data-home]').forEach(b=>b.onclick=()=>VIEWS[b.dataset.home].reset());
+$$('[data-vmode]').forEach(b=>b.onclick=()=>MolView.setMode(b.dataset.vmode));
+MolView.setMode(MolView.mode);
 function prompt(id,t){$('#pr-'+id).textContent=t||'';hint(id)}
 /* Hinweis nach falschem Antippen: steht direkt unter dem Modell, damit nichts das Modell verdeckt. Kolbi schaut nur betroffen. */
 function hint(id,t){const e=$('#hn-'+id);if(!e)return;e.hidden=!t;e.textContent=t||'';if(t)try{KO()&&KO().mood&&KO().mood('oops',2600)}catch(_){}}
@@ -43,7 +47,7 @@ class ChainGame{
   else if(s.k==='attack'){this.mode='chain';this.o.inc=true;this.o.term=false;this.t=0}
   else if(s.k==='where')this.o.noMk=true;
   else if(s.k==='term'){this.o.term=true;this.t=0}
-  prompt(this.id,s.p||'');
+  prompt(this.id,s.p||'');$('#pr-'+this.id).classList.toggle('done',s.k==='end');
   if(s.k==='auto')btns(this.id,[[s.btn,()=>this.auto(s.count,s.ok),1]]);
   if(s.k==='end'){btns(this.id,[['↺ Noch einmal',()=>this.reset()]]);this.cfg.onEnd&&this.cfg.onEnd()}
   this.v.draw();
@@ -70,7 +74,7 @@ class ChainGame{
 /* Radikalisch: Styropor */
 const GR=new ChainGame('rad',{o:{sub:['H','Ph'],init:'RO',mk:'•'},
  onReset:()=>{$('#foam').hidden=true},
- onEnd:()=>{ktint('#dfe7ec',.9);ktell('In mir ist gerade Polystyrol entstanden! Kompakt ist es glasklar und hart. Weiß wird es erst als Styropor. Probier unten das Aufschäumen aus.','excited',900);$('#foam').hidden=false;beadsReset()},
+ onEnd:()=>{kmatter('solid','#dfe7ec',.8);ktell('In mir ist gerade Polystyrol entstanden! Kompakt ist es glasklar und hart. Weiß wird es erst als Styropor. Probier unten das Aufschäumen aus.','excited',900);$('#foam').hidden=false;beadsReset()},
  steps:[
  {k:'perox',p:'Beim Erwärmen zerfällt der Initiator R–O–O–R. Tippe eines der beiden Atome an, zwischen denen die Bindung bricht.',
   ok:'<b>Homolytische Spaltung:</b> Die O–O-Bindung ist die schwächste Bindung im Initiator. Jedes O-Atom behält ein Elektron des bindenden Elektronenpaars. So entstehen zwei <b>Startradikale</b> R–O• mit je einem ungepaarten Elektron (gelber Punkt). Wir verfolgen eines davon.',
@@ -85,11 +89,11 @@ const GR=new ChainGame('rad',{o:{sub:['H','Ph'],init:'RO',mk:'•'},
  {k:'term',p:'Ein zweites Radikal kommt dazu. Tippe das Atom der Kette an, mit dem es eine Bindung bildet.',
   ok:'<b>Kettenabbruch:</b> Zwei Radikale vereinigen ihre ungepaarten Elektronen zu einem bindenden Elektronenpaar (<b>Rekombination</b>). Treffen zwei wachsende Ketten aufeinander, passiert dasselbe. Danach wächst die Kette nicht weiter.',
   bad:'Eine Bindung entsteht dort, wo die Kette ein ungepaartes Elektron hat.'},
- {k:'end'}]});
+ {k:'end',p:'✓ Fertig: Aus den Styrol-Molekülen ist eine Kette aus Polystyrol entstanden. Unten kannst du es zu Styropor aufschäumen.'}]});
 
 /* Anionisch: Sekundenkleber */
-const GA=new ChainGame('an',{o:{sub:['CN','COOCH3'],init:'HO',mk:'−'},
- onEnd:()=>{ktint('#eef2f3',.85);ktell('Huch, bei mir ist alles verklebt! Gut, dass im Fläschchen eine Spur Säure ist.','surprised',900)},
+const GA=new ChainGame('an',{o:{sub:['CN','COOCH3'],init:'HO',mk:'−',tx:'H'},
+ onEnd:()=>{kmatter('glued','#eef2f3',.88);ktell('Huch, bei mir ist alles verklebt! Gut, dass im Fläschchen eine Spur Säure ist.','surprised',900)},
  steps:[
  {k:'attack',p:'Ein Hydroxid-Ion trifft auf ein Cyanacrylat-Molekül. Tippe das C-Atom an, das es angreift.',
   ok:'<b>Kettenstart:</b> Das Hydroxid-Ion ist ein <b>Nucleophil</b>. Mit einem freien Elektronenpaar bildet es eine Bindung zum CH₂-Ende der Doppelbindung. Das Elektronenpaar der Doppelbindung klappt dabei zum anderen C-Atom.',
@@ -97,12 +101,15 @@ const GA=new ChainGame('an',{o:{sub:['CN','COOCH3'],init:'HO',mk:'−'},
  {k:'where',p:'Wo sitzt jetzt die negative Ladung? Tippe das Atom an.',
   ok:'<b>Carbanion:</b> Die negative Ladung sitzt am C-Atom mit der Nitril- und der Estergruppe. Beide Gruppen ziehen Elektronen an und verteilen die Ladung. Darum polymerisiert Cyanacrylat so schnell.',
   bad:'Das Elektronenpaar aus der Doppelbindung ist zum anderen C-Atom der früheren Doppelbindung geklappt.'},
- {k:'auto',count:2,btn:'▶ Kette wachsen lassen',ok:'<b>Kettenwachstum:</b> Das Carbanion greift als Nucleophil das CH₂-Ende des nächsten Monomers an. Die negative Ladung wandert ans neue Kettenende. Erst eine Säure (H⁺) beendet die Reaktion, indem sie das Carbanion neutralisiert.'},
- {k:'end'}]});
+ {k:'auto',count:2,btn:'▶ Kette wachsen lassen',ok:'<b>Kettenwachstum:</b> Das Carbanion greift als Nucleophil das CH₂-Ende des nächsten Monomers an. Die negative Ladung wandert ans neue Kettenende. Die Kette wächst, bis etwas das Carbanion abfängt.'},
+ {k:'term',p:'Eine Säure gibt ein Proton (H⁺) ab. Tippe das Atom der Kette an, mit dem es eine Bindung bildet.',
+  ok:'<b>Kettenabbruch:</b> Das Carbanion bildet mit seinem freien Elektronenpaar eine Bindung zum Proton. Die negative Ladung ist ausgeglichen, die Kette wächst nicht weiter. Darum enthält Sekundenkleber eine Spur Säure: Sie verhindert, dass er schon im Fläschchen fest wird.',
+  bad:'Das Proton bindet dort, wo die Kette ein freies Elektronenpaar und die negative Ladung trägt.'},
+ {k:'end',p:'✓ Fertig: Aus den Cyanacrylat-Molekülen ist eine Kette aus Polycyanacrylat entstanden. Der Kleber ist fest.'}]});
 
 /* Kationisch: Polyisobuten */
-const GK=new ChainGame('kat',{o:{sub:['CH3','CH3'],init:'H',mk:'+'},
- onEnd:()=>{ktint('#e7e1d6',.9);ktell('Jetzt bin ich voller Polyisobuten. Zäh und elastisch wie Kaugummi, nur ohne Geschmack.','excited',900)},
+const GK=new ChainGame('kat',{o:{sub:['CH3','CH3'],init:'H',mk:'+',tx:'OH'},
+ onEnd:()=>{kmatter('viscous','#e7e1d6',.92);ktell('Jetzt bin ich voller Polyisobuten. Zäh und elastisch wie Kaugummi, nur ohne Geschmack.','excited',900)},
  steps:[
  {k:'attack',p:'Ein Proton (H⁺) trifft auf ein Isobuten-Molekül. Tippe das C-Atom an, an das es bindet.',
   ok:'<b>Kettenstart:</b> Die C=C-Doppelbindung stellt ihr Elektronenpaar für die Bindung zum Proton bereit. Das Proton bindet an das CH₂-Ende.',
@@ -114,7 +121,10 @@ const GK=new ChainGame('kat',{o:{sub:['CH3','CH3'],init:'H',mk:'+'},
   ok:'<b>Kettenwachstum:</b> Die Doppelbindung des Monomers liefert das Elektronenpaar für die neue Bindung. Die positive Ladung wandert ans neue Kettenende, wieder an das C-Atom mit den Methylgruppen.',
   bad:'Dann läge die positive Ladung danach am CH₂-Ende, ohne stabilisierende Methylgruppen.'},
  {k:'auto',count:1,btn:'▶ Noch ein Monomer',ok:'<b>Kettenwachstum:</b> Schritt für Schritt entsteht eine lange Kette. Die Reaktion läuft bei tiefen Temperaturen (etwa −100 °C) sehr schnell ab.'},
- {k:'end'}]});
+ {k:'term',p:'Ein Hydroxid-Ion (OH⁻) trifft auf das Kettenende. Tippe das Atom der Kette an, mit dem es eine Bindung bildet.',
+  ok:'<b>Kettenabbruch:</b> Das Hydroxid-Ion bildet mit einem freien Elektronenpaar eine Bindung zum positiv geladenen C-Atom. Die Ladung ist ausgeglichen, die Kette wächst nicht weiter. Deshalb muss bei der Herstellung jede Spur Wasser ferngehalten werden.',
+  bad:'Das Hydroxid-Ion ist ein Nucleophil. Es bindet dort, wo die Kette die positive Ladung trägt.'},
+ {k:'end',p:'✓ Fertig: Aus den Isobuten-Molekülen ist eine Kette aus Polyisobuten entstanden.'}]});
 
 /* ---------- Styropor aufschäumen ---------- */
 const BEADS=[];for(let r=0;r<3;r++)for(let c=0;c<6;c++)BEADS.push([32+c*35+(r%2)*12,32+r*42]);
@@ -125,7 +135,7 @@ function beadsDraw(){
  $('#beadTxt').textContent='Volumen: das '+Math.round(beadV)+'-Fache'+(beadV>=49.5?' · Styropor besteht jetzt zu etwa 98 % aus Luft.':'');
 }
 function beadsReset(){beadV=1;beadsDraw()}
-function steamStart(e){if(e)e.preventDefault();clearInterval(steamT);steamT=setInterval(()=>{beadV=Math.min(50,beadV*1.09+.15);beadsDraw();if(beadV>=50){clearInterval(steamT);ktint('#ffffff',.96);ktell('Jetzt bin ich voller Styropor: zu 98 Prozent Luft. Darum ist es so leicht und dämmt so gut!','excited')}},60)}
+function steamStart(e){if(e)e.preventDefault();clearInterval(steamT);steamT=setInterval(()=>{beadV=Math.min(50,beadV*1.09+.15);beadsDraw();if(beadV>=50){clearInterval(steamT);kmatter('foam','#ffffff',.96);ktell('Jetzt bin ich voller Styropor: zu 98 Prozent Luft. Darum ist es so leicht und dämmt so gut!','excited')}},60)}
 function steamStop(){clearInterval(steamT)}
 $('#steam').addEventListener('pointerdown',steamStart);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('#steam').addEventListener(ev,steamStop));
 $('#steam').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();beadV=Math.min(50,beadV*1.6);beadsDraw()}});
@@ -220,7 +230,7 @@ $('#ropeStage').addEventListener('pointermove',e=>{
  const before=RP.L;RP.L=Math.min(RP.max,RP.L+dy);
  if(!$('#naoh').checked&&RP.L>110){RP.broken=true;fb($('#ropeFb'),'neu','Der Faden wird dünner und reißt. Ohne Natronlauge reagiert der abgespaltene Chlorwasserstoff mit dem Diamin zu einem Ammoniumsalz. Die protonierte Aminogruppe hat kein freies Elektronenpaar mehr und kann nicht mehr angreifen.');ktell('Oh, gerissen! Ohne Natronlauge bremst der Chlorwasserstoff die Reaktion aus.','oops')}
  if(before<40&&RP.L>=40)ktell('Jeder Zentimeter Faden enthält unvorstellbar viele Amidbindungen. Und bei jeder einzelnen wurde ein HCl-Molekül abgespalten.','excited');
- if(RP.L>=RP.max){fb($('#ropeFb'),'neu','Die Lösungen an der Grenzfläche sind verbraucht. '+Math.round(RP.max*.25)+' cm Nylonfaden!');ktint('#f3efe2',.9)}
+ if(RP.L>=RP.max){fb($('#ropeFb'),'neu','Die Lösungen an der Grenzfläche sind verbraucht. '+Math.round(RP.max*.25)+' cm Nylonfaden!');kmatter('fiber','#f3efe2',.9)}
  ropeDraw();
 });
 ['pointerup','pointercancel'].forEach(ev=>$('#ropeStage').addEventListener(ev,()=>{RP.drag=null}));
@@ -311,7 +321,7 @@ $('#fGo').onclick=()=>{
   else if(f<.95)fb($('#fFb'),'bad','Die Fuge ist nur zu '+pc+' % gefüllt. Es bleiben Lücken, durch die es zieht. Rechne nach: Die Fuge fasst '+L.V+' Volumeneinheiten.');
   else if(f>1.15)fb($('#fFb'),'bad','Der Schaum quillt heraus ('+pc+' %). Den Überstand musst du später abschneiden. Rechne nach: Die Fuge fasst '+L.V+' Volumeneinheiten.');
   else{fb($('#fFb'),'ok','Perfekt gefüllt ('+pc+' %). '+L.n+' ist geschafft!');fDone[fl]=true;fLvlBuild();
-   if(!fTold&&fDone.every(Boolean)){fTold=true;ktint('#ecc75a',.9);ktell('Alle Fugen dicht! Und ich bin jetzt voller Polyurethan-Schaum.','excited')}else kreact('excited',pick(OKS))}
+   if(!fTold&&fDone.every(Boolean)){fTold=true;kmatter('rise','#ecc75a',.92);ktell('Alle Fugen dicht! Und ich bin jetzt voller Polyurethan-Schaum.','excited')}else kreact('excited',pick(OKS))}
  };fAnim=requestAnimationFrame(tick);
 };
 fLvlBuild();fDraw(0,false);
@@ -376,7 +386,7 @@ window.addEventListener('resize',()=>{if(VIEWS[CUR])VIEWS[CUR].draw()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.values(VIEWS).forEach(v=>v.stop())});
 /* Kolbi-Hilfe beim Antippen */
 window.KWHelp={
- tap(){const p=$('#pr-'+CUR);const t=p&&p.textContent;return {text:t?'Dein Auftrag gerade: '+t:'Wähle oben eine Station. Die Modelle kannst du mit dem Finger drehen, Atome wählst du durch kurzes Antippen.',tip:'Ziehen dreht das Modell, kurzes Antippen wählt ein Atom. Mit „Ansicht zurücksetzen“ kommst du zur Ausgangsansicht zurück.'}},
+ tap(){const p=$('#pr-'+CUR);const t=p&&p.textContent;return {text:t?'Dein Auftrag gerade: '+t:'Wähle oben eine Station. Die Modelle kannst du mit dem Finger drehen, Atome wählst du durch kurzes Antippen.',tip:'Ziehen dreht das Modell, kurzes Antippen wählt ein Atom. Unter jedem Modell schaltest du zwischen 3D-Modell und Lewis-Formel um.'}},
  idle(){return {text:pick(['Kommst du gut voran?','Hängst du irgendwo fest? Ich helfe gern.','Alles klar bei dir?']),tip:'Tippe mich an, dann sage ich dir, was gerade zu tun ist.'}}
 };
 

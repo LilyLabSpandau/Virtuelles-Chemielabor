@@ -32,7 +32,11 @@ function buildChain(o,att){
  if(o.term){
   const e=mt.C[units-1][1],i=2*units;let Op,Rp;
   if(att){Op=zpos(i);Rp=zpos(i+1)}else{Op=V3.add(zpos(i),[1.4,2.6,.9]);Rp=V3.add(Op,[1.35,.55,0])}
-  mt.tO=M.at('O',Op);const R=M.at('R',Rp);M.bd(mt.tO,R);mt.link=M.bd(e,mt.tO);
+  // Abbruch: o.tx = 'RO' (Radikal R–O•), 'H' (Proton H⁺) oder 'OH' (Hydroxid-Ion OH⁻)
+  const tx=o.tx||'RO',ep=M.atoms[e].p;
+  if(tx==='H'){const dir=V3.nrm(V3.sub(Op,ep));mt.tO=M.at('H',att?V3.add(ep,V3.mul(dir,1.09)):Op)}
+  else{mt.tO=M.at('O',Op);if(tx==='OH'){const dir=att?V3.nrm(V3.sub(zpos(i+1),zpos(i))):[.8,.6,0];M.bd(mt.tO,M.at('H',V3.add(Op,V3.mul(dir,.96))))}else{const R=M.at('R',Rp);M.bd(mt.tO,R)}}
+  mt.link=M.bd(e,mt.tO);
  }
  mt.end=units>0?mt.C[units-1][1]:mt.ini;
  mt.oldEnd=o.n>0?mt.C[o.n-1][1]:mt.ini;
@@ -47,7 +51,7 @@ function chainModel(o,t){
   if(o.inc)B.bonds[mt.incCC].d=1-ramp(t,.4,.85);
   B.atoms[mt.oldEnd].mk=o.mk;B.atoms[mt.oldEnd].mkAl=1-lk;
   if(o.inc&&!o.hideNew){B.atoms[mt.end].mk=o.mk;B.atoms[mt.end].mkAl=lk}
-  if(o.term){B.atoms[mt.tO].mk='•';B.atoms[mt.tO].mkAl=1-lk}
+  if(o.term){B.atoms[mt.tO].mk={H:'+',OH:'−'}[o.tx]||'•';B.atoms[mt.tO].mkAl=1-lk}
  }else if(!o.noMk)B.atoms[mt.end].mk=o.mk;
  return B;
 }

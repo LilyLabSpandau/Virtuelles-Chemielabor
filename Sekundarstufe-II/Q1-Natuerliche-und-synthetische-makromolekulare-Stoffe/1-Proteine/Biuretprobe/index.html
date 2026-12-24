@@ -988,7 +988,7 @@ function updateUI() {
   } else if (state.activeTool === 'naoh') {
     statusEl.innerHTML = `💧 <b>Tropfflasche NaOH aktiv:</b> Klicke auf ein Reagenzglas zum Alkalisieren (2× = Überschuss)!`;
   } else if (state.activeTool === 'cuso4') {
-    statusEl.innerHTML = `💙 <b>Tropfflasche CuSO₄ aktiv:</b> Klicke auf ein Reagenzglas zum Zutropfen!`;
+    statusEl.innerHTML = `🧪 <b>Tropfflasche CuSO₄ aktiv:</b> Klicke auf ein Reagenzglas zum Zutropfen!`;
   } else {
     const count = tablePipetteSlots.filter(s => s.pipette !== null).length;
     statusEl.innerHTML = `Pipetten auf dem Tisch: <b>${count} / 3</b> (Klicke auf Becherglas, Pipette, Schublade oder Tropfflasche)`;

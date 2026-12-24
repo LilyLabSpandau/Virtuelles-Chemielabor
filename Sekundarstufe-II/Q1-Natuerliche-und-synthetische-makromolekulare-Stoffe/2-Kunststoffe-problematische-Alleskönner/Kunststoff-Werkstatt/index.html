@@ -20,9 +20,11 @@ section.tab[hidden]{display:none}
 .space{position:relative;color:#f7fcf8;background-color:#183e36;background-image:radial-gradient(ellipse at 52% 54%,#38605080,transparent 70%),radial-gradient(#b1d5b626 .8px,transparent .9px);background-size:auto,17px 17px}
 .panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 0}.viewTitle{font-size:.85rem;font-weight:650;display:flex;align-items:center;gap:8px}.viewTitle svg{width:18px;height:18px}
 .legend{display:flex;gap:10px;font-size:.72rem;flex-wrap:wrap;justify-content:flex-end}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border-radius:50%;background:var(--atom);border:1px solid #ffffff80}
+.vmode{display:inline-flex;border:1px solid #ffffff66;border-radius:9px;overflow:hidden}.modelFoot .vmode button{white-space:nowrap;text-decoration:none;font-weight:650;padding:5px 11px;min-height:34px;font-size:.76rem}.modelFoot .vmode button[aria-pressed=true]{background:#f2f8f3;color:#183e36}
+.t-lw{display:none}.space.lewis{background:#fbfaf3;color:#1d3a30}.space.lewis .t-3d{display:none}.space.lewis .t-lw{display:inline}.space.lewis .modelFoot{color:#41584e}.space.lewis .vmode{border-color:#183e3666}.space.lewis .modelFoot .vmode button[aria-pressed=true]{background:#183e36;color:#fff}.space.lewis [data-home]{visibility:hidden}.space.lewis .legend i{border-color:#0003}.space.lewis canvas{cursor:pointer}
 .space canvas{display:block;width:100%;height:clamp(230px,36vh,340px);touch-action:none;cursor:grab}
 .modelFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:0 12px 4px 16px;color:#d0e3d8;font-size:.72rem}.modelFoot button{background:transparent;border:0;color:inherit;font-size:.74rem;min-height:36px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
-.strip{border-top:1px solid var(--line);padding:10px 14px 12px;background:#fbfcf8}.prompt{margin:0 0 8px;font-weight:620;line-height:1.45}.prompt:empty{display:none}.hint{margin:0 0 8px;padding:8px 11px;border-radius:9px;background:#fff4e5;border:1px solid #f3c98b;color:#7a4b0c;font-size:.9rem;line-height:1.45}.hint::before{content:"💡 "}.hint[hidden]{display:none}
+.strip{border-top:1px solid var(--line);padding:10px 14px 12px;background:#fbfcf8}.prompt{margin:0 0 8px;font-weight:620;line-height:1.45}.prompt:empty{display:none}.prompt.done{color:#15603f}.prompt.done::before{content:""}.hint{margin:0 0 8px;padding:8px 11px;border-radius:9px;background:#fff4e5;border:1px solid #f3c98b;color:#7a4b0c;font-size:.9rem;line-height:1.45}.hint::before{content:"💡 "}.hint[hidden]{display:none}
 /* Kolbis Sprechblase lässt Fingertipps zum Modell durch; nur ihre Knöpfe bleiben bedienbar */
 #kolbi-root #kolbi-bubble{pointer-events:none!important}#kolbi-root #kolbi-bubble button,#kolbi-root #kolbi-bubble a{pointer-events:auto!important}.prompt::before{content:"👉 "}
 .buttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.buttons:empty{display:none}
@@ -179,8 +181,9 @@ footer{max-width:1060px;margin:0 auto;padding:8px clamp(14px,3vw,40px) 26px;font
  <div class="fb" id="detFb" hidden></div><div class="buttons" style="margin-top:10px"><button type="button" class="btn primary" id="detNext" hidden>Nächster Fall →</button></div></div>
 </section>
 </main>
-<footer>Erstellt vom Betreiber dieses Chemielabors gemeinsam mit Claude. Darstellung der Molekülmodelle nach der Animation „Elektrophile Addition“ von Herrn Stolp. · <a href="/Virtuelles-Chemielabor/impressum.html">Impressum &amp; Datenschutz</a> · <span id="ver">Stand 15.12. 01:45</span><span id="dbg"></span></footer>
+<footer>Erstellt vom Betreiber dieses Chemielabors gemeinsam mit Claude. Darstellung der Molekülmodelle nach der Animation „Elektrophile Addition“ von Herrn Stolp. · <a href="/Virtuelles-Chemielabor/impressum.html">Impressum &amp; Datenschutz</a> · <span id="ver">Stand 15.12. 08:30</span></footer>
 <script src="mol.js"></script>
+<script src="lewis.js"></script>
 <script src="modelle.js"></script>
 <script src="werk.js"></script>
 <script src="../../../../kolbi/kolbi-app.js"></script>
