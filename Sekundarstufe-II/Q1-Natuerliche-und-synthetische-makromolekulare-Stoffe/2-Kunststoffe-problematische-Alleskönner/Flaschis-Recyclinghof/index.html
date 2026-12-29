@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffc531">
+<title>Flaschis Recyclinghof · Verwertung von Kunststoffen</title>
+<meta name="description" content="Die 5 R, Sortierung, werkstoffliche, rohstoffliche und energetische Verwertung von Kunststoffen: Lerneinheit mit acht Stationen, schematischen Anlagen und der Plastikflasche Flaschi.">
+<link rel="icon" type="image/png" href="../../../../icons/icon-192.png"><link rel="apple-touch-icon" href="../../../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="hof.css">
+</head>
+<body>
+<header class="kopf"><a class="back" href="../index.html">← Zurück zu den Kunststoffen</a><button id="zumHof" class="hofknopf" hidden>Lageplan</button></header>
+<main id="main">
+<section id="hof" class="hof">
+ <div class="hofText">
+  <h1>Flaschis Recyclinghof</h1>
+  <p class="lead">Flaschi ist leer. Was jetzt aus einer Plastikflasche wird, hängt davon ab, durch welches Tor sie geht.</p>
+  <div id="held" class="held"></div>
+  <p class="klein">Tippe auf ein Gebäude. Die Nummern sind ein Vorschlag, du kannst überall anfangen.</p>
+ </div>
+ <div id="karte" class="karte"></div>
+ <div class="album"><h2>Flaschis Album</h2><p class="klein" id="albumText"></p><div id="albumGrid" class="albumGrid"></div></div>
+</section>
+<section id="station" class="station" hidden></section>
+</main>
+<footer>Erstellt vom Betreiber dieses Chemielabors gemeinsam mit Claude. · <a href="/Virtuelles-Chemielabor/impressum.html">Impressum &amp; Datenschutz</a></footer>
+<script src="flaschi.js"></script><script src="hof.js"></script>
+<script src="s1-r.js"></script><script src="s2-sortieren.js"></script><script src="s3-werkstoff.js"></script><script src="s4-loesen.js"></script><script src="s5-pyrolyse.js"></script><script src="s6-gas.js"></script><script src="s7-kraftwerk.js"></script><script src="s8-leitstand.js"></script>
+<script>Hof.start()</script>
+</body></html>
